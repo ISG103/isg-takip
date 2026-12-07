@@ -25,31 +25,47 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: var(--bg-main); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
     
-    /* SOL MENÜ (SMART İSG STİLİ) */
-    aside { width: 255px; background: var(--sidebar-bg); color: #cbd5e1; display: flex; flex-direction: column; flex-shrink: 0; }
-    .brand-header { padding: 18px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .brand-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #22c55e, #118287); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: 900; }
+    /* SOL MENÜ (AÇILIR / KAPANIR SMART İSG STİLİ) */
+    aside { width: 255px; background: var(--sidebar-bg); color: #cbd5e1; display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.25s ease; overflow: hidden; }
+    aside.collapsed { width: 68px; }
+    
+    .brand-header { padding: 18px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); min-height: 75px; }
+    aside.collapsed .brand-header { padding: 18px 15px; justify-content: center; }
+    .brand-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #22c55e, #118287); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: 900; flex-shrink: 0; }
+    .brand-text-wrap { transition: opacity 0.2s; white-space: nowrap; }
+    aside.collapsed .brand-text-wrap { display: none; }
     .brand-title { font-size: 1.15rem; font-weight: 800; color: white; line-height: 1.1; }
     .brand-title span { color: #2dd4bf; }
     .brand-sub { font-size: 0.68rem; color: #94a3b8; display: block; margin-top: 2px; }
 
-    .nav-scroll { flex: 1; overflow-y: auto; padding: 10px 12px; }
-    .nav-cat { font-size: 0.65rem; font-weight: 800; color: #64748b; padding: 12px 10px 6px; text-transform: uppercase; letter-spacing: 0.8px; }
-    .nav-item { padding: 9px 12px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; color: #cbd5e1; cursor: pointer; font-size: 0.84rem; font-weight: 500; transition: 0.15s; margin-bottom: 2px; }
+    .nav-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px 12px; }
+    aside.collapsed .nav-scroll { padding: 10px 8px; }
+    .nav-cat { font-size: 0.65rem; font-weight: 800; color: #64748b; padding: 12px 10px 6px; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+    aside.collapsed .nav-cat { display: none; }
+    
+    .nav-item { padding: 9px 12px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; color: #cbd5e1; cursor: pointer; font-size: 0.84rem; font-weight: 500; transition: 0.15s; margin-bottom: 3px; white-space: nowrap; }
+    aside.collapsed .nav-item { justify-content: center; padding: 11px 0; }
     .nav-item:hover { background: var(--sidebar-hover); color: white; }
     .nav-item.active { background: var(--teal-primary); color: white; font-weight: 700; box-shadow: 0 2px 6px rgba(17, 130, 135, 0.35); }
     .nav-item-left { display: flex; align-items: center; gap: 10px; }
-    .nav-item-left i { width: 16px; text-align: center; font-size: 0.9rem; }
+    .nav-item-left i { width: 18px; text-align: center; font-size: 0.95rem; flex-shrink: 0; }
+    aside.collapsed .nav-label { display: none; }
 
     .sidebar-footer { padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.15); }
+    aside.collapsed .sidebar-footer { justify-content: center; padding: 14px 8px; }
     .user-mini { display: flex; align-items: center; gap: 10px; }
-    .user-avatar { width: 34px; height: 34px; border-radius: 50%; background: #1e293b; border: 1px solid #334155; display: flex; align-items: center; justify-content: center; color: #2dd4bf; font-weight: 800; font-size: 0.85rem; }
+    .user-avatar { width: 34px; height: 34px; border-radius: 50%; background: #1e293b; border: 1px solid #334155; display: flex; align-items: center; justify-content: center; color: #2dd4bf; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+    .user-info-text { white-space: nowrap; }
+    aside.collapsed .user-info-text, aside.collapsed .logout-btn { display: none; }
     .user-name { font-size: 0.82rem; font-weight: 700; color: white; }
     .user-role { font-size: 0.68rem; color: #94a3b8; }
 
     /* ANA İÇERİK & ÜST BAR */
     main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
     header { background: var(--card-bg); padding: 12px 26px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; gap: 16px; }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .toggle-sidebar-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; color: #334155; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.95rem; transition: 0.15s; flex-shrink: 0; }
+    .toggle-sidebar-btn:hover { background: var(--teal-light); color: var(--teal-primary); border-color: var(--teal-primary); }
     .greeting { font-size: 0.95rem; color: #334155; white-space: nowrap; }
     .greeting strong { color: #0f172a; font-weight: 800; }
     
@@ -65,12 +81,11 @@
     .auth-pill.locked { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .auth-pill.unlocked { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
 
-    /* ÇALIŞMA ALANI (2 SÜTUNLU SMART İSG DÜZENİ) */
+    /* ÇALIŞMA ALANI */
     .workspace { padding: 20px 26px; flex: 1; }
     .smart-layout { display: grid; grid-template-columns: 1fr 310px; gap: 20px; align-items: start; }
     @media (max-width: 1150px) { .smart-layout { grid-template-columns: 1fr; } }
 
-    /* FİRMA ÜST KARTI */
     .company-banner { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
     .company-box { display: flex; align-items: center; gap: 14px; }
     .company-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--teal-light); color: var(--teal-primary); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
@@ -86,7 +101,6 @@
     .btn-white { background: white; color: #334155; padding: 8px 14px; border-radius: 8px; font-size: 0.83rem; font-weight: 700; border: 1px solid var(--border); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-white:hover { background: #f8fafc; }
 
-    /* 5'Lİ KPI KART ŞERİDİ */
     .kpi-row-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
     @media (max-width: 900px) { .kpi-row-5 { grid-template-columns: repeat(2, 1fr); } }
     .smart-kpi { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
@@ -96,7 +110,6 @@
     .smart-kpi-val small { font-size: 0.72rem; color: #94a3b8; font-weight: 600; }
     .smart-kpi-lbl { font-size: 0.74rem; color: #64748b; font-weight: 600; margin-top: 2px; }
 
-    /* YETKİNLİK ROZET ŞERİDİ */
     .cert-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
     .cert-mini-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; }
     .cert-mini-left { display: flex; align-items: center; gap: 10px; }
@@ -104,7 +117,6 @@
     .cert-mini-sub { font-size: 0.69rem; color: #64748b; }
     .cert-mini-num { font-size: 1.3rem; font-weight: 900; }
 
-    /* SEKMELİ ÖNCELİKLİ İŞLER KARTI */
     .tabs-bar { display: flex; gap: 20px; border-bottom: 1px solid var(--border); margin-bottom: 16px; padding-left: 4px; }
     .tab-link { padding: 8px 4px; font-size: 0.85rem; font-weight: 600; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
     .tab-link.active { color: var(--teal-primary); border-bottom-color: var(--teal-primary); font-weight: 700; }
@@ -116,7 +128,6 @@
     .p-flt { padding: 4px 12px; border-radius: 16px; font-size: 0.76rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: #f8fafc; color: #475569; }
     .p-flt.active { background: var(--teal-primary); color: white; border-color: var(--teal-primary); }
 
-    /* SAĞ SÜTUN KARTLARI */
     .right-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
     .right-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .right-card-title { font-size: 0.92rem; font-weight: 800; color: #0f172a; }
@@ -124,7 +135,6 @@
     .empty-plan { text-align: center; padding: 20px 10px; color: #64748b; font-size: 0.82rem; }
     .link-teal { color: var(--teal-primary); font-size: 0.8rem; font-weight: 700; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
 
-    /* TABLOLAR & BUTONLAR */
     .table-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
     .search-box { position: relative; width: 290px; }
     .search-box input { width: 100%; padding: 8px 12px 8px 34px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; outline: none; background: white; }
@@ -156,7 +166,6 @@
     .cert-forklift { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
     .cert-diger { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
-    /* MODALLAR */
     .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.2s; backdrop-filter: blur(2px); }
     .modal.active { opacity: 1; visibility: visible; }
     .modal-content { background: white; width: 700px; border-radius: 12px; padding: 24px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
@@ -191,11 +200,11 @@
   </style>
 </head>
 <body>
-  <!-- SOL MENÜ (SMART İSG STİLİ) -->
-  <aside>
+  <!-- SOL MENÜ (AÇILIR / KAPANIR SMART İSG STİLİ) -->
+  <aside id="mainSidebar">
     <div class="brand-header">
       <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
-      <div>
+      <div class="brand-text-wrap">
         <div class="brand-title">Smart <span>İSG</span></div>
         <span class="brand-sub">İSG yönetim platformu</span>
       </div>
@@ -203,64 +212,69 @@
 
     <div class="nav-scroll">
       <div class="nav-cat">YÖNETİM</div>
-      <div class="nav-item active" onclick="switchNav('genel', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-house"></i> Genel bakış</div>
+      <div class="nav-item active" title="Genel bakış" onclick="switchNav('genel', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-house"></i> <span class="nav-label">Genel bakış</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('siniflar', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-building"></i> Firma & Sınıf Ayarları</div>
+      <div class="nav-item" title="Firma & Sınıf Ayarları" onclick="switchNav('siniflar', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-building"></i> <span class="nav-label">Firma & Sınıf Ayarları</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('plan', this)">
-        <div class="nav-item-left"><i class="fa-regular fa-calendar-check"></i> Çalışma Planı</div>
+      <div class="nav-item" title="Çalışma Planı" onclick="switchNav('plan', this)">
+        <div class="nav-item-left"><i class="fa-regular fa-calendar-check"></i> <span class="nav-label">Çalışma Planı</span></div>
       </div>
 
       <div class="nav-cat">BELGELER VE PLANLAR</div>
-      <div class="nav-item" onclick="switchNav('personel', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-users"></i> Personel & Muayene</div>
+      <div class="nav-item" title="Personel & Muayene" onclick="switchNav('personel', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-users"></i> <span class="nav-label">Personel & Muayene</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('sertifika', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-award"></i> İlk Yardım & MYK</div>
+      <div class="nav-item" title="İlk Yardım & MYK" onclick="switchNav('sertifika', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-award"></i> <span class="nav-label">İlk Yardım & MYK</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('kkd', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-vest"></i> KKD & Kıyafet Zimmet</div>
+      <div class="nav-item" title="KKD & Kıyafet Zimmet" onclick="switchNav('kkd', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-vest"></i> <span class="nav-label">KKD & Kıyafet Zimmet</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('kurul', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-people-group"></i> İSG Kurulu & Ekipler</div>
+      <div class="nav-item" title="İSG Kurulu & Ekipler" onclick="switchNav('kurul', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-people-group"></i> <span class="nav-label">İSG Kurulu & Ekipler</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('ekipman', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-gears"></i> Periyodik Kontroller</div>
+      <div class="nav-item" title="Periyodik Kontroller" onclick="switchNav('ekipman', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-gears"></i> <span class="nav-label">Periyodik Kontroller</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('izin', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-file-signature"></i> İş İzinleri (PTW)</div>
+      <div class="nav-item" title="İş İzinleri (PTW)" onclick="switchNav('izin', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-file-signature"></i> <span class="nav-label">İş İzinleri (PTW)</span></div>
       </div>
 
       <div class="nav-cat">İSG SÜREÇLERİ</div>
-      <div class="nav-item" onclick="switchNav('dof', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-triangle-exclamation"></i> Saha Denetimi & DÖF</div>
+      <div class="nav-item" title="Saha Denetimi & DÖF" onclick="switchNav('dof', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-triangle-exclamation"></i> <span class="nav-label">Saha Denetimi & DÖF</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('kazalar', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-kit-medical"></i> İş Kazası Raporu</div>
+      <div class="nav-item" title="İş Kazası Raporu" onclick="switchNav('kazalar', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-kit-medical"></i> <span class="nav-label">İş Kazası Raporu</span></div>
       </div>
-      <div class="nav-item" onclick="switchNav('istatistik', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-chart-line"></i> SGK Kaza Oranları</div>
+      <div class="nav-item" title="SGK Kaza Oranları" onclick="switchNav('istatistik', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-chart-line"></i> <span class="nav-label">SGK Kaza Oranları</span></div>
       </div>
     </div>
 
     <div class="sidebar-footer">
       <div class="user-mini">
         <div class="user-avatar">AÇ</div>
-        <div>
+        <div class="user-info-text">
           <div class="user-name">Adil Çalışkan</div>
           <div class="user-role">İş Güvenliği Uzmanı</div>
         </div>
       </div>
-      <i class="fa-solid fa-right-from-bracket" style="color:#94a3b8; cursor:pointer;" title="Yönetici Kilidini Değiştir" onclick="toggleYoneticiModu()"></i>
+      <i class="fa-solid fa-right-from-bracket logout-btn" style="color:#94a3b8; cursor:pointer;" title="Yönetici Kilidini Değiştir" onclick="toggleYoneticiModu()"></i>
     </div>
   </aside>
 
   <!-- ANA ALAN -->
   <main>
     <header>
-      <div class="greeting" id="greetingText">İyi akşamlar, <strong>Adil</strong> 👋</div>
+      <div class="header-left">
+        <button class="toggle-sidebar-btn" onclick="toggleSidebar()" title="Menüyü Aç / Kapat">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="greeting" id="greetingText">İyi akşamlar, <strong>Adil</strong> 👋</div>
+      </div>
       
       <div class="global-search">
         <i class="fa-solid fa-magnifying-glass"></i>
@@ -799,6 +813,19 @@
     let aktifPersonelFiltre = 'all';
     let aktifPriorityFiltre = 'all';
     let yuklenecekGeciciExcelRows = [];
+
+    // SOL MENÜYÜ AÇIP KAPATMA FONKSİYONU
+    function toggleSidebar() {
+      const aside = document.getElementById('mainSidebar');
+      aside.classList.toggle('collapsed');
+      localStorage.setItem('isg_sidebar_collapsed', aside.classList.contains('collapsed') ? '1' : '0');
+    }
+
+    function initSidebarState() {
+      if (localStorage.getItem('isg_sidebar_collapsed') === '1') {
+        document.getElementById('mainSidebar').classList.add('collapsed');
+      }
+    }
 
     function initGreeting() {
       const h = new Date().getHours();
@@ -1543,6 +1570,7 @@
     }
 
     function cizimlerinHepsiniYenile() {
+      initSidebarState();
       initGreeting();
       updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik();
     }
