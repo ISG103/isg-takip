@@ -25,7 +25,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: var(--bg-main); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
     
-    /* SOL MENÜ (AÇILIR / KAPANIR ECE TRAFO İSG STİLİ) */
+    /* SOL MENÜ (AÇILIR / KAPANIR) */
     aside { width: 255px; background: var(--sidebar-bg); color: #cbd5e1; display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.25s ease; overflow: hidden; }
     aside.collapsed { width: 68px; }
     
@@ -166,28 +166,53 @@
     .cert-forklift { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
     .cert-diger { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
+    /* SMART İSG PERSONEL EVRAK KARTLARI (YENİ EKLENEN TASARIM) */
     .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.2s; backdrop-filter: blur(2px); }
     .modal.active { opacity: 1; visibility: visible; }
-    .modal-content { background: white; width: 700px; border-radius: 12px; padding: 24px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.86rem; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .modal-content { background: white; width: 650px; border-radius: 12px; padding: 24px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+    .modal-content.wide-modal { width: 960px; max-width: 96vw; background: #f8fafc; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.85rem; background: white; outline: none; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--teal-primary); }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 14px; }
     .hidden { display: none !important; }
 
-    .season-selector { display: flex; gap: 12px; margin-bottom: 12px; }
-    .season-radio-box { flex: 1; border: 2px solid var(--border); padding: 10px; border-radius: 8px; cursor: pointer; text-align: center; font-weight: 700; font-size: 0.85rem; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .season-radio-box.selected-kis { border-color: #4338ca; background: #e0e7ff; color: #312e81; }
-    .season-radio-box.selected-yaz { border-color: #c2410c; background: #ffedd5; color: #7c2d12; }
-    .season-radio-box.selected-yok { border-color: #64748b; background: #f1f5f9; color: #334155; }
+    .p-top-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: white; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
+    @media (max-width: 850px) { .p-top-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    .kiyafet-row { display: flex; align-items: center; justify-content: space-between; background: white; border: 1px solid #e2e8f0; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; font-size: 0.84rem; }
-    .kiyafet-row label { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; color: #334155; margin-bottom: 0; flex: 1; }
-    .kiyafet-row-controls { display: flex; align-items: center; gap: 8px; }
-    .kiyafet-row select { width: 110px; padding: 4px 8px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 4px; }
-    .kiyafet-row input[type="number"] { width: 65px; padding: 4px 6px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; }
-    .ozel-kkd-box { background: #fefce8; border: 1px solid #fef08a; padding: 12px; border-radius: 6px; margin-top: 14px; }
+    .bulk-date-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .bulk-date-title { font-size: 0.95rem; font-weight: 800; color: #0f172a; }
+    .bulk-date-controls { display: flex; align-items: center; gap: 8px; }
+
+    .evrak-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 850px) { .evrak-cards-grid { grid-template-columns: 1fr; } }
+
+    .evrak-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 14px; transition: 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+    .evrak-card.active-card { border-color: #94a3b8; }
+    .evrak-card-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .evrak-card-title { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; color: #1e293b; }
+    .evrak-card-title i { color: #64748b; }
+    .opt-tag { font-size: 0.65rem; background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+    .evrak-toggle-btn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.72rem; background: #f8fafc; }
+    
+    .evrak-card-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid #f1f5f9; }
+    .expiry-hint { font-size: 0.73rem; color: #64748b; margin-bottom: 8px; font-weight: 600; }
+    .expiry-hint.valid { color: var(--success); }
+    .expiry-hint.expired { color: var(--danger); }
+
+    .file-upload-btn { width: 100%; padding: 7px 10px; border: 1px dashed #cbd5e1; border-radius: 6px; background: #f8fafc; color: #334155; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s; }
+    .file-upload-btn:hover { border-color: var(--teal-primary); background: var(--teal-light); color: var(--teal-primary); }
+    .file-name-badge { font-size: 0.72rem; color: #059669; font-weight: 700; margin-top: 4px; display: block; word-break: break-all; }
+
+    .season-mini-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+    .s-mini-btn { flex: 1; padding: 5px; font-size: 0.75rem; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; text-align: center; }
+    .s-mini-btn.sel-kis { background: #e0e7ff; color: #312e81; border-color: #4338ca; }
+    .s-mini-btn.sel-yaz { background: #ffedd5; color: #7c2d12; border-color: #c2410c; }
+
+    .mini-k-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; padding: 4px 0; border-bottom: 1px dashed #f1f5f9; }
+    .mini-k-row select, .mini-k-row input { padding: 2px 4px; font-size: 0.74rem; border: 1px solid #cbd5e1; border-radius: 4px; }
 
     .class-card { border: 2px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 14px; cursor: pointer; transition: all 0.2s; background: white; display: flex; justify-content: space-between; align-items: center; }
     .class-card.selected { border-color: var(--teal-primary); background: #eff8f8; }
@@ -200,7 +225,7 @@
   </style>
 </head>
 <body>
-  <!-- SOL MENÜ (AÇILIR / KAPANIR ECE TRAFO İSG STİLİ) -->
+  <!-- SOL MENÜ -->
   <aside id="mainSidebar">
     <div class="brand-header">
       <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
@@ -223,8 +248,8 @@
       </div>
 
       <div class="nav-cat">BELGELER VE PLANLAR</div>
-      <div class="nav-item" title="Personel & Muayene" onclick="switchNav('personel', this)">
-        <div class="nav-item-left"><i class="fa-solid fa-users"></i> <span class="nav-label">Personel & Muayene</span></div>
+      <div class="nav-item" title="Personel Evrak & Muayene" onclick="switchNav('personel', this)">
+        <div class="nav-item-left"><i class="fa-solid fa-users"></i> <span class="nav-label">Personel Evrak</span></div>
       </div>
       <div class="nav-item" title="İlk Yardım & MYK" onclick="switchNav('sertifika', this)">
         <div class="nav-item-left"><i class="fa-solid fa-award"></i> <span class="nav-label">İlk Yardım & MYK</span></div>
@@ -457,7 +482,7 @@
         </div>
       </section>
 
-      <!-- 1. PERSONEL & MUAYENE TAKİBİ -->
+      <!-- 1. PERSONEL & EVRAK TAKİBİ -->
       <section id="sec-personel" class="hidden">
         <div class="table-actions">
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -482,9 +507,9 @@
                 <th>Belge / Yetkinlik</th>
                 <th>Görevi / Pozisyon</th>
                 <th>İşe Başlama</th>
+                <th>EK-2 Muayene Bitiş</th>
                 <th>İSG Eğitimi Bitiş</th>
-                <th>Periyodik Muayene Bitiş</th>
-                <th>Ortak Ağ Evrakı</th>
+                <th>Evraklar & Klasör</th>
                 <th style="min-width:190px; text-align:center;">İşlemler & Tutanak</th>
               </tr>
             </thead>
@@ -632,95 +657,289 @@
     </div>
   </main>
 
-  <!-- MODAL: PERSONEL & KIYAFET -->
+  <!-- MODAL: SMART İSG TARZI PERSONEL & EVRAK YÖNETİMİ -->
   <div class="modal" id="modal-personel">
-    <div class="modal-content">
+    <div class="modal-content wide-modal">
       <div class="modal-header">
-        <h3 id="modalPersonelBaslik">Yeni Personel Kaydı</h3>
-        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-personel')"></i>
+        <h3 id="modalPersonelBaslik" style="font-size:1.05rem; font-weight:800; color:#0f172a;">Yeni Personel Kaydı</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer; font-size:1.1rem;" onclick="closeModal('modal-personel')"></i>
       </div>
       <input type="hidden" id="p_edit_index">
 
-      <div style="display:flex; gap:12px;">
-        <div class="form-group" style="flex:1;"><label>Adı Soyadı</label><input type="text" id="p_ad" placeholder="Ad Soyad giriniz"></div>
-        <div class="form-group" style="flex:1;"><label>T.C. Kimlik No</label><input type="text" id="p_tc" maxlength="11" placeholder="11 Haneli TC No" oninput="this.value = this.value.replace(/[^0-9]/g, '')"></div>
+      <!-- ÜST 8'Lİ PERSONEL BİLGİ FORMU -->
+      <div class="p-top-grid">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Personel adı soyadı *</label>
+          <input type="text" id="p_ad" placeholder="Ad Soyad giriniz">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Meslek / görev</label>
+          <input type="text" id="p_gorev" placeholder="Örn: Kaynakçı, Vinç Op.">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>T.C. kimlik numarası</label>
+          <input type="text" id="p_tc" maxlength="11" placeholder="11 Haneli TC" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Ortak Ağ Klasör Yolu</label>
+          <input type="text" id="p_evrak_yolu" placeholder="\\SUNUCU\ISG\Personel">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Telefon</label>
+          <input type="text" id="p_tel" placeholder="05XX XXX XX XX">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>E-posta</label>
+          <input type="email" id="p_email" placeholder="ornek@ecetrafo.com.tr">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>İşe giriş tarihi</label>
+          <input type="date" id="p_ise_baslama">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Çalışma durumu</label>
+          <select id="p_durum">
+            <option value="Aktif">Aktif</option>
+            <option value="Pasif">Pasif / Ayrıldı</option>
+          </select>
+        </div>
       </div>
 
-      <div style="display:flex; gap:12px;">
-        <div class="form-group" style="flex:1;"><label>Görevi / Pozisyonu</label><input type="text" id="p_gorev" placeholder="Örn: Kaynakçı, Vinç Operatörü"></div>
-        <div class="form-group" style="flex:1;"><label>İşe Başlama Tarihi</label><input type="date" id="p_ise_baslama"></div>
-      </div>
-      
-      <div style="display:flex; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:6px; margin-bottom:12px;">
-        <div class="form-group" style="flex:1; margin-bottom:0;"><label>Son İSG Eğitimi</label><input type="date" id="p_egitim_yapilis" onchange="otomatikTarihHesapla()"></div>
-        <div class="form-group" style="flex:1; margin-bottom:0;"><label>Son Sağlık Muayenesi</label><input type="date" id="p_saglik_yapilis" onchange="otomatikTarihHesapla()"></div>
-      </div>
-      <input type="hidden" id="p_egitim"><input type="hidden" id="p_saglik">
-
-      <div class="form-group">
-        <label style="color:#166534;"><i class="fa-solid fa-folder-open"></i> Ortak Ağ Evrak / Klasör Yolu</label>
-        <input type="text" id="p_evrak_yolu" placeholder="Örn: \\SUNUCU\ISG_Evraklari\Adem_Bilal">
+      <!-- İSG EVRAKLARI BAŞLIK & TOPLU TARİH UYGULAMA -->
+      <div class="bulk-date-bar">
+        <div class="bulk-date-title">İSG evrakları</div>
+        <div class="bulk-date-controls">
+          <span style="font-size:0.78rem; font-weight:700; color:#475569;">Tüm evrakların yapılış tarihi:</span>
+          <input type="date" id="bulk_evrak_tarih" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.82rem;">
+          <button type="button" class="btn-white" style="padding:6px 12px; font-size:0.78rem;" onclick="tumEvraklaraTarihUygula()">
+            <i class="fa-regular fa-calendar-check" style="color:var(--teal-primary);"></i> Tarihi uygula
+          </button>
+        </div>
       </div>
 
-      <div style="border: 2px solid #cbd5e1; padding: 14px; border-radius: 8px; margin-top: 14px; background: #fafafa;">
-        <label style="font-size: 0.9rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; display:block;"><i class="fa-solid fa-shirt"></i> Mevsimlik Kıyafet Dağıtımı (6 Aylık Periyot)</label>
+      <!-- 6'LI EVRAK KARTLARI IZGARASI -->
+      <div class="evrak-cards-grid">
         
-        <div class="season-selector">
-          <div class="season-radio-box selected-kis" id="btn_secim_kis" onclick="mevsimSecimiYap('kis')"><i class="fa-solid fa-snowflake"></i> Kışlık Dağıtım</div>
-          <div class="season-radio-box" id="btn_secim_yaz" onclick="mevsimSecimiYap('yaz')"><i class="fa-solid fa-sun"></i> Yazlık Dağıtım</div>
-          <div class="season-radio-box" id="btn_secim_yok" onclick="mevsimSecimiYap('yok')"><i class="fa-solid fa-ban"></i> Kıyafet Yok</div>
+        <!-- KART 1: EK2 (SAĞLIK MUAYENESİ) -->
+        <div class="evrak-card active-card" id="card_evrak_ek2">
+          <div class="evrak-card-head" onclick="toggleEvrakCard('ek2')">
+            <div class="evrak-card-title"><i class="fa-regular fa-file-lines"></i> EK2 (Periyodik Muayene)</div>
+            <div class="evrak-toggle-btn" id="icon_evrak_ek2"><i class="fa-solid fa-xmark"></i></div>
+          </div>
+          <div class="evrak-card-body" id="body_evrak_ek2">
+            <div class="expiry-hint" id="hint_ek2">Bitiş: Tarih bekleniyor</div>
+            <div class="form-group">
+              <label>Yapılış tarihi</label>
+              <input type="date" id="p_saglik_yapilis" onchange="evrakTarihGuncelle()">
+              <input type="hidden" id="p_saglik">
+            </div>
+            <div class="form-group">
+              <label>Evrak yükle</label>
+              <input type="file" id="file_ek2" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="dosyaSecildi('ek2', this)">
+              <button type="button" class="file-upload-btn" onclick="document.getElementById('file_ek2').click()">
+                <i class="fa-solid fa-upload"></i> Fotoğraf / PDF seç
+              </button>
+              <span class="file-name-badge" id="fname_ek2"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Not</label>
+              <input type="text" id="not_ek2" placeholder="Kısa not">
+            </div>
+          </div>
         </div>
 
-        <div id="kutu_teslim_tarihi" style="background:#e0f2fe; border:1px solid #bae6fd; padding:10px; border-radius:6px; margin-bottom:12px; display:flex; align-items:center; gap:12px;">
-          <label style="font-weight:700; color:#0369a1; font-size:0.84rem; margin-bottom:0;"><i class="fa-regular fa-calendar-check"></i> Kıyafet Teslim Tarihi:</label>
-          <input type="date" id="p_kiyafet_teslim_tarihi" style="padding:4px 8px; border:1px solid #0284c7; border-radius:4px; font-weight:600; width:170px;">
+        <!-- KART 2: EĞİTİM KAYITLARI -->
+        <div class="evrak-card" id="card_evrak_egitim">
+          <div class="evrak-card-head" onclick="toggleEvrakCard('egitim')">
+            <div class="evrak-card-title"><i class="fa-regular fa-file-lines"></i> Eğitim kayıtları</div>
+            <div class="evrak-toggle-btn" id="icon_evrak_egitim"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="evrak-card-body hidden" id="body_evrak_egitim">
+            <div class="expiry-hint" id="hint_egitim">Bitiş: Tarih bekleniyor</div>
+            <div class="form-group">
+              <label>Yapılış tarihi</label>
+              <input type="date" id="p_egitim_yapilis" onchange="evrakTarihGuncelle()">
+              <input type="hidden" id="p_egitim">
+            </div>
+            <div class="form-group">
+              <label>Evrak yükle</label>
+              <input type="file" id="file_egitim" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="dosyaSecildi('egitim', this)">
+              <button type="button" class="file-upload-btn" onclick="document.getElementById('file_egitim').click()">
+                <i class="fa-solid fa-upload"></i> Fotoğraf / PDF seç
+              </button>
+              <span class="file-name-badge" id="fname_egitim"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Not</label>
+              <input type="text" id="not_egitim" placeholder="Temel İSG Eğitimi (12 Saat)">
+            </div>
+          </div>
         </div>
 
-        <div id="kutu_kislik">
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_kis_mont" checked> 🧥 Kışlık Mont</label><div class="kiyafet-row-controls"><select id="beden_kis_mont"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option><option>3XL</option></select><input type="number" id="adet_kis_mont" value="1" min="1" max="10"> Adet</div></div>
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_kis_polar_ferm" checked> 🧣 Kışlık Fermuarlı Polar</label><div class="kiyafet-row-controls"><select id="beden_kis_polar_ferm"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option><option>3XL</option></select><input type="number" id="adet_kis_polar_ferm" value="1" min="1" max="10"> Adet</div></div>
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_kis_polar_uzun" checked> 👕 Kışlık Uzun Kollu Polar</label><div class="kiyafet-row-controls"><select id="beden_kis_polar_uzun"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option><option>3XL</option></select><input type="number" id="adet_kis_polar_uzun" value="1" min="1" max="10"> Adet</div></div>
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_kis_pantolon" checked> 👖 Kışlık İş Pantolonu</label><div class="kiyafet-row-controls"><select id="beden_kis_pantolon"><option>44</option><option>46</option><option selected>48</option><option>50</option><option>52</option><option>54</option></select><input type="number" id="adet_kis_pantolon" value="1" min="1" max="10"> Adet</div></div>
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_kis_ayakkabi" checked> 🥾 İş Ayakkabısı</label><div class="kiyafet-row-controls"><select id="beden_kis_ayakkabi"><option>40</option><option>41</option><option selected>42</option><option>43</option><option>44</option><option>45</option></select><input type="number" id="adet_kis_ayakkabi" value="1" min="1" max="10"> Çift</div></div>
+        <!-- KART 3: KKD ZİMMET TUTANAĞI (MEVSİMLİK + ÖZEL) -->
+        <div class="evrak-card" id="card_evrak_kkd">
+          <div class="evrak-card-head" onclick="toggleEvrakCard('kkd')">
+            <div class="evrak-card-title"><i class="fa-regular fa-file-lines"></i> KKD zimmet tutanağı</div>
+            <div class="evrak-toggle-btn" id="icon_evrak_kkd"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="evrak-card-body hidden" id="body_evrak_kkd">
+            <div class="season-mini-tabs">
+              <div class="s-mini-btn sel-kis" id="btn_secim_kis" onclick="mevsimSecimiYap('kis')">❄️ Kışlık (6 Ay)</div>
+              <div class="s-mini-btn" id="btn_secim_yaz" onclick="mevsimSecimiYap('yaz')">☀️ Yazlık (6 Ay)</div>
+              <div class="s-mini-btn" id="btn_secim_yok" onclick="mevsimSecimiYap('yok')">Yok</div>
+            </div>
+
+            <div class="form-group" id="kutu_teslim_tarihi">
+              <label>Teslim tarihi</label>
+              <input type="date" id="p_kiyafet_teslim_tarihi">
+            </div>
+
+            <!-- KIŞLIK MİNİ LİSTE -->
+            <div id="kutu_kislik" style="margin-bottom:8px;">
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_kis_mont" checked> Kışlık Mont</label><div><select id="beden_kis_mont"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select> <input type="number" id="adet_kis_mont" value="1" min="1" style="width:38px;"></div></div>
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_kis_polar_ferm" checked> Fermuarlı Polar</label><div><select id="beden_kis_polar_ferm"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select> <input type="number" id="adet_kis_polar_ferm" value="1" min="1" style="width:38px;"></div></div>
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_kis_polar_uzun" checked> Uzun Kollu Polar</label><div><select id="beden_kis_polar_uzun"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select> <input type="number" id="adet_kis_polar_uzun" value="1" min="1" style="width:38px;"></div></div>
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_kis_pantolon" checked> Kışlık Pantolon</label><div><select id="beden_kis_pantolon"><option>46</option><option selected>48</option><option>50</option><option>52</option></select> <input type="number" id="adet_kis_pantolon" value="1" min="1" style="width:38px;"></div></div>
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_kis_ayakkabi" checked> İş Ayakkabısı</label><div><select id="beden_kis_ayakkabi"><option>41</option><option selected>42</option><option>43</option><option>44</option></select> <input type="number" id="adet_kis_ayakkabi" value="1" min="1" style="width:38px;"></div></div>
+            </div>
+
+            <!-- YAZLIK MİNİ LİSTE -->
+            <div id="kutu_yazlik" class="hidden" style="margin-bottom:8px;">
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_yaz_kisa_tshirt" checked> Kısa Tişört</label><div><select id="beden_yaz_kisa_tshirt"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select> <input type="number" id="adet_yaz_kisa_tshirt" value="2" min="1" style="width:38px;"></div></div>
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_yaz_uzun_tshirt" checked> Uzun Tişört</label><div><select id="beden_yaz_uzun_tshirt"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select> <input type="number" id="adet_yaz_uzun_tshirt" value="1" min="1" style="width:38px;"></div></div>
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_yaz_pantolon" checked> Yazlık Pantolon</label><div><select id="beden_yaz_pantolon"><option>46</option><option selected>48</option><option>50</option><option>52</option></select> <input type="number" id="adet_yaz_pantolon" value="1" min="1" style="width:38px;"></div></div>
+              <div class="mini-k-row"><label><input type="checkbox" id="chk_yaz_ayakkabi" checked> İş Ayakkabısı</label><div><select id="beden_yaz_ayakkabi"><option>41</option><option selected>42</option><option>43</option><option>44</option></select> <input type="number" id="adet_yaz_ayakkabi" value="1" min="1" style="width:38px;"></div></div>
+            </div>
+
+            <!-- GÜNLÜK / HAFTALIK ÖZEL KKD -->
+            <div style="background:#fefce8; padding:6px; border-radius:6px; border:1px solid #fef08a; margin-bottom:8px;">
+              <input type="text" id="p_ozel_kkd_ad" placeholder="Ek KKD (Maske, Eldiven vb.)" style="font-size:0.75rem; padding:4px; margin-bottom:4px;">
+              <div style="display:flex; gap:4px;">
+                <input type="number" id="p_ozel_kkd_adet" value="1" min="1" style="width:45px; font-size:0.74rem; padding:3px;">
+                <select id="p_ozel_kkd_periyot" style="font-size:0.74rem; padding:3px;"><option value="gunluk">Günlük</option><option value="haftalik" selected>Haftalık</option><option value="aylik">Aylık</option></select>
+                <input type="text" id="p_ozel_kkd_aciklama" placeholder="Açıklama" style="font-size:0.74rem; padding:3px;">
+              </div>
+              <input type="hidden" id="p_ozel_kkd_tarih">
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <input type="file" id="file_kkd" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="dosyaSecildi('kkd', this)">
+              <button type="button" class="file-upload-btn" onclick="document.getElementById('file_kkd').click()">
+                <i class="fa-solid fa-upload"></i> İmzalı Tutanak Yükle
+              </button>
+              <span class="file-name-badge" id="fname_kkd"></span>
+            </div>
+          </div>
         </div>
 
-        <div id="kutu_yazlik" class="hidden">
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_yaz_kisa_tshirt" checked> 👕 Kısa Kollu Tişört</label><div class="kiyafet-row-controls"><select id="beden_yaz_kisa_tshirt"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option><option>3XL</option></select><input type="number" id="adet_yaz_kisa_tshirt" value="2" min="1" max="10"> Adet</div></div>
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_yaz_uzun_tshirt" checked> 👔 Uzun Kollu Tişört</label><div class="kiyafet-row-controls"><select id="beden_yaz_uzun_tshirt"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option><option>3XL</option></select><input type="number" id="adet_yaz_uzun_tshirt" value="1" min="1" max="10"> Adet</div></div>
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_yaz_pantolon" checked> 👖 Yazlık İş Pantolonu</label><div class="kiyafet-row-controls"><select id="beden_yaz_pantolon"><option>44</option><option>46</option><option selected>48</option><option>50</option><option>52</option><option>54</option></select><input type="number" id="adet_yaz_pantolon" value="1" min="1" max="10"> Adet</div></div>
-          <div class="kiyafet-row"><label><input type="checkbox" id="chk_yaz_ayakkabi" checked> 👟 İş Ayakkabısı</label><div class="kiyafet-row-controls"><select id="beden_yaz_ayakkabi"><option>40</option><option>41</option><option selected>42</option><option>43</option><option>44</option><option>45</option></select><input type="number" id="adet_yaz_ayakkabi" value="1" min="1" max="10"> Çift</div></div>
+        <!-- KART 4: TALİMATLAR -->
+        <div class="evrak-card" id="card_evrak_talimat">
+          <div class="evrak-card-head" onclick="toggleEvrakCard('talimat')">
+            <div class="evrak-card-title"><i class="fa-regular fa-file-lines"></i> Talimatlar</div>
+            <div class="evrak-toggle-btn" id="icon_evrak_talimat"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="evrak-card-body hidden" id="body_evrak_talimat">
+            <div class="form-group">
+              <label>Tebliğ tarihi</label>
+              <input type="date" id="tarih_talimat">
+            </div>
+            <div class="form-group">
+              <label>Evrak yükle</label>
+              <input type="file" id="file_talimat" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="dosyaSecildi('talimat', this)">
+              <button type="button" class="file-upload-btn" onclick="document.getElementById('file_talimat').click()">
+                <i class="fa-solid fa-upload"></i> Fotoğraf / PDF seç
+              </button>
+              <span class="file-name-badge" id="fname_talimat"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Not</label>
+              <input type="text" id="not_talimat" placeholder="Görev talimatı tebliğ edildi">
+            </div>
+          </div>
         </div>
+
+        <!-- KART 5: MYK BELGESİ -->
+        <div class="evrak-card" id="card_evrak_myk">
+          <div class="evrak-card-head" onclick="toggleEvrakCard('myk')">
+            <div class="evrak-card-title"><i class="fa-regular fa-file-lines"></i> MYK</div>
+            <div class="evrak-toggle-btn" id="icon_evrak_myk"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="evrak-card-body hidden" id="body_evrak_myk">
+            <div class="form-group">
+              <label>MYK / Operatör Türü</label>
+              <select id="p_myk_tur">
+                <option value="">Seçiniz...</option>
+                <option value="Köprülü Vinç Operatörü">🏗️ Köprülü Vinç Operatörü</option>
+                <option value="Çelik Kaynakçısı (MYK)">⚡ Çelik Kaynakçısı (MYK)</option>
+                <option value="Forklift Operatörü">🚜 Forklift Operatörü</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Geçerlilik Bitiş Tarihi</label>
+              <input type="date" id="p_myk_bitis">
+            </div>
+            <div class="form-group">
+              <label>Evrak yükle</label>
+              <input type="file" id="file_myk" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="dosyaSecildi('myk', this)">
+              <button type="button" class="file-upload-btn" onclick="document.getElementById('file_myk').click()">
+                <i class="fa-solid fa-upload"></i> Fotoğraf / PDF seç
+              </button>
+              <span class="file-name-badge" id="fname_myk"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Belge No / Not</label>
+              <input type="text" id="not_myk" placeholder="MYK Belge No">
+            </div>
+          </div>
+        </div>
+
+        <!-- KART 6: İLKYARDIMCI BELGESİ -->
+        <div class="evrak-card" id="card_evrak_ilkyardim">
+          <div class="evrak-card-head" onclick="toggleEvrakCard('ilkyardim')">
+            <div class="evrak-card-title"><i class="fa-regular fa-file-lines"></i> İlkyardımcı belgesi <span class="opt-tag">İsteğe bağlı</span></div>
+            <div class="evrak-toggle-btn" id="icon_evrak_ilkyardim"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="evrak-card-body hidden" id="body_evrak_ilkyardim">
+            <div class="form-group">
+              <label>Sertifika Geçerlilik Bitiş</label>
+              <input type="date" id="p_iy_bitis">
+            </div>
+            <div class="form-group">
+              <label>Evrak yükle</label>
+              <input type="file" id="file_ilkyardim" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="dosyaSecildi('ilkyardim', this)">
+              <button type="button" class="file-upload-btn" onclick="document.getElementById('file_ilkyardim').click()">
+                <i class="fa-solid fa-upload"></i> Fotoğraf / PDF seç
+              </button>
+              <span class="file-name-badge" id="fname_ilkyardim"></span>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Kurum / Belge No</label>
+              <input type="text" id="not_ilkyardim" placeholder="Sağlık Müd. / Belge No">
+            </div>
+          </div>
+        </div>
+
       </div>
 
-      <div class="ozel-kkd-box">
-        <label style="font-size: 0.86rem; font-weight: 800; color: #854d0e; display: block; margin-bottom: 8px;"><i class="fa-solid fa-hand-holding-hand"></i> Günlük / Haftalık / Özel KKD Dağıtımı & Açıklama</label>
-        <div style="display:flex; gap:10px; margin-bottom:8px;">
-          <div style="flex:2;"><input type="text" id="p_ozel_kkd_ad" placeholder="Örn: Toz Maskesi (FFP2), Nitril Eldiven"></div>
-          <div style="width:90px;"><input type="number" id="p_ozel_kkd_adet" value="1" min="1" max="100"></div>
-          <div style="width:130px;"><select id="p_ozel_kkd_periyot"><option value="gunluk">Günlük (1 Gün)</option><option value="haftalik" selected>Haftalık (7 Gün)</option><option value="aylik">1 Aylık</option><option value="mevsimlik">6 Aylık</option><option value="yillik">1 Yıllık</option></select></div>
-        </div>
-        <div style="display:flex; gap:10px;">
-          <div style="width:160px;"><input type="date" id="p_ozel_kkd_tarih"></div>
-          <div style="flex:1;"><input type="text" id="p_ozel_kkd_aciklama" placeholder="Açıklama / Not: (Örn: Kaynak işleri için)"></div>
-        </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-white" onclick="closeModal('modal-personel')">Vazgeç</button>
+        <button type="button" class="btn-teal" id="btnPersonelKaydet" onclick="personelKaydet()">Personel & Evrakları Kaydet</button>
       </div>
-
-      <div class="modal-footer"><button class="btn-teal" id="btnPersonelKaydet" onclick="personelKaydet()">Kaydet</button></div>
     </div>
   </div>
 
-  <!-- MODAL: ÇALIŞMA PLANI -->
+  <!-- DİĞER MODALLAR -->
   <div class="modal" id="modal-plan">
     <div class="modal-content" style="max-width: 480px;">
       <div class="modal-header"><h3>Yeni Çalışma Planı / Hatırlatıcı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-plan')"></i></div>
       <div class="form-group"><label>Tarih</label><input type="date" id="pl_tarih"></div>
-      <div class="form-group"><label>Plan Konusu</label><input type="text" id="pl_konu" placeholder="Örn: Aylık Saha Denetimi / Yangın Tatbikatı"></div>
+      <div class="form-group"><label>Plan Konusu</label><input type="text" id="pl_konu" placeholder="Örn: Aylık Saha Denetimi"></div>
       <div class="form-group"><label>Detay / Not</label><textarea id="pl_not" rows="2"></textarea></div>
       <div class="modal-footer"><button class="btn-teal" onclick="planEkle()">Plana Ekle</button></div>
     </div>
   </div>
 
-  <!-- MODAL: KURUL -->
   <div class="modal" id="modal-kurul">
     <div class="modal-content" style="max-width: 500px;">
       <div class="modal-header"><h3>İSG Kurulu / Acil Durum Ekibi Ataması</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kurul')"></i></div>
@@ -732,7 +951,6 @@
     </div>
   </div>
 
-  <!-- MODAL: EKİPMAN -->
   <div class="modal" id="modal-ekipman">
     <div class="modal-content" style="max-width: 520px;">
       <div class="modal-header"><h3>Yeni Periyodik Ekipman Kontrolü</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-ekipman')"></i></div>
@@ -748,7 +966,6 @@
     </div>
   </div>
 
-  <!-- MODAL: SERTİFİKA -->
   <div class="modal" id="modal-sertifika">
     <div class="modal-content" style="max-width: 520px;">
       <div class="modal-header"><h3>Yeni Belge / Yetkinlik Tanımla</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-sertifika')"></i></div>
@@ -760,7 +977,6 @@
     </div>
   </div>
 
-  <!-- MODAL: EXCEL SEÇİM -->
   <div class="modal" id="modal-excel-secim">
     <div class="modal-content" style="max-width: 500px;">
       <div class="modal-header"><h3>İK Excel Listesi Nasıl Aktarılsın?</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-excel-secim')"></i></div>
@@ -778,7 +994,6 @@
     </div>
   </div>
 
-  <!-- Diğer Modallar -->
   <div class="modal" id="modal-dof"><div class="modal-content"><div class="modal-header"><h3>Saha Gözlemi / DÖF Aç</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-dof')"></i></div><div class="form-group"><label>Tarih</label><input type="date" id="dof_tarih"></div><div class="form-group"><label>Bölüm</label><input type="text" id="dof_bolum"></div><div class="form-group"><label>Tespit</label><textarea id="dof_tespit"></textarea></div><div class="form-group"><label>Aksiyon</label><textarea id="dof_aksiyon"></textarea></div><div class="form-group"><label>Sorumlu</label><input type="text" id="dof_sorumlu"></div><div class="form-group"><label>Statü</label><select id="dof_statu"><option>Açık</option><option>Kapatıldı</option></select></div><div class="modal-footer"><button class="btn-teal" onclick="dofEkle()">Kaydet</button></div></div></div>
   <div class="modal" id="modal-izin"><div class="modal-content"><div class="modal-header"><h3>İş İzni Aç</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-izin')"></i></div><div class="form-group"><label>İzin No</label><input type="text" id="ptw_no"></div><div class="form-group"><label>Tür</label><input type="text" id="ptw_tur"></div><div class="form-group"><label>Alan</label><input type="text" id="ptw_alan"></div><div class="form-group"><label>Personel</label><input type="text" id="ptw_personel"></div><div class="modal-footer"><button class="btn-teal" onclick="izinEkle()">Kaydet</button></div></div></div>
   <div class="modal" id="modal-kaza"><div class="modal-content"><div class="modal-header"><h3>Kaza Kaydı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kaza')"></i></div><div class="form-group"><label>Tarih</label><input type="date" id="k_tarih"></div><div class="form-group"><label>Kazazede</label><input type="text" id="k_ad"></div><div class="form-group"><label>Tür</label><input type="text" id="k_tur"></div><div class="form-group"><label>Kayıp Gün</label><input type="number" id="k_gun" value="0"></div><div class="modal-footer"><button class="btn-teal" onclick="kazaEkle()">Kaydet</button></div></div></div>
@@ -813,6 +1028,7 @@
     let aktifPersonelFiltre = 'all';
     let aktifPriorityFiltre = 'all';
     let yuklenecekGeciciExcelRows = [];
+    let secilenDosyaAdlari = { ek2: '', egitim: '', kkd: '', talimat: '', myk: '', ilkyardim: '' };
 
     function toggleSidebar() {
       const aside = document.getElementById('mainSidebar');
@@ -1022,6 +1238,87 @@
       return { text: `Geçerli (${diff} gün)`, cls: "badge-success", diff };
     }
 
+    // ================= SMART İSG EVRAK KARTLARI KONTROLÜ =================
+    function toggleEvrakCard(cardKey, forceOpen = null) {
+      const body = document.getElementById('body_evrak_' + cardKey);
+      const icon = document.getElementById('icon_evrak_' + cardKey);
+      const card = document.getElementById('card_evrak_' + cardKey);
+      const isHidden = body.classList.contains('hidden');
+
+      const shouldOpen = forceOpen !== null ? forceOpen : isHidden;
+
+      if (shouldOpen) {
+        body.classList.remove('hidden');
+        card.classList.add('active-card');
+        icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+      } else {
+        body.classList.add('hidden');
+        card.classList.remove('active-card');
+        icon.innerHTML = '<i class="fa-solid fa-plus"></i>';
+      }
+    }
+
+    function dosyaSecildi(kartKey, inputEl) {
+      if (inputEl.files && inputEl.files[0]) {
+        const dosyaAdi = inputEl.files[0].name;
+        secilenDosyaAdlari[kartKey] = dosyaAdi;
+        document.getElementById('fname_' + kartKey).innerHTML = `<i class="fa-solid fa-paperclip"></i> ${dosyaAdi}`;
+      }
+    }
+
+    function evrakTarihGuncelle() {
+      const sy = document.getElementById('p_saglik_yapilis').value;
+      const ey = document.getElementById('p_egitim_yapilis').value;
+
+      if (sy) {
+        let d = new Date(sy);
+        d.setFullYear(d.getFullYear() + db.ayar.saglikYil);
+        const bitis = d.toISOString().slice(0, 10);
+        document.getElementById('p_saglik').value = bitis;
+        const st = getStatus(bitis);
+        const hint = document.getElementById('hint_ek2');
+        hint.innerText = `Bitiş: ${trTarih(bitis)} (${st.text})`;
+        hint.className = 'expiry-hint ' + (st.diff < 0 ? 'expired' : 'valid');
+      } else {
+        document.getElementById('p_saglik').value = '';
+        document.getElementById('hint_ek2').innerText = 'Bitiş: Tarih bekleniyor';
+        document.getElementById('hint_ek2').className = 'expiry-hint';
+      }
+
+      if (ey) {
+        let d = new Date(ey);
+        d.setFullYear(d.getFullYear() + db.ayar.egitimYil);
+        const bitis = d.toISOString().slice(0, 10);
+        document.getElementById('p_egitim').value = bitis;
+        const st = getStatus(bitis);
+        const hint = document.getElementById('hint_egitim');
+        hint.innerText = `Bitiş: ${trTarih(bitis)} (${st.text})`;
+        hint.className = 'expiry-hint ' + (st.diff < 0 ? 'expired' : 'valid');
+      } else {
+        document.getElementById('p_egitim').value = '';
+        document.getElementById('hint_egitim').innerText = 'Bitiş: Tarih bekleniyor';
+        document.getElementById('hint_egitim').className = 'expiry-hint';
+      }
+    }
+
+    function tumEvraklaraTarihUygula() {
+      const bulkDate = document.getElementById('bulk_evrak_tarih').value;
+      if (!bulkDate) return alert("Lütfen önce sol taraftaki kutudan bir tarih seçin.");
+
+      // Kartları aç ve tarihleri doldur
+      toggleEvrakCard('ek2', true);
+      toggleEvrakCard('egitim', true);
+      toggleEvrakCard('kkd', true);
+      toggleEvrakCard('talimat', true);
+
+      document.getElementById('p_saglik_yapilis').value = bulkDate;
+      document.getElementById('p_egitim_yapilis').value = bulkDate;
+      document.getElementById('p_kiyafet_teslim_tarihi').value = bulkDate;
+      document.getElementById('tarih_talimat').value = bulkDate;
+
+      evrakTarihGuncelle();
+    }
+
     // ================= GENEL BAKIŞ MOTORU =================
     function switchDashTab(tab) {
       ['genel', 'eksik', 'kayit'].forEach(t => {
@@ -1180,9 +1477,20 @@
         if (isKaynak(p.gorev) && !badgesArray.some(b => b.includes('Çelik Kaynakçısı'))) badgesArray.push(getCertBadgeHtml('Çelik Kaynakçısı (MYK)'));
 
         let certBadgesHtml = badgesArray.length > 0 ? badgesArray.join(' ') : `<span style="color:#94a3b8; font-size:0.75rem;">Standart</span>`;
-        let evrakButonu = p.evrak_yolu && p.evrak_yolu.trim() !== '' 
-          ? `<button class="btn-action-folder" title="${p.evrak_yolu}" onclick="agYolunuKopyala('${p.evrak_yolu.replace(/'/g, "\\'")}')"><i class="fa-solid fa-folder-open"></i> Evrak</button>`
-          : `<span style="color:#94a3b8; font-size:0.75rem;">Yol Yok</span>`;
+        
+        // Evraklar / Klasör Gösterimi
+        let evrakHtml = '';
+        if (p.evrak_yolu && p.evrak_yolu.trim() !== '') {
+          evrakHtml += `<button class="btn-action-folder" title="${p.evrak_yolu}" onclick="agYolunuKopyala('${p.evrak_yolu.replace(/'/g, "\\'")}')"><i class="fa-solid fa-folder-open"></i> Klasör</button> `;
+        }
+        if (p.dosyalar) {
+          const dosyaSayisi = Object.values(p.dosyalar).filter(x => x && x !== '').length;
+          if (dosyaSayisi > 0) {
+            evrakHtml += `<span class="badge badge-success" title="${Object.values(p.dosyalar).filter(Boolean).join(', ')}"><i class="fa-solid fa-paperclip"></i> ${dosyaSayisi} Evrak</span>`;
+          }
+        }
+        if (!evrakHtml) evrakHtml = `<span style="color:#94a3b8; font-size:0.75rem;">Evrak Yok</span>`;
+
         const tcGosterim = p.tc ? `<div style="font-size:0.74rem; color:#64748b; font-weight:600;"><i class="fa-regular fa-id-card"></i> ${p.tc}</div>` : '';
         
         tbody.innerHTML += `<tr>
@@ -1190,9 +1498,9 @@
           <td>${certBadgesHtml}</td>
           <td><strong>${p.gorev||'-'}</strong></td>
           <td>${trTarih(p.ise_baslama)}</td>
-          <td><span class="badge ${e.cls}">${e.text}</span><div style="font-size:11px; color:#475569;">${p.egitim ? trTarih(p.egitim) : ''}</div></td>
           <td><span class="badge ${s.cls}">${s.text}</span><div style="font-size:11px; color:#475569;">${p.saglik ? trTarih(p.saglik) : ''}</div></td>
-          <td>${evrakButonu}</td>
+          <td><span class="badge ${e.cls}">${e.text}</span><div style="font-size:11px; color:#475569;">${p.egitim ? trTarih(p.egitim) : ''}</div></td>
+          <td>${evrakHtml}</td>
           <td style="text-align:center; white-space:nowrap;">
             <button class="btn-action-print" onclick="zimmetTutanagiYazdir(${idx})"><i class="fa-solid fa-print"></i> Zimmet Çıktısı</button>
             <button class="btn-action-edit" onclick="guvenliGorev('personel_duzenle', ${idx})"><i class="fa-solid fa-pen-to-square"></i> Düzenle</button>
@@ -1209,21 +1517,16 @@
 
     function mevsimSecimiYap(tur) {
       secilenMevsim = tur;
-      ['kis', 'yaz', 'yok'].forEach(k => document.getElementById('btn_secim_' + k).className = 'season-radio-box');
+      document.getElementById('btn_secim_kis').className = 's-mini-btn';
+      document.getElementById('btn_secim_yaz').className = 's-mini-btn';
+      document.getElementById('btn_secim_yok').className = 's-mini-btn';
       document.getElementById('kutu_kislik').classList.add('hidden');
       document.getElementById('kutu_yazlik').classList.add('hidden');
       const kutuTarih = document.getElementById('kutu_teslim_tarihi');
 
-      if (tur === 'kis') { document.getElementById('btn_secim_kis').classList.add('selected-kis'); document.getElementById('kutu_kislik').classList.remove('hidden'); kutuTarih.classList.remove('hidden'); }
-      else if (tur === 'yaz') { document.getElementById('btn_secim_yaz').classList.add('selected-yaz'); document.getElementById('kutu_yazlik').classList.remove('hidden'); kutuTarih.classList.remove('hidden'); }
-      else { document.getElementById('btn_secim_yok').classList.add('selected-yok'); kutuTarih.classList.add('hidden'); }
-    }
-
-    function otomatikTarihHesapla() {
-      const ey = document.getElementById('p_egitim_yapilis').value;
-      const sy = document.getElementById('p_saglik_yapilis').value;
-      if(ey) { let d = new Date(ey); d.setFullYear(d.getFullYear() + db.ayar.egitimYil); document.getElementById('p_egitim').value = d.toISOString().slice(0, 10); }
-      if(sy) { let d = new Date(sy); d.setFullYear(d.getFullYear() + db.ayar.saglikYil); document.getElementById('p_saglik').value = d.toISOString().slice(0, 10); }
+      if (tur === 'kis') { document.getElementById('btn_secim_kis').classList.add('sel-kis'); document.getElementById('kutu_kislik').classList.remove('hidden'); kutuTarih.classList.remove('hidden'); }
+      else if (tur === 'yaz') { document.getElementById('btn_secim_yaz').classList.add('sel-yaz'); document.getElementById('kutu_yazlik').classList.remove('hidden'); kutuTarih.classList.remove('hidden'); }
+      else { kutuTarih.classList.add('hidden'); }
     }
 
     function agYolunuKopyala(yol) {
@@ -1232,15 +1535,30 @@
     }
 
     function openPersonelModal() {
-      document.getElementById('modalPersonelBaslik').innerText = "Yeni Personel Kaydı";
-      document.getElementById('btnPersonelKaydet').innerText = "Kaydet & Zimmetle";
+      document.getElementById('modalPersonelBaslik').innerText = "Yeni Personel Kaydı & İSG Evrakları";
+      document.getElementById('btnPersonelKaydet').innerText = "Personel & Evrakları Kaydet";
       document.getElementById('p_edit_index').value = "-1";
-      ['p_ad', 'p_tc', 'p_gorev', 'p_egitim_yapilis', 'p_egitim', 'p_saglik_yapilis', 'p_saglik', 'p_evrak_yolu', 'p_ozel_kkd_ad', 'p_ozel_kkd_aciklama'].forEach(id => document.getElementById(id).value = '');
+      ['p_ad', 'p_tc', 'p_gorev', 'p_tel', 'p_email', 'p_egitim_yapilis', 'p_egitim', 'p_saglik_yapilis', 'p_saglik', 'p_evrak_yolu', 'p_ozel_kkd_ad', 'p_ozel_kkd_aciklama', 'not_ek2', 'not_egitim', 'not_talimat', 'not_myk', 'not_ilkyardim', 'p_myk_tur', 'p_myk_bitis', 'p_iy_bitis'].forEach(id => {
+        const el = document.getElementById(id); if(el) el.value = '';
+      });
+      secilenDosyaAdlari = { ek2: '', egitim: '', kkd: '', talimat: '', myk: '', ilkyardim: '' };
+      ['ek2', 'egitim', 'kkd', 'talimat', 'myk', 'ilkyardim'].forEach(k => document.getElementById('fname_' + k).innerText = '');
+
       const bugun = new Date().toISOString().slice(0, 10);
       document.getElementById('p_ise_baslama').value = bugun;
       document.getElementById('p_kiyafet_teslim_tarihi').value = bugun;
       document.getElementById('p_ozel_kkd_tarih').value = bugun;
-      document.getElementById('p_ozel_kkd_adet').value = '1';
+      document.getElementById('tarih_talimat').value = bugun;
+      document.getElementById('bulk_evrak_tarih').value = '';
+      document.getElementById('p_durum').value = 'Aktif';
+
+      toggleEvrakCard('ek2', true);
+      toggleEvrakCard('egitim', false);
+      toggleEvrakCard('kkd', false);
+      toggleEvrakCard('talimat', false);
+      toggleEvrakCard('myk', false);
+      toggleEvrakCard('ilkyardim', false);
+      evrakTarihGuncelle();
       mevsimSecimiYap('kis');
       openModal('modal-personel');
     }
@@ -1254,18 +1572,37 @@
       document.getElementById('p_ad').value = p.ad || '';
       document.getElementById('p_tc').value = p.tc || '';
       document.getElementById('p_gorev').value = p.gorev || '';
+      document.getElementById('p_tel').value = p.tel || '';
+      document.getElementById('p_email').value = p.email || '';
+      document.getElementById('p_durum').value = p.durum || 'Aktif';
       document.getElementById('p_ise_baslama').value = p.ise_baslama || '';
       document.getElementById('p_egitim_yapilis').value = p.egitim_yapilis || '';
       document.getElementById('p_egitim').value = p.egitim || '';
       document.getElementById('p_saglik_yapilis').value = p.saglik_yapilis || '';
       document.getElementById('p_saglik').value = p.saglik || '';
       document.getElementById('p_evrak_yolu').value = p.evrak_yolu || '';
+
+      secilenDosyaAdlari = p.dosyalar ? { ...p.dosyalar } : { ek2: '', egitim: '', kkd: '', talimat: '', myk: '', ilkyardim: '' };
+      ['ek2', 'egitim', 'kkd', 'talimat', 'myk', 'ilkyardim'].forEach(k => {
+        document.getElementById('fname_' + k).innerHTML = secilenDosyaAdlari[k] ? `<i class="fa-solid fa-paperclip"></i> ${secilenDosyaAdlari[k]}` : '';
+      });
+
+      document.getElementById('not_ek2').value = p.not_ek2 || '';
+      document.getElementById('not_egitim').value = p.not_egitim || '';
+      document.getElementById('tarih_talimat').value = p.tarih_talimat || '';
+      document.getElementById('not_talimat').value = p.not_talimat || '';
+
       const bugun = new Date().toISOString().slice(0, 10);
       const mevcutZimmet = db.kkd.find(k => normalizeTr(k.personel) === normalizeTr(p.ad));
       document.getElementById('p_kiyafet_teslim_tarihi').value = (mevcutZimmet && mevcutZimmet.verilis) ? mevcutZimmet.verilis : (p.ise_baslama || bugun);
-      document.getElementById('p_ozel_kkd_ad').value = '';
-      document.getElementById('p_ozel_kkd_tarih').value = bugun;
-      document.getElementById('p_ozel_kkd_aciklama').value = '';
+
+      toggleEvrakCard('ek2', true);
+      toggleEvrakCard('egitim', !!p.egitim_yapilis);
+      toggleEvrakCard('kkd', !!mevcutZimmet);
+      toggleEvrakCard('talimat', !!p.tarih_talimat);
+      toggleEvrakCard('myk', false);
+      toggleEvrakCard('ilkyardim', false);
+      evrakTarihGuncelle();
       mevsimSecimiYap(p.sonSezon || 'yok');
       openModal('modal-personel');
     }
@@ -1276,6 +1613,9 @@
       if(!ad) return alert("Personel adı boş bırakılamaz.");
       const tc = parseTcNo(document.getElementById('p_tc').value);
       const gorev = document.getElementById('p_gorev').value.trim();
+      const tel = document.getElementById('p_tel').value.trim();
+      const email = document.getElementById('p_email').value.trim();
+      const durum = document.getElementById('p_durum').value;
       const ise_baslama = document.getElementById('p_ise_baslama').value;
       const egitim_yapilis = document.getElementById('p_egitim_yapilis').value;
       const egitim = document.getElementById('p_egitim').value;
@@ -1284,12 +1624,24 @@
       const evrak_yolu = document.getElementById('p_evrak_yolu').value.trim();
       const teslimTarihi = document.getElementById('p_kiyafet_teslim_tarihi').value || ise_baslama || new Date().toISOString().slice(0, 10);
 
-      const item = { ad, tc, gorev, ise_baslama, egitim_yapilis, egitim, saglik_yapilis, saglik, evrak_yolu, sonSezon: secilenMevsim };
+      const item = {
+        ad, tc, gorev, tel, email, durum, ise_baslama,
+        egitim_yapilis, egitim, saglik_yapilis, saglik, evrak_yolu,
+        sonSezon: secilenMevsim,
+        dosyalar: { ...secilenDosyaAdlari },
+        not_ek2: document.getElementById('not_ek2').value.trim(),
+        not_egitim: document.getElementById('not_egitim').value.trim(),
+        tarih_talimat: document.getElementById('tarih_talimat').value,
+        not_talimat: document.getElementById('not_talimat').value.trim()
+      };
+
       let eskiAd = '';
       if(editIdx >= 0 && editIdx < db.p.length) { eskiAd = db.p[editIdx].ad; db.p[editIdx] = item; }
       else { db.p.push(item); }
 
       const hedefAd = eskiAd || ad;
+
+      // 1. KKD ZİMMET KAYDI
       if (secilenMevsim !== 'yok') {
         db.kkd = db.kkd.filter(k => !(normalizeTr(k.personel) === normalizeTr(hedefAd) && (k.kategori === 'kis' || k.kategori === 'yaz')));
         let bitisD = new Date(teslimTarihi); bitisD.setMonth(bitisD.getMonth() + 6);
@@ -1313,19 +1665,30 @@
       if (ozelAd) {
         const ozelAdet = parseInt(document.getElementById('p_ozel_kkd_adet').value) || 1;
         const ozelPeriyot = document.getElementById('p_ozel_kkd_periyot').value;
-        const ozelTarih = document.getElementById('p_ozel_kkd_tarih').value || new Date().toISOString().slice(0, 10);
+        const ozelTarih = teslimTarihi;
         const ozelAciklama = document.getElementById('p_ozel_kkd_aciklama').value.trim();
         let ozelBitis = new Date(ozelTarih);
         if (ozelPeriyot === 'gunluk') ozelBitis.setDate(ozelBitis.getDate() + 1);
         else if (ozelPeriyot === 'haftalik') ozelBitis.setDate(ozelBitis.getDate() + 7);
-        else if (ozelPeriyot === 'aylik') ozelBitis.setMonth(ozelBitis.getMonth() + 1);
-        else if (ozelPeriyot === 'mevsimlik') ozelBitis.setMonth(ozelBitis.getMonth() + 6);
-        else ozelBitis.setFullYear(ozelBitis.getFullYear() + 1);
-
+        else ozelBitis.setMonth(ozelBitis.getMonth() + 1);
         db.kkd.push({ personel: ad, kategori: 'ozel', tur: ozelAd, beden: 'Standart', adet: ozelAdet, verilis: ozelTarih, degisim: ozelBitis.toISOString().slice(0, 10), aciklama: ozelAciklama || 'Özel KKD' });
       }
 
-      sync(); personelCiz(); kkdCiz(); closeModal('modal-personel');
+      // 2. MYK KARTI DOLDURULDUYSA SERTİFİKALARA AKTAR
+      const mykTur = document.getElementById('p_myk_tur').value;
+      const mykBitis = document.getElementById('p_myk_bitis').value;
+      if (mykTur && mykBitis) {
+        db.s.push({ id: Date.now() + 1, ad, tur: mykTur, kurum: document.getElementById('not_myk').value.trim(), bitis: mykBitis });
+      }
+
+      // 3. İLKYARDIMCI KARTI DOLDURULDUYSA SERTİFİKALARA AKTAR
+      const iyBitis = document.getElementById('p_iy_bitis').value;
+      if (iyBitis) {
+        db.s.push({ id: Date.now() + 2, ad, tur: 'İlk Yardımcı Sertifikası', kurum: document.getElementById('not_ilkyardim').value.trim(), bitis: iyBitis });
+      }
+
+      sync(); personelCiz(); sertifikaCiz(); kkdCiz(); closeModal('modal-personel');
+      alert(`${ad} personeli ve evrak bilgileri başarıyla kaydedildi!`);
     }
 
     // ================= PLANLAMA, KURUL, EKİPMAN & DİĞER MODÜLLER =================
