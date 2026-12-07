@@ -3,76 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECE EGE YAPI - İSG Yönetim Bilgi Sistemi</title>
+  <title>ECE EGE YAPI A.Ş. - SmartİSG Kurumsal Yönetim Sistemi</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <style>
     :root {
-      --sidebar: #0f172a;
+      --sidebar: #0b132b;
+      --sidebar-hover: #1c2541;
       --brand-blue: #0284c7;
-      --bg: #f3f4f6;
-      --border: #cbd5e1;
+      --brand-indigo: #4f46e5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
       --text: #0f172a;
       --text-muted: #64748b;
       --danger: #dc2626;
       --warning: #d97706;
       --success: #16a34a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }
-    aside { width: 290px; background: var(--sidebar); color: white; display: flex; flex-direction: column; flex-shrink: 0; }
-    .brand-box { padding: 16px; background: #ffffff; margin: 12px 14px; border-radius: 8px; text-align: center; }
-    .brand-logo-img { max-height: 50px; width: auto; object-fit: contain; }
-    .brand-portal-title { font-size: 0.72rem; font-weight: 800; color: #0f172a; margin-top: 4px; border-top: 1px solid #e2e8f0; padding-top: 4px; }
-    .nav-list { list-style: none; padding: 6px 0; flex: 1; overflow-y: auto; }
-    .nav-category { font-size: 0.65rem; color: #64748b; font-weight: 800; padding: 10px 20px 4px; text-transform: uppercase; }
-    .nav-item { padding: 10px 20px; display: flex; align-items: center; gap: 12px; color: #94a3b8; cursor: pointer; font-size: 0.86rem; transition: 0.2s; }
-    .nav-item:hover, .nav-item.active { background-color: rgba(255,255,255,0.06); color: #ffffff; border-left: 4px solid var(--brand-blue); }
-    .nav-item i { width: 18px; text-align: center; }
+    
+    /* SOL MENÜ (SMARTİSG KURUMSAL TASARIM) */
+    aside { width: 280px; background: var(--sidebar); color: white; display: flex; flex-direction: column; flex-shrink: 0; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
+    .brand-box { padding: 16px; background: #ffffff; margin: 14px; border-radius: 10px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .brand-logo-img { max-height: 46px; width: auto; object-fit: contain; }
+    .brand-portal-title { font-size: 0.72rem; font-weight: 800; color: #0f172a; margin-top: 6px; border-top: 1px solid #e2e8f0; padding-top: 5px; letter-spacing: 0.5px; }
+    .nav-list { list-style: none; padding: 4px 0; flex: 1; overflow-y: auto; }
+    .nav-category { font-size: 0.65rem; color: #94a3b8; font-weight: 800; padding: 12px 20px 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .nav-item { padding: 10px 20px; display: flex; align-items: center; gap: 12px; color: #cbd5e1; cursor: pointer; font-size: 0.85rem; transition: 0.2s; border-left: 4px solid transparent; }
+    .nav-item:hover { background-color: var(--sidebar-hover); color: #ffffff; }
+    .nav-item.active { background-color: rgba(2, 132, 199, 0.2); color: #38bdf8; border-left: 4px solid #38bdf8; font-weight: 700; }
+    .nav-item i { width: 18px; text-align: center; font-size: 0.95rem; }
+
+    /* ANA İÇERİK & ÜST BAR */
     main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
-    header { background: white; padding: 14px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .plant-badge { background: #fef3c7; border: 1px solid #fde68a; color: #b45309; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    header { background: var(--card); padding: 14px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+    .plant-badge { background: #fef3c7; border: 1px solid #fde68a; color: #b45309; padding: 4px 12px; border-radius: 20px; font-size: 0.76rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
     .cloud-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; background: #e0f2fe; color: #0369a1; }
-    .auth-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.2s; }
+    .auth-badge { padding: 5px 14px; border-radius: 20px; font-size: 0.76rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.2s; }
     .auth-badge.locked { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
     .auth-badge.unlocked { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-    .content { padding: 24px 28px; flex: 1; }
-    
-    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .metric-card { background: white; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
-    .metric-num { font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
-    .metric-title { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .content { padding: 22px 28px; flex: 1; }
 
-    .skills-summary-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .skill-stat-card { background: white; padding: 12px 16px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 14px; border-left: 5px solid #cbd5e1; }
+    /* KOKPİT & METRİK KARTLARI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { background: var(--card); padding: 16px 18px; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .kpi-title { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-num { font-size: 1.65rem; font-weight: 900; margin-top: 4px; color: var(--text); }
+    .kpi-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .kpi-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+
+    /* DASHBOARD PANELLERİ */
+    .dash-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 1100px) { .dash-grid { grid-template-columns: 1fr; } }
+    .panel-box { background: var(--card); border-radius: 10px; border: 1px solid var(--border); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .panel-title { font-size: 0.95rem; font-weight: 800; color: var(--text); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+
+    /* İLERLEME ÇUBUKLARI (PROGRESS BAR) */
+    .prog-wrap { margin-bottom: 14px; }
+    .prog-header { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+    .prog-bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .prog-bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+    /* YETKİNLİK SAYIM KARTLARI */
+    .skills-summary-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .skill-stat-card { background: white; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 14px; border-left: 5px solid #cbd5e1; }
     .skill-stat-card.red { border-left-color: #ef4444; background: #fff5f5; }
     .skill-stat-card.orange { border-left-color: #f97316; background: #fffaf0; }
     .skill-stat-card.blue { border-left-color: #0284c7; background: #f0f9ff; }
-    .skill-stat-num { font-size: 1.4rem; font-weight: 900; line-height: 1; }
-    .skill-stat-label { font-size: 0.76rem; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .skill-stat-num { font-size: 1.5rem; font-weight: 900; line-height: 1; }
+    .skill-stat-label { font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; }
+    .skill-stat-req { font-size: 0.72rem; font-weight: 600; margin-top: 3px; }
 
+    /* TABLOLAR & BUTONLAR */
     .table-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
-    .search-box { position: relative; width: 320px; }
-    .search-box input { width: 100%; padding: 8px 12px 8px 34px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; outline: none; }
-    .search-box i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
-    .btn { padding: 8px 14px; border-radius: 6px; font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; }
+    .search-box { position: relative; width: 300px; }
+    .search-box input { width: 100%; padding: 8px 12px 8px 34px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.86rem; outline: none; background: white; }
+    .search-box i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .btn { padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 7px; transition: 0.15s; }
     .btn-primary { background: var(--brand-blue); color: white; }
+    .btn-primary:hover { background: #0369a1; }
     .btn-excel { background: #107c41; color: white; }
+    .btn-excel:hover { background: #0b5a2f; }
     .btn-outline { background: white; color: #334155; border: 1px solid var(--border); }
     .btn-outline:hover { background: #f8fafc; }
-    .btn-action-edit { background: #0284c7; color: white; padding: 6px 10px; font-size: 0.80rem; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 4px; }
-    .btn-action-edit:hover { background: #0369a1; }
-    .btn-action-del { background: var(--danger); color: white; padding: 6px 10px; font-size: 0.80rem; border-radius: 6px; cursor: pointer; border: none; }
-    .btn-action-folder { background: #059669; color: white; padding: 6px 10px; font-size: 0.80rem; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 4px; }
-    .btn-action-folder:hover { background: #047857; }
-    .btn-action-print { background: #7c3aed; color: white; padding: 6px 10px; font-size: 0.80rem; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 4px; }
-    .btn-action-print:hover { background: #6d28d9; }
-    .table-container { background: white; border-radius: 8px; border: 1px solid var(--border); overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.86rem; }
-    th { background: #f8fafc; padding: 12px 14px; color: #334155; font-weight: 700; border-bottom: 1px solid var(--border); }
-    td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .btn-filter { padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: white; color: #475569; }
+    .btn-filter.active { background: var(--sidebar); color: white; border-color: var(--sidebar); }
+
+    .btn-action-edit { background: #0284c7; color: white; padding: 5px 9px; font-size: 0.78rem; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-action-del { background: var(--danger); color: white; padding: 5px 9px; font-size: 0.78rem; border-radius: 6px; cursor: pointer; border: none; }
+    .btn-action-folder { background: #059669; color: white; padding: 5px 9px; font-size: 0.78rem; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-action-print { background: #7c3aed; color: white; padding: 5px 9px; font-size: 0.78rem; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 4px; }
+
+    .table-container { background: white; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem; }
+    th { background: #f8fafc; padding: 12px 14px; color: #334155; font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr:hover td { background: #f8fafc; }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
     .badge-success { background: #dcfce7; color: var(--success); }
     .badge-warning { background: #fef3c7; color: var(--warning); }
     .badge-danger { background: #fee2e2; color: var(--danger); }
@@ -80,16 +112,17 @@
     .badge-season-yaz { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
     .badge-season-ozel { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
 
-    .cert-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2px; margin: 2px 0; }
+    .cert-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 0.71rem; font-weight: 800; text-transform: uppercase; margin: 2px 0; }
     .cert-ilkyardim { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
     .cert-vinc { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
     .cert-kaynak { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .cert-forklift { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
     .cert-diger { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
-    .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.2s; }
+    /* MODALLAR */
+    .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.2s; backdrop-filter: blur(2px); }
     .modal.active { opacity: 1; visibility: visible; }
-    .modal-content { background: white; width: 700px; border-radius: 8px; padding: 24px; max-height: 92vh; overflow-y: auto; }
+    .modal-content { background: white; width: 700px; border-radius: 10px; padding: 24px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
@@ -98,7 +131,7 @@
     .hidden { display: none !important; }
 
     .season-selector { display: flex; gap: 12px; margin-bottom: 12px; }
-    .season-radio-box { flex: 1; border: 2px solid var(--border); padding: 10px; border-radius: 8px; cursor: pointer; text-align: center; font-weight: 700; font-size: 0.88rem; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .season-radio-box { flex: 1; border: 2px solid var(--border); padding: 10px; border-radius: 8px; cursor: pointer; text-align: center; font-weight: 700; font-size: 0.86rem; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .season-radio-box.selected-kis { border-color: #4338ca; background: #e0e7ff; color: #312e81; }
     .season-radio-box.selected-yaz { border-color: #c2410c; background: #ffedd5; color: #7c2d12; }
     .season-radio-box.selected-yok { border-color: #64748b; background: #f1f5f9; color: #334155; }
@@ -108,8 +141,10 @@
     .kiyafet-row-controls { display: flex; align-items: center; gap: 8px; }
     .kiyafet-row select { width: 110px; padding: 4px 8px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 4px; }
     .kiyafet-row input[type="number"] { width: 65px; padding: 4px 6px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; }
-
     .ozel-kkd-box { background: #fefce8; border: 1px solid #fef08a; padding: 12px; border-radius: 6px; margin-top: 14px; }
+
+    .class-card { border: 2px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 14px; cursor: pointer; transition: all 0.2s; background: white; display: flex; justify-content: space-between; align-items: center; }
+    .class-card.selected { border-color: var(--brand-blue); background: #eff6ff; }
 
     @media print {
       body * { visibility: hidden; }
@@ -123,21 +158,26 @@
     <div class="brand-box">
       <img src="ece_logo.png" alt="ECE EGE YAPI" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
       <div id="logo-fallback" style="display:none; font-size: 1.15rem; font-weight:900; color:#0f172a;">ECE EGE YAPI A.Ş.</div>
-      <div class="brand-portal-title">İSG YÖNETİM PORTALI</div>
+      <div class="brand-portal-title">SMARTİSG YÖNETİM PORTALI</div>
     </div>
     <ul class="nav-list">
-      <div class="nav-category">PERSONEL & SAĞLIK</div>
-      <li class="nav-item active" onclick="switchNav('personel', this)"><i class="fa-solid fa-users"></i> Personel & Muayene Takibi</li>
+      <div class="nav-category">GENEL BAKIŞ</div>
+      <li class="nav-item active" onclick="switchNav('kokpit', this)"><i class="fa-solid fa-chart-pie"></i> Yönetim Kokpiti (Özet)</li>
+
+      <div class="nav-category">PERSONEL & YETKİNLİK</div>
+      <li class="nav-item" onclick="switchNav('personel', this)"><i class="fa-solid fa-users"></i> Personel & Muayene Takibi</li>
       <li class="nav-item" onclick="switchNav('sertifika', this)"><i class="fa-solid fa-award"></i> İlk Yardım & MYK Belgeleri</li>
-      <li class="nav-item" onclick="switchNav('kkd', this)"><i class="fa-solid fa-vest"></i> KKD & Kıyafet Takibi</li>
+      <li class="nav-item" onclick="switchNav('kkd', this)"><i class="fa-solid fa-vest"></i> KKD & Mevsimlik Kıyafet</li>
+      <li class="nav-item" onclick="switchNav('kurul', this)"><i class="fa-solid fa-people-group"></i> İSG Kurulu & Acil Ekipler</li>
       
-      <div class="nav-category">SAHA GÜVENLİĞİ</div>
+      <div class="nav-category">SAHA & EKİPMAN GÜVENLİĞİ</div>
+      <li class="nav-item" onclick="switchNav('ekipman', this)"><i class="fa-solid fa-gears"></i> Periyodik Ekipman Kontrolü</li>
       <li class="nav-item" onclick="switchNav('dof', this)"><i class="fa-solid fa-clipboard-check"></i> Saha Denetimi & DÖF</li>
       <li class="nav-item" onclick="switchNav('izin', this)"><i class="fa-solid fa-file-signature"></i> Özel İş İzinleri (PTW)</li>
       <li class="nav-item" onclick="switchNav('kazalar', this)"><i class="fa-solid fa-triangle-exclamation"></i> İş Kazası Defteri</li>
 
       <div class="nav-category">YASAL AYARLAR & MEVZUAT</div>
-      <li class="nav-item" onclick="switchNav('siniflar', this)" style="color:#38bdf8; font-weight:700;"><i class="fa-solid fa-sliders"></i> İSG Sınıf Ayarları</li>
+      <li class="nav-item" onclick="switchNav('siniflar', this)" style="color:#38bdf8;"><i class="fa-solid fa-sliders"></i> İSG Sınıf Ayarları</li>
       <li class="nav-item" onclick="switchNav('istatistik', this)"><i class="fa-solid fa-calculator"></i> SGK Kaza Oranları Motoru</li>
     </ul>
   </aside>
@@ -145,64 +185,140 @@
   <main>
     <header>
       <div>
-        <h2 style="font-size:1.15rem; font-weight:800;" id="pageTitle">Personel Eğitim & Sağlık İzleme</h2>
-        <div style="display:flex; gap:8px; margin-top:4px;">
+        <h2 style="font-size:1.15rem; font-weight:800;" id="pageTitle">SmartİSG Yönetim Kokpiti</h2>
+        <div style="display:flex; gap:8px; margin-top:4px; flex-wrap:wrap;">
           <div class="plant-badge" id="headerBadge"><i class="fa-solid fa-shield-halved"></i> Aktif Sınıf: TEHLİKELİ (Eğitim: 2 Yıl / Muayene: 3 Yıl)</div>
           <div class="cloud-badge" id="cloudStatus"><i class="fa-solid fa-cloud-arrow-up"></i> Bulut Hazır</div>
-          <!-- YÖNETİCİ KİLİT BUTONU -->
           <div class="auth-badge locked" id="authBadge" onclick="toggleYoneticiModu()">
             <i class="fa-solid fa-lock" id="authIcon"></i> <span id="authText">Salt Okunur (Görüntüleme)</span>
           </div>
         </div>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn btn-excel" onclick="excelIndir()"><i class="fa-solid fa-file-excel"></i> Excel Çıktısı (.xlsx)</button>
+        <button class="btn btn-excel" onclick="excelIndir()"><i class="fa-solid fa-file-excel"></i> Genel Excel Raporu (.xlsx)</button>
       </div>
     </header>
 
     <div class="content">
-      <!-- GENEL SAYAÇLAR -->
-      <div class="metric-grid">
-        <div class="metric-card"><div><div class="metric-title">Toplam Personel</div><div class="metric-num" id="stat_toplam_p">0</div></div><i class="fa-solid fa-users" style="font-size:1.4rem; color:var(--brand-blue);"></i></div>
-        <div class="metric-card"><div><div class="metric-title">Yenileme Alarmı</div><div class="metric-num" id="stat_alarm" style="color:var(--danger)">0</div></div><i class="fa-solid fa-bell" style="font-size:1.4rem; color:var(--danger);"></i></div>
-        <div class="metric-card"><div><div class="metric-title">Açık DÖF</div><div class="metric-num" id="stat_acik_dof" style="color:var(--warning)">0</div></div><i class="fa-solid fa-clipboard-check" style="font-size:1.4rem; color:var(--warning);"></i></div>
-        <div class="metric-card"><div><div class="metric-title">Kaza Sayısı</div><div class="metric-num" id="stat_kaza">0</div></div><i class="fa-solid fa-bandage" style="font-size:1.4rem; color:#475569;"></i></div>
-      </div>
+      <!-- 0. YÖNETİM KOKPİTİ (SMARTİSG DASHBOARD) -->
+      <section id="sec-kokpit">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-title">Aktif Çalışan</div>
+              <div class="kpi-num" id="dash_personel">0</div>
+              <div class="kpi-sub">Tehlikeli Sınıf</div>
+            </div>
+            <div class="kpi-icon" style="background:#e0f2fe; color:#0284c7;"><i class="fa-solid fa-users"></i></div>
+          </div>
 
-      <!-- İLK YARDIM VE MYK CANLI ADET ÇUBUĞU -->
-      <div class="skills-summary-bar">
-        <div class="skill-stat-card red">
-          <i class="fa-solid fa-heart-pulse" style="font-size: 1.8rem; color:#ef4444;"></i>
-          <div>
-            <div class="skill-stat-num" id="stat_ilkyardim" style="color:#b91c1c;">0</div>
-            <div class="skill-stat-label">İlk Yardımcı Personel</div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-title">Kritik Yenileme Alarmı</div>
+              <div class="kpi-num" id="dash_alarm" style="color:var(--danger);">0</div>
+              <div class="kpi-sub">Eğitim / Muayene / Belge</div>
+            </div>
+            <div class="kpi-icon" style="background:#fee2e2; color:#dc2626;"><i class="fa-solid fa-bell"></i></div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-title">Açık Saha DÖF</div>
+              <div class="kpi-num" id="dash_dof" style="color:var(--warning);">0</div>
+              <div class="kpi-sub">Aksiyon Bekleyen</div>
+            </div>
+            <div class="kpi-icon" style="background:#fef3c7; color:#d97706;"><i class="fa-solid fa-clipboard-check"></i></div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-title">Ekipman Periyodik Kontrol</div>
+              <div class="kpi-num" id="dash_ekipman" style="color:#4f46e5;">0</div>
+              <div class="kpi-sub">Kayıtlı Makine / Vinç</div>
+            </div>
+            <div class="kpi-icon" style="background:#e0e7ff; color:#4f46e5;"><i class="fa-solid fa-gears"></i></div>
           </div>
         </div>
 
-        <div class="skill-stat-card orange">
-          <i class="fa-solid fa-dolly" style="font-size: 1.8rem; color:#f97316;"></i>
-          <div>
-            <div class="skill-stat-num" id="stat_vinc" style="color:#c2410c;">0</div>
-            <div class="skill-stat-label">Köprülü Vinç Operatörü</div>
+        <!-- YASAL YETKİNLİK & MEVZUAT YETERLİLİK KARTLARI -->
+        <div class="skills-summary-bar">
+          <div class="skill-stat-card red">
+            <i class="fa-solid fa-heart-pulse" style="font-size: 2rem; color:#ef4444;"></i>
+            <div>
+              <div class="skill-stat-num" id="stat_ilkyardim" style="color:#b91c1c;">0</div>
+              <div class="skill-stat-label">İlk Yardımcı Personel</div>
+              <div class="skill-stat-req" id="req_ilkyardim" style="color:#b91c1c;">Yasal Zorunluluk: Hesaplanıyor...</div>
+            </div>
+          </div>
+
+          <div class="skill-stat-card orange">
+            <i class="fa-solid fa-dolly" style="font-size: 2rem; color:#f97316;"></i>
+            <div>
+              <div class="skill-stat-num" id="stat_vinc" style="color:#c2410c;">0</div>
+              <div class="skill-stat-label">Köprülü Vinç Operatörü</div>
+              <div class="skill-stat-req" style="color:#9a3412;">MYK / Operatör Belgeli</div>
+            </div>
+          </div>
+
+          <div class="skill-stat-card blue">
+            <i class="fa-solid fa-fire-burner" style="font-size: 2rem; color:#0284c7;"></i>
+            <div>
+              <div class="skill-stat-num" id="stat_kaynak" style="color:#0369a1;">0</div>
+              <div class="skill-stat-label">Çelik Kaynakçısı (MYK)</div>
+              <div class="skill-stat-req" style="color:#075985;">Mesleki Yeterlilik Belgeli</div>
+            </div>
           </div>
         </div>
 
-        <div class="skill-stat-card blue">
-          <i class="fa-solid fa-fire-burner" style="font-size: 1.8rem; color:#0284c7;"></i>
-          <div>
-            <div class="skill-stat-num" id="stat_kaynak" style="color:#0369a1;">0</div>
-            <div class="skill-stat-label">Çelik Kaynakçısı (MYK)</div>
+        <div class="dash-grid">
+          <!-- SOL PANEL: YASAL UYUMLULUK ORANLARI -->
+          <div class="panel-box">
+            <div class="panel-title">
+              <span><i class="fa-solid fa-shield-check" style="color:var(--success);"></i> Fabrika İSG Mevzuat Uyumluluk Oranları</span>
+            </div>
+            
+            <div class="prog-wrap">
+              <div class="prog-header"><span>Temel İSG Eğitimleri Geçerlilik Oranı</span><span id="pct_egitim">%0</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar-fill" id="bar_egitim" style="width:0%; background:#0284c7;"></div></div>
+            </div>
+
+            <div class="prog-wrap">
+              <div class="prog-header"><span>Periyodik Sağlık Muayeneleri Geçerlilik Oranı</span><span id="pct_saglik">%0</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar-fill" id="bar_saglik" style="width:0%; background:#16a34a;"></div></div>
+            </div>
+
+            <div class="prog-wrap">
+              <div class="prog-header"><span>Saha DÖF Kapatma Performansı</span><span id="pct_dof">%100</span></div>
+              <div class="prog-bar-bg"><div class="prog-bar-fill" id="bar_dof" style="width:100%; background:#f59e0b;"></div></div>
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-top:16px; font-size:0.82rem; color:#475569;">
+              <strong><i class="fa-solid fa-circle-info" style="color:var(--brand-blue);"></i> Mevzuat Notu:</strong> İlk Yardım Yönetmeliği gereği Tehlikeli sınıfta yer alan işyerlerinde <strong>her 15 çalışana kadar 1 ilk yardımcı</strong> bulundurulması yasal zorunluluktur.
+            </div>
+          </div>
+
+          <!-- SAĞ PANEL: ACİL AKSİYON & YAKLAŞAN YENİLEMELER -->
+          <div class="panel-box">
+            <div class="panel-title">
+              <span><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i> Acil Müdahale & Yaklaşan Yenilemeler</span>
+            </div>
+            <div id="dash_uyari_listesi" style="max-height: 240px; overflow-y: auto; font-size: 0.83rem;"></div>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- 1. PERSONEL SEKMESİ -->
-      <section id="sec-personel">
+      <section id="sec-personel" class="hidden">
         <div class="table-actions">
-          <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="p_ara" placeholder="Ad, T.C. No veya Görev Ara..." oninput="personelCiz()"></div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="p_ara" placeholder="Ad, T.C. No veya Görev Ara..." oninput="personelCiz()"></div>
+            <button class="btn-filter active" id="flt_p_all" onclick="setPersonelFilter('all')">Tümü</button>
+            <button class="btn-filter" id="flt_p_expired" onclick="setPersonelFilter('expired')" style="color:#dc2626;">Süresi Dolan / Eksik</button>
+            <button class="btn-filter" id="flt_p_valid" onclick="setPersonelFilter('valid')" style="color:#16a34a;">Geçerli Olanlar</button>
+          </div>
           
           <div style="display:flex; gap:8px; align-items:center;">
-            <button class="btn btn-outline" onclick="ornekSablonIndir()"><i class="fa-solid fa-download"></i> Şablon Excel İndir</button>
+            <button class="btn btn-outline" onclick="ornekSablonIndir()"><i class="fa-solid fa-download"></i> Şablon İndir</button>
             <input type="file" id="excelYukleInput" accept=".xlsx, .xls" style="display:none;" onchange="excelHazirla(event)">
             <button class="btn btn-excel" onclick="guvenliGorev('excel_yukle')"><i class="fa-solid fa-file-import"></i> Excel'den Güncelle</button>
             <button class="btn btn-primary" onclick="guvenliGorev('yeni_personel')"><i class="fa-solid fa-plus"></i> Yeni Personel</button>
@@ -310,6 +426,56 @@
         </div>
       </section>
 
+      <!-- 4B. İSG KURULU & ACİL DURUM EKİPLERİ -->
+      <section id="sec-kurul" class="hidden">
+        <div class="table-actions">
+          <div style="font-size:0.88rem; color:#475569; font-weight:600;">6331 Sayılı Kanun Kapsamında İSG Kurul Üyeleri ve Acil Durum Ekipleri</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" onclick="kurulListesiYazdir()"><i class="fa-solid fa-print"></i> Pano Listesi Yazdır (A4)</button>
+            <button class="btn btn-primary" onclick="guvenliGorev('yeni_kurul')"><i class="fa-solid fa-plus"></i> Görevli / Ekip Üyesi Ekle</button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Personel Adı Soyadı</th>
+                <th>Kurul / Ekip Görevi</th>
+                <th>Atama Tarihi</th>
+                <th>Telefon / Dahili</th>
+                <th style="text-align:center;">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="kurulTablo"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4C. PERİYODİK EKİPMAN KONTROLÜ -->
+      <section id="sec-ekipman" class="hidden">
+        <div class="table-actions">
+          <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="ekipman_ara" placeholder="Vinç, Kompresör, Kazan Ara..." oninput="ekipmanCiz()"></div>
+          <button class="btn btn-primary" onclick="guvenliGorev('yeni_ekipman')"><i class="fa-solid fa-plus"></i> Yeni Ekipman / Periyodik Kontrol Ekle</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Ekipman / Makine Adı</th>
+                <th>Kategori</th>
+                <th>Seri No / Kapasite</th>
+                <th>Son Kontrol Tarihi</th>
+                <th>Gelecek Kontrol Tarihi</th>
+                <th>Durum</th>
+                <th>Kontrol Kuruluşu</th>
+                <th style="text-align:center;">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="ekipmanTablo"></tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- 5. DÖF -->
       <section id="sec-dof" class="hidden">
         <div class="table-actions"><button class="btn btn-primary" onclick="guvenliGorev('dof_ac')"><i class="fa-solid fa-plus"></i> DÖF Aç</button></div>
@@ -342,7 +508,7 @@
     </div>
   </main>
 
-  <!-- MODAL: PERSONEL KAYIT & MEVSİMSEL/GÜNLÜK-HAFTALIK KKD SEÇİMİ -->
+  <!-- MODAL: PERSONEL KAYIT & KIYAFET DAĞITIM -->
   <div class="modal" id="modal-personel">
     <div class="modal-content">
       <div class="modal-header">
@@ -526,6 +692,65 @@
     </div>
   </div>
 
+  <!-- MODAL: KURUL & ACİL DURUM EKİBİ -->
+  <div class="modal" id="modal-kurul">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3>İSG Kurulu / Acil Durum Ekibi Ataması</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kurul')"></i>
+      </div>
+      <div class="form-group">
+        <label>Personel Adı Soyadı</label>
+        <input type="text" id="kr_ad" list="personelListesiDatalist" placeholder="Personel seçin veya yazın">
+      </div>
+      <div class="form-group">
+        <label>Kurul / Ekip Görevi</label>
+        <select id="kr_gorev">
+          <option value="İSG Kurulu - İşveren / Vekili">İSG Kurulu - İşveren / Vekili</option>
+          <option value="İSG Kurulu - İş Güvenliği Uzmanı">İSG Kurulu - İş Güvenliği Uzmanı</option>
+          <option value="İSG Kurulu - İşyeri Hekimi">İSG Kurulu - İşyeri Hekimi</option>
+          <option value="İSG Kurulu - Baş Çalışan Temsilcisi">İSG Kurulu - Baş Çalışan Temsilcisi</option>
+          <option value="İSG Kurulu - Çalışan Temsilcisi">İSG Kurulu - Çalışan Temsilcisi</option>
+          <option value="Acil Durum - Söndürme Ekibi">🔥 Acil Durum - Söndürme Ekibi</option>
+          <option value="Acil Durum - Kurtarma Ekibi">⛑️ Acil Durum - Kurtarma Ekibi</option>
+          <option value="Acil Durum - Koruma Ekibi">🛡️ Acil Durum - Koruma Ekibi</option>
+          <option value="Acil Durum - İlk Yardım Ekibi">🏥 Acil Durum - İlk Yardım Ekibi</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Atama Tarihi</label><input type="date" id="kr_tarih"></div>
+      <div class="form-group"><label>İletişim / Dahili No</label><input type="text" id="kr_tel" placeholder="05XX XXX XX XX"></div>
+      <div class="modal-footer"><button class="btn btn-primary" onclick="kurulEkle()">Kaydet</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERİYODİK EKİPMAN KONTROLÜ -->
+  <div class="modal" id="modal-ekipman">
+    <div class="modal-content" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3>Yeni Ekipman / Periyodik Kontrol</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-ekipman')"></i>
+      </div>
+      <div class="form-group"><label>Ekipman / Makine Adı</label><input type="text" id="eq_ad" placeholder="Örn: 10 Ton Köprülü Tavan Vinci - Hol 1"></div>
+      <div class="form-group">
+        <label>Kategori</label>
+        <select id="eq_kat">
+          <option>Kaldırma & İletme (Vinç / Forklift)</option>
+          <option>Basınçlı Kaplar (Kompresör / Hava Tankı)</option>
+          <option>Elektrik Topraklama & Paratoner</option>
+          <option>Havalandırma & Boyahane Tesisatı</option>
+          <option>Yangın Söndürme Tesisatı</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Seri No / Kapasite</label><input type="text" id="eq_seri" placeholder="Örn: SN-202499 / 10 Ton"></div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;"><label>Son Kontrol Tarihi</label><input type="date" id="eq_son" onchange="ekipmanTarihHesapla()"></div>
+        <div class="form-group" style="flex:1;"><label>Gelecek Kontrol Tarihi</label><input type="date" id="eq_gelecek"></div>
+      </div>
+      <div class="form-group"><label>Kontrol Yapan Akredite Kuruluş</label><input type="text" id="eq_kurum" placeholder="Örn: Türk Loydu / Makine Müh. Odası"></div>
+      <div class="modal-footer"><button class="btn btn-primary" onclick="ekipmanEkle()">Kaydet</button></div>
+    </div>
+  </div>
+
   <!-- MODAL: YENİ SERTİFİKA / MYK BELGESİ EKLE -->
   <div class="modal" id="modal-sertifika">
     <div class="modal-content" style="max-width: 520px;">
@@ -601,65 +826,7 @@
   </div>
 
   <!-- YAZDIRMA ALANI -->
-  <div id="print-area" style="display:none; padding: 40px; font-family: 'Segoe UI', Arial, sans-serif; color: #000; background: white;">
-    <div style="border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-      <div>
-        <h2 style="font-size: 1.35rem; font-weight: 900; margin: 0;">ECE EGE YAPI A.Ş.</h2>
-        <div style="font-size: 0.9rem; font-weight: 700; color: #444; margin-top: 4px;">KİŞİSEL KORUYUCU DONANIM (KKD) VE İŞ KIYAFETİ TESLİM - ZİMMET TUTANAĞI</div>
-      </div>
-      <div style="text-align: right; font-size: 0.85rem;">
-        <div><strong>Form No:</strong> İSG-FRM-08</div>
-        <div id="print_tarih">Teslim Tarihi: </div>
-      </div>
-    </div>
-
-    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem;">
-      <tr>
-        <td style="border: 1px solid #000; padding: 8px; width: 25%; font-weight: bold; background: #f2f2f2;">Personel Adı Soyadı</td>
-        <td style="border: 1px solid #000; padding: 8px; width: 25%;" id="print_ad"></td>
-        <td style="border: 1px solid #000; padding: 8px; width: 25%; font-weight: bold; background: #f2f2f2;">T.C. Kimlik No</td>
-        <td style="border: 1px solid #000; padding: 8px; width: 25%;" id="print_tc"></td>
-      </tr>
-      <tr>
-        <td style="border: 1px solid #000; padding: 8px; font-weight: bold; background: #f2f2f2;">Görevi / Pozisyonu</td>
-        <td style="border: 1px solid #000; padding: 8px;" id="print_gorev"></td>
-        <td style="border: 1px solid #000; padding: 8px; font-weight: bold; background: #f2f2f2;">Dağıtım Türü / Açıklama</td>
-        <td style="border: 1px solid #000; padding: 8px;" id="print_sezon"></td>
-      </tr>
-    </table>
-
-    <div style="font-weight: bold; font-size: 0.95rem; margin-bottom: 8px;">TESLİM EDİLEN MALZEME VE DONANIM LİSTESİ:</div>
-    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.88rem;">
-      <thead>
-        <tr style="background: #f2f2f2;">
-          <th style="border: 1px solid #000; padding: 8px; width: 6%; text-align: center;">S.No</th>
-          <th style="border: 1px solid #000; padding: 8px;">Malzeme / Kıyafet Adı</th>
-          <th style="border: 1px solid #000; padding: 8px; width: 16%;">Beden / Numara</th>
-          <th style="border: 1px solid #000; padding: 8px; width: 12%; text-align: center;">Miktar</th>
-          <th style="border: 1px solid #000; padding: 8px; width: 28%;">Açıklama / Kullanım Notu</th>
-        </tr>
-      </thead>
-      <tbody id="print_malzeme_listesi"></tbody>
-    </table>
-
-    <div style="font-size: 0.78rem; line-height: 1.4; border: 1px solid #666; padding: 10px; margin-bottom: 30px; text-align: justify;">
-      <strong>TAAHHÜTNAME:</strong> 6331 sayılı İş Sağlığı ve Güvenliği Kanunu ve Kişisel Koruyucu Donanımların İşyerlerinde Kullanılması Hakkında Yönetmelik gereğince tarafıma teslim edilen yukarıdaki malzemeleri çalışırken eksiksiz ve talimatlara uygun olarak kullanacağımı, koruyacağımı, kasıtlı veya kusurlu olarak zayi olması durumunda yenisini talep edeceğimi ve işten ayrılmam durumunda iade edeceğimi kabul ve taahhüt ederim.
-    </div>
-
-    <table style="width: 100%; margin-top: 40px;">
-      <tr>
-        <td style="width: 50%; text-align: center;">
-          <div style="font-weight: bold;">TESLİM EDEN (İSG / İdari İşler)</div>
-          <div style="margin-top: 50px;">İmza / Kaşe</div>
-        </td>
-        <td style="width: 50%; text-align: center;">
-          <div style="font-weight: bold;">TESLİM ALAN (Çalışan)</div>
-          <div id="print_imza_ad" style="margin-top: 4px; font-size: 0.85rem;"></div>
-          <div style="margin-top: 35px;">İmza</div>
-        </td>
-      </tr>
-    </table>
-  </div>
+  <div id="print-area" style="display:none; padding: 40px; font-family: 'Segoe UI', Arial, sans-serif; color: #000; background: white;"></div>
 
   <!-- Diğer Modallar -->
   <div class="modal" id="modal-dof"><div class="modal-content"><div class="modal-header"><h3>DÖF Aç</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-dof')"></i></div><div class="form-group"><label>Tarih</label><input type="date" id="dof_tarih"></div><div class="form-group"><label>Bölüm</label><input type="text" id="dof_bolum"></div><div class="form-group"><label>Tespit</label><textarea id="dof_tespit"></textarea></div><div class="form-group"><label>Aksiyon</label><textarea id="dof_aksiyon"></textarea></div><div class="form-group"><label>Sorumlu</label><input type="text" id="dof_sorumlu"></div><div class="form-group"><label>Statü</label><select id="dof_statu"><option>Açık</option><option>Kapatıldı</option></select></div><div class="modal-footer"><button class="btn btn-primary" onclick="dofEkle()">Kaydet</button></div></div></div>
@@ -671,7 +838,6 @@
     const MASTER_KEY = '$2a$10$AgSMqKfELFxqPVn8PEo3ie2lsSPAbvq/nawt/ATJSKDHJgJUjPs6u';
     const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
-    // YÖNETİCİ ŞİFRESİ (İSTEDİĞİNİZ ŞİFREYİ BURAYA YAZABİLİRSİNİZ)
     const YONETICI_SIFRE = "1923";
     let isYoneticiAktif = false;
 
@@ -682,15 +848,17 @@
       izin: JSON.parse(localStorage.getItem('isg_izin')) || [],
       k: JSON.parse(localStorage.getItem('isg_k')) || [],
       kkd: JSON.parse(localStorage.getItem('isg_kkd')) || [],
+      kurul: JSON.parse(localStorage.getItem('isg_kurul')) || [],
+      ekipman: JSON.parse(localStorage.getItem('isg_ekipman')) || [],
       ayar: JSON.parse(localStorage.getItem('isg_ayar')) || {
         sinif: 'tehlikeli', egitimYil: 2, saglikYil: 3, baslik: 'TEHLİKELİ (Eğitim: 2 Yıl / Muayene: 3 Yıl)'
       }
     };
 
     let secilenMevsim = 'kis';
+    let aktifPersonelFiltre = 'all';
     let yuklenecekGeciciExcelRows = [];
 
-    // GÜVENLİK VE YÖNETİCİ KİLİT MEKANİZMASI
     function toggleYoneticiModu() {
       if (isYoneticiAktif) {
         isYoneticiAktif = false;
@@ -723,7 +891,6 @@
       }
     }
 
-    // Yetki gerektiren işlemleri koruma fonksiyonu
     function guvenliGorev(islem, parametre) {
       if (!isYoneticiAktif) {
         const girilen = prompt("Bu işlem için İSG Yönetici Şifresi gereklidir:\n(Fabrika ortak ağında salt okunur moddasınız)");
@@ -736,13 +903,14 @@
         }
       }
 
-      // Yetki verildiyse ilgili işlemi başlat
       if (islem === 'yeni_personel') openPersonelModal();
       else if (islem === 'personel_duzenle') personelDuzenleByIndex(parametre);
       else if (islem === 'sil') silByIndex(parametre.kat, parametre.idx);
       else if (islem === 'excel_yukle') document.getElementById('excelYukleInput').click();
       else if (islem === 'sinif_kaydet') sinifAyariKaydet();
       else if (islem === 'yeni_sertifika') openModal('modal-sertifika');
+      else if (islem === 'yeni_kurul') openModal('modal-kurul');
+      else if (islem === 'yeni_ekipman') openModal('modal-ekipman');
       else if (islem === 'dof_ac') openModal('modal-dof');
       else if (islem === 'izin_ac') openModal('modal-izin');
       else if (islem === 'kaza_bildir') openModal('modal-kaza');
@@ -757,25 +925,14 @@
 
     function parseTcNo(val) {
       if (!val && val !== 0) return '';
-      let str = '';
-      if (typeof val === 'number') {
-        str = val.toLocaleString('fullwide', { useGrouping: false });
-      } else {
-        str = String(val).trim();
-      }
+      let str = typeof val === 'number' ? val.toLocaleString('fullwide', { useGrouping: false }) : String(val).trim();
       str = str.replace(/[^0-9]/g, '');
-      if (str.length > 11) str = str.slice(0, 11);
-      return str;
+      return str.length > 11 ? str.slice(0, 11) : str;
     }
 
     function normalizeTr(text) {
       if (!text) return '';
-      return String(text)
-        .replace(/İ/g, 'i')
-        .replace(/I/g, 'i')
-        .replace(/ı/g, 'i')
-        .toLocaleLowerCase('tr')
-        .trim();
+      return String(text).replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i').toLocaleLowerCase('tr').trim();
     }
 
     function isIlkYardimci(text) {
@@ -794,19 +951,11 @@
     }
 
     function getCertBadgeHtml(tur) {
-      if (isIlkYardimci(tur)) {
-        return `<span class="cert-badge cert-ilkyardim"><i class="fa-solid fa-heart-pulse"></i> İlk Yardımcı</span>`;
-      }
-      if (isVinc(tur)) {
-        return `<span class="cert-badge cert-vinc"><i class="fa-solid fa-dolly"></i> Köprülü Vinç</span>`;
-      }
-      if (isKaynak(tur)) {
-        return `<span class="cert-badge cert-kaynak"><i class="fa-solid fa-fire-burner"></i> Çelik Kaynakçısı</span>`;
-      }
+      if (isIlkYardimci(tur)) return `<span class="cert-badge cert-ilkyardim"><i class="fa-solid fa-heart-pulse"></i> İlk Yardımcı</span>`;
+      if (isVinc(tur)) return `<span class="cert-badge cert-vinc"><i class="fa-solid fa-dolly"></i> Köprülü Vinç</span>`;
+      if (isKaynak(tur)) return `<span class="cert-badge cert-kaynak"><i class="fa-solid fa-fire-burner"></i> Çelik Kaynakçısı</span>`;
       const t = normalizeTr(tur);
-      if (t.includes('forklift')) {
-        return `<span class="cert-badge cert-forklift"><i class="fa-solid fa-truck-ramp-box"></i> Forklift</span>`;
-      }
+      if (t.includes('forklift')) return `<span class="cert-badge cert-forklift"><i class="fa-solid fa-truck-ramp-box"></i> Forklift</span>`;
       return `<span class="cert-badge cert-diger"><i class="fa-solid fa-certificate"></i> ${tur}</span>`;
     }
 
@@ -837,6 +986,8 @@
             db.izin = data.record.izin || db.izin;
             db.k = data.record.k || db.k;
             db.kkd = data.record.kkd || db.kkd;
+            db.kurul = data.record.kurul || db.kurul;
+            db.ekipman = data.record.ekipman || db.ekipman;
             if (data.record.ayar) db.ayar = data.record.ayar;
             for(let key in db) { localStorage.setItem('isg_' + key, JSON.stringify(db[key])); }
             updateCloudStatus('success', 'Bulut Canlı');
@@ -848,7 +999,7 @@
 
     async function sync() {
       for(let key in db) { localStorage.setItem('isg_' + key, JSON.stringify(db[key])); }
-      updateMetrics();
+      updateDashboard();
       hesaplaIstatistik();
       updateCloudStatus('loading', 'Buluta Yazılıyor...');
       try {
@@ -868,21 +1019,199 @@
     function switchNav(target, elem) {
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       elem.classList.add('active');
-      ['personel', 'siniflar', 'sertifika', 'kkd', 'dof', 'izin', 'kazalar', 'istatistik'].forEach(s => {
+      ['kokpit', 'personel', 'siniflar', 'sertifika', 'kkd', 'kurul', 'ekipman', 'dof', 'izin', 'kazalar', 'istatistik'].forEach(s => {
         const el = document.getElementById('sec-' + s);
         if(el) el.classList.add('hidden');
       });
       document.getElementById('sec-' + target).classList.remove('hidden');
       const titles = {
+        kokpit: 'SmartİSG Yönetim Kokpiti & Uyumluluk Özeti',
         personel: 'Personel Eğitim & Sağlık İzleme',
         siniflar: 'İSG Tehlike Sınıfı ve Periyot Ayarları',
         sertifika: 'İlk Yardımcı, MYK ve Sertifika Yönetimi',
-        kkd: 'KKD & Kıyafet Takip Paneli',
+        kkd: 'KKD & Mevsimlik Kıyafet Takip Paneli',
+        kurul: 'İSG Kurulu & Acil Durum Ekipleri',
+        ekipman: 'Periyodik Ekipman & İş Makinesi Kontrolleri',
         dof: 'DÖF & Saha Denetimi', izin: 'Özel İş İzinleri (PTW)', kazalar: 'İş Kazaları Defteri', istatistik: 'SGK Kaza Oranları'
       };
-      document.getElementById('pageTitle').innerText = titles[target] || 'İSG Sistemi';
+      document.getElementById('pageTitle').innerText = titles[target] || 'SmartİSG';
+      if (target === 'kokpit') updateDashboard();
       if (target === 'kkd') kkdCiz();
       if (target === 'sertifika') sertifikaCiz();
+      if (target === 'kurul') kurulCiz();
+      if (target === 'ekipman') ekipmanCiz();
+    }
+
+    function getStatus(dateStr) {
+      if(!dateStr) return { text: "Tarih Yok", cls: "badge-danger", diff: -999 };
+      const target = new Date(dateStr);
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      if (diff < 0) return { text: `Süresi Doldu (${Math.abs(diff)} gün)`, cls: "badge-danger", diff };
+      if (diff <= 30) return { text: `Yaklaştı (${diff} gün)`, cls: "badge-warning", diff };
+      return { text: `Geçerli (${diff} gün)`, cls: "badge-success", diff };
+    }
+
+    // ================= DASHBOARD / KOKPİT MOTORU =================
+    function updateDashboard() {
+      const toplamP = db.p.length;
+      document.getElementById('dash_personel').innerText = toplamP;
+      document.getElementById('dash_dof').innerText = db.dof.filter(x => x.statu !== 'Kapatıldı').length;
+      document.getElementById('dash_ekipman').innerText = db.ekipman.length;
+
+      let gecerliEgitim = 0, gecerliSaglik = 0, kritikAlarm = 0;
+      let uyarilarHtml = '';
+
+      db.p.forEach(p => {
+        const e = getStatus(p.egitim);
+        const s = getStatus(p.saglik);
+        if (e.diff > 0) gecerliEgitim++;
+        if (s.diff > 0) gecerliSaglik++;
+        if (e.diff <= 30 || s.diff <= 30) {
+          kritikAlarm++;
+          if (uyarilarHtml.length < 3000) {
+            uyarilarHtml += `<div style="padding:8px 10px; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center;">
+              <div><strong>${p.ad}</strong> <span style="color:#64748b; font-size:0.75rem;">(${p.gorev || 'Personel'})</span></div>
+              <span class="badge ${e.diff <= 0 || s.diff <= 0 ? 'badge-danger' : 'badge-warning'}">${e.diff <= 30 ? 'Eğitim: ' + e.text : 'Muayene: ' + s.text}</span>
+            </div>`;
+          }
+        }
+      });
+
+      document.getElementById('dash_alarm').innerText = kritikAlarm;
+      document.getElementById('dash_uyari_listesi').innerHTML = uyarilarHtml || '<div style="color:#16a34a; font-weight:700; padding:10px;"><i class="fa-solid fa-circle-check"></i> Kritik uyarı bulunmuyor.</div>';
+
+      // Yüzdeler
+      const egitimPct = toplamP > 0 ? Math.round((gecerliEgitim / toplamP) * 100) : 0;
+      const saglikPct = toplamP > 0 ? Math.round((gecerliSaglik / toplamP) * 100) : 0;
+      const dofPct = db.dof.length > 0 ? Math.round((db.dof.filter(x => x.statu === 'Kapatıldı').length / db.dof.length) * 100) : 100;
+
+      document.getElementById('pct_egitim').innerText = '%' + egitimPct;
+      document.getElementById('bar_egitim').style.width = egitimPct + '%';
+
+      document.getElementById('pct_saglik').innerText = '%' + saglikPct;
+      document.getElementById('bar_saglik').style.width = saglikPct + '%';
+
+      document.getElementById('pct_dof').innerText = '%' + dofPct;
+      document.getElementById('bar_dof').style.width = dofPct + '%';
+
+      // Yetkinlik Sayaçları ve Mevzuat Karşılaştırması
+      const ilkYardimKumesi = new Set();
+      const vincKumesi = new Set();
+      const kaynakKumesi = new Set();
+
+      db.s.forEach(s => {
+        const adNorm = normalizeTr(s.ad);
+        if (isIlkYardimci(s.tur)) ilkYardimKumesi.add(adNorm);
+        if (isVinc(s.tur)) vincKumesi.add(adNorm);
+        if (isKaynak(s.tur)) kaynakKumesi.add(adNorm);
+      });
+
+      db.p.forEach(p => {
+        const adNorm = normalizeTr(p.ad);
+        const gNorm = normalizeTr(p.gorev);
+        if (gNorm.startsWith('ilk yardim') || gNorm.startsWith('ilkyardim')) ilkYardimKumesi.add(adNorm);
+        if (isVinc(p.gorev)) vincKumesi.add(adNorm);
+        if (isKaynak(p.gorev)) kaynakKumesi.add(adNorm);
+      });
+
+      const mevcutIy = ilkYardimKumesi.size;
+      const zorunluIy = Math.ceil(toplamP / 15) || 1;
+      document.getElementById('stat_ilkyardim').innerText = mevcutIy;
+      document.getElementById('stat_vinc').innerText = vincKumesi.size;
+      document.getElementById('stat_kaynak').innerText = kaynakKumesi.size;
+
+      const reqEl = document.getElementById('req_ilkyardim');
+      if (mevcutIy >= zorunluIy) {
+        reqEl.style.color = '#15803d';
+        reqEl.innerHTML = `<i class="fa-solid fa-check"></i> Yeterli (Zorunlu: ${zorunluIy} Kişi)`;
+      } else {
+        reqEl.style.color = '#b91c1c';
+        reqEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Eksik! Zorunlu: ${zorunluIy} Kişi (${zorunluIy - mevcutIy} Eksik)`;
+      }
+    }
+
+    // ================= PERSONEL İŞLEMLERİ =================
+    function setPersonelFilter(flt) {
+      aktifPersonelFiltre = flt;
+      ['all', 'expired', 'valid'].forEach(k => document.getElementById('flt_p_' + k).classList.remove('active'));
+      document.getElementById('flt_p_' + flt).classList.add('active');
+      personelCiz();
+    }
+
+    function personelCiz() {
+      const q = normalizeTr(document.getElementById('p_ara').value);
+      const tbody = document.getElementById('personelTablo');
+      tbody.innerHTML = '';
+      
+      db.p.forEach((p, idx) => {
+        const adNorm = normalizeTr(p.ad);
+        const tcNorm = normalizeTr(p.tc);
+        const gorevNorm = normalizeTr(p.gorev);
+
+        if (!(adNorm.includes(q) || tcNorm.includes(q) || gorevNorm.includes(q))) return;
+
+        const e = getStatus(p.egitim);
+        const s = getStatus(p.saglik);
+
+        if (aktifPersonelFiltre === 'expired' && (e.diff > 30 && s.diff > 30)) return;
+        if (aktifPersonelFiltre === 'valid' && (e.diff <= 30 || s.diff <= 30)) return;
+
+        const personellerinSertifikalari = db.s.filter(x => normalizeTr(x.ad) === adNorm);
+        let badgesArray = personellerinSertifikalari.map(x => getCertBadgeHtml(x.tur));
+
+        const gNorm = normalizeTr(p.gorev);
+        if ((gNorm.startsWith('ilk yardim') || gNorm.startsWith('ilkyardim')) && !badgesArray.some(b => b.includes('İlk Yardımcı'))) {
+          badgesArray.push(getCertBadgeHtml('İlk Yardımcı Sertifikası'));
+        }
+        if (isVinc(p.gorev) && !badgesArray.some(b => b.includes('Köprülü Vinç'))) {
+          badgesArray.push(getCertBadgeHtml('Köprülü Vinç Operatörü'));
+        }
+        if (isKaynak(p.gorev) && !badgesArray.some(b => b.includes('Çelik Kaynakçısı'))) {
+          badgesArray.push(getCertBadgeHtml('Çelik Kaynakçısı (MYK)'));
+        }
+
+        let certBadgesHtml = badgesArray.length > 0 ? badgesArray.join(' ') : `<span style="color:#94a3b8; font-size:0.75rem;">Standart</span>`;
+
+        let evrakButonu = `<span style="color:#94a3b8; font-size:0.75rem;">Yol Yok</span>`;
+        if (p.evrak_yolu && p.evrak_yolu.trim() !== '') {
+          evrakButonu = `<button class="btn-action-folder" title="${p.evrak_yolu}" onclick="agYolunuKopyala('${p.evrak_yolu.replace(/'/g, "\\'")}')">
+            <i class="fa-solid fa-folder-open"></i> Evrak
+          </button>`;
+        }
+
+        const tcGosterim = p.tc ? `<div style="font-size:0.75rem; color:#64748b; font-weight:600;"><i class="fa-regular fa-id-card"></i> ${p.tc}</div>` : '';
+        
+        tbody.innerHTML += `<tr>
+          <td><strong>${p.ad||'-'}</strong>${tcGosterim}</td>
+          <td>${certBadgesHtml}</td>
+          <td><strong>${p.gorev||'-'}</strong></td>
+          <td>${trTarih(p.ise_baslama)}</td>
+          <td><span class="badge ${e.cls}">${e.text}</span><div style="font-size:11px; color:#475569;">${p.egitim ? trTarih(p.egitim) : ''}</div></td>
+          <td><span class="badge ${s.cls}">${s.text}</span><div style="font-size:11px; color:#475569;">${p.saglik ? trTarih(p.saglik) : ''}</div></td>
+          <td>${evrakButonu}</td>
+          <td style="text-align:center; white-space:nowrap;">
+            <button class="btn-action-print" title="Resmi Zimmet Tutanağını Yazdır" onclick="zimmetTutanagiYazdir(${idx})">
+              <i class="fa-solid fa-print"></i> Zimmet Çıktısı
+            </button>
+            <button class="btn-action-edit" onclick="guvenliGorev('personel_duzenle', ${idx})">
+              <i class="fa-solid fa-pen-to-square"></i> Düzenle
+            </button>
+            <button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'p', idx:${idx}})">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>`;
+      });
+
+      const datalist = document.getElementById('personelListesiDatalist');
+      if (datalist) {
+        datalist.innerHTML = '';
+        db.p.forEach(x => {
+          datalist.innerHTML += `<option value="${x.ad}">${x.gorev ? '(' + x.gorev + ')' : ''}</option>`;
+        });
+      }
     }
 
     function mevsimSecimiYap(tur) {
@@ -924,136 +1253,9 @@
       }
     }
 
-    function getStatus(dateStr) {
-      if(!dateStr) return { text: "Tarih Yok", cls: "badge-danger", diff: -999 };
-      const target = new Date(dateStr);
-      const today = new Date();
-      today.setHours(0,0,0,0);
-      const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-      if (diff < 0) return { text: `Süresi Doldu (${Math.abs(diff)} gün)`, cls: "badge-danger", diff };
-      if (diff <= 30) return { text: `Yaklaştı (${diff} gün)`, cls: "badge-warning", diff };
-      return { text: `Geçerli (${diff} gün)`, cls: "badge-success", diff };
-    }
-
-    // YETKİNLİK SAYAÇLARINI GÜNCELLE
-    function updateMetrics() {
-      document.getElementById('stat_toplam_p').innerText = db.p.length;
-      document.getElementById('stat_acik_dof').innerText = db.dof.filter(x => x.statu !== 'Kapatıldı').length;
-      document.getElementById('stat_kaza').innerText = db.k.length;
-      
-      let alarm = 0;
-      db.p.forEach(x => {
-        if(getStatus(x.egitim).diff <= 60 || getStatus(x.saglik).diff <= 60) alarm++;
-      });
-      document.getElementById('stat_alarm').innerText = alarm;
-
-      const ilkYardimKumesi = new Set();
-      const vincKumesi = new Set();
-      const kaynakKumesi = new Set();
-
-      // Sadece gerçek sertifika sekmesinden say
-      db.s.forEach(s => {
-        const adNorm = normalizeTr(s.ad);
-        if (isIlkYardimci(s.tur)) ilkYardimKumesi.add(adNorm);
-        if (isVinc(s.tur)) vincKumesi.add(adNorm);
-        if (isKaynak(s.tur)) kaynakKumesi.add(adNorm);
-      });
-
-      // Personel görevinden sadece ilk kelimesi "İlk Yardımcı" olanları tara
-      db.p.forEach(p => {
-        const adNorm = normalizeTr(p.ad);
-        const gNorm = normalizeTr(p.gorev);
-        if (gNorm.startsWith('ilk yardim') || gNorm.startsWith('ilkyardim')) ilkYardimKumesi.add(adNorm);
-        if (isVinc(p.gorev)) vincKumesi.add(adNorm);
-        if (isKaynak(p.gorev)) kaynakKumesi.add(adNorm);
-      });
-
-      document.getElementById('stat_ilkyardim').innerText = ilkYardimKumesi.size;
-      document.getElementById('stat_vinc').innerText = vincKumesi.size;
-      document.getElementById('stat_kaynak').innerText = kaynakKumesi.size;
-    }
-
     function agYolunuKopyala(yol) {
       if (!yol) return;
-      navigator.clipboard.writeText(yol).then(() => {
-        alert("Ortak Ağ Klasör Yolu Kopyalandı:\n\n" + yol);
-      }).catch(() => { prompt("Klasör yolu:", yol); });
-    }
-
-    // ================= PERSONEL İŞLEMLERİ =================
-    function personelCiz() {
-      const q = normalizeTr(document.getElementById('p_ara').value);
-      const tbody = document.getElementById('personelTablo');
-      tbody.innerHTML = '';
-      
-      db.p.forEach((p, idx) => {
-        const adNorm = normalizeTr(p.ad);
-        const tcNorm = normalizeTr(p.tc);
-        const gorevNorm = normalizeTr(p.gorev);
-
-        if (adNorm.includes(q) || tcNorm.includes(q) || gorevNorm.includes(q)) {
-          const e = getStatus(p.egitim);
-          const s = getStatus(p.saglik);
-
-          const personellerinSertifikalari = db.s.filter(x => normalizeTr(x.ad) === adNorm);
-          let badgesArray = [];
-
-          personellerinSertifikalari.forEach(x => {
-            badgesArray.push(getCertBadgeHtml(x.tur));
-          });
-
-          const gNorm = normalizeTr(p.gorev);
-          if ((gNorm.startsWith('ilk yardim') || gNorm.startsWith('ilkyardim')) && !badgesArray.some(b => b.includes('İlk Yardımcı'))) {
-            badgesArray.push(getCertBadgeHtml('İlk Yardımcı Sertifikası'));
-          }
-          if (isVinc(p.gorev) && !badgesArray.some(b => b.includes('Köprülü Vinç'))) {
-            badgesArray.push(getCertBadgeHtml('Köprülü Vinç Operatörü'));
-          }
-          if (isKaynak(p.gorev) && !badgesArray.some(b => b.includes('Çelik Kaynakçısı'))) {
-            badgesArray.push(getCertBadgeHtml('Çelik Kaynakçısı (MYK)'));
-          }
-
-          let certBadgesHtml = badgesArray.length > 0 ? badgesArray.join(' ') : `<span style="color:#94a3b8; font-size:0.75rem;">Standart</span>`;
-
-          let evrakButonu = `<span style="color:#94a3b8; font-size:0.75rem;">Yol Yok</span>`;
-          if (p.evrak_yolu && p.evrak_yolu.trim() !== '') {
-            evrakButonu = `<button class="btn-action-folder" title="${p.evrak_yolu}" onclick="agYolunuKopyala('${p.evrak_yolu.replace(/'/g, "\\'")}')">
-              <i class="fa-solid fa-folder-open"></i> Evrak
-            </button>`;
-          }
-
-          const tcGosterim = p.tc ? `<div style="font-size:0.75rem; color:#64748b; font-weight:600;"><i class="fa-regular fa-id-card"></i> ${p.tc}</div>` : '';
-          
-          tbody.innerHTML += `<tr>
-            <td><strong>${p.ad||'-'}</strong>${tcGosterim}</td>
-            <td>${certBadgesHtml}</td>
-            <td><strong>${p.gorev||'-'}</strong></td>
-            <td>${trTarih(p.ise_baslama)}</td>
-            <td><span class="badge ${e.cls}">${e.text}</span><div style="font-size:11px; color:#475569;">${p.egitim ? trTarih(p.egitim) : ''}</div></td>
-            <td><span class="badge ${s.cls}">${s.text}</span><div style="font-size:11px; color:#475569;">${p.saglik ? trTarih(p.saglik) : ''}</div></td>
-            <td>${evrakButonu}</td>
-            <td style="text-align:center; white-space:nowrap;">
-              <button class="btn-action-print" title="Resmi Zimmet Tutanağını Yazdır" onclick="zimmetTutanagiYazdir(${idx})">
-                <i class="fa-solid fa-print"></i> Zimmet Çıktısı
-              </button>
-              <button class="btn-action-edit" onclick="guvenliGorev('personel_duzenle', ${idx})">
-                <i class="fa-solid fa-pen-to-square"></i> Düzenle
-              </button>
-              <button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'p', idx:${idx}})">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </td>
-          </tr>`;
-        }
-      });
-
-      const datalist = document.getElementById('personelListesiDatalist');
-      if (datalist) {
-        datalist.innerHTML = '';
-        db.p.forEach(x => {
-          datalist.innerHTML += `<option value="${x.ad}">${x.gorev ? '(' + x.gorev + ')' : ''}</option>`;
-        });
-      }
+      navigator.clipboard.writeText(yol).then(() => alert("Ortak Ağ Yolu Kopyalandı:\n" + yol)).catch(() => prompt("Klasör yolu:", yol));
     }
 
     function openPersonelModal() {
@@ -1071,13 +1273,11 @@
       document.getElementById('p_saglik_yapilis').value = '';
       document.getElementById('p_saglik').value = '';
       document.getElementById('p_evrak_yolu').value = '';
-      
       document.getElementById('p_ozel_kkd_ad').value = '';
       document.getElementById('p_ozel_kkd_adet').value = '1';
       document.getElementById('p_ozel_kkd_periyot').value = 'haftalik';
       document.getElementById('p_ozel_kkd_tarih').value = bugun;
       document.getElementById('p_ozel_kkd_aciklama').value = '';
-
       mevsimSecimiYap('kis');
       openModal('modal-personel');
     }
@@ -1085,7 +1285,6 @@
     function personelDuzenleByIndex(idx) {
       const p = db.p[idx];
       if(!p) return;
-
       document.getElementById('modalPersonelBaslik').innerText = "Personel Düzenle: " + (p.ad || '');
       document.getElementById('btnPersonelKaydet').innerText = "Değişiklikleri Güncelle";
       document.getElementById('p_edit_index').value = idx;
@@ -1098,16 +1297,13 @@
       document.getElementById('p_saglik_yapilis').value = p.saglik_yapilis || '';
       document.getElementById('p_saglik').value = p.saglik || '';
       document.getElementById('p_evrak_yolu').value = p.evrak_yolu || '';
-
       const bugun = new Date().toISOString().slice(0, 10);
       const mevcutZimmet = db.kkd.find(k => normalizeTr(k.personel) === normalizeTr(p.ad));
       document.getElementById('p_kiyafet_teslim_tarihi').value = (mevcutZimmet && mevcutZimmet.verilis) ? mevcutZimmet.verilis : (p.ise_baslama || bugun);
-
       document.getElementById('p_ozel_kkd_ad').value = '';
       document.getElementById('p_ozel_kkd_adet').value = '1';
       document.getElementById('p_ozel_kkd_tarih').value = bugun;
       document.getElementById('p_ozel_kkd_aciklama').value = '';
-
       mevsimSecimiYap(p.sonSezon || 'yok');
       openModal('modal-personel');
     }
@@ -1124,67 +1320,39 @@
       const saglik = document.getElementById('p_saglik').value;
       const evrak_yolu = document.getElementById('p_evrak_yolu').value.trim();
       const teslimTarihi = document.getElementById('p_kiyafet_teslim_tarihi').value || ise_baslama || new Date().toISOString().slice(0, 10);
-      
       if(!ad) return alert("Personel adı boş bırakılamaz.");
 
       const item = { ad, tc, gorev, ise_baslama, egitim_yapilis, egitim, saglik_yapilis, saglik, evrak_yolu, sonSezon: secilenMevsim };
-
       let eskiAd = '';
-      if(editIdx >= 0 && editIdx < db.p.length) {
-        eskiAd = db.p[editIdx].ad;
-        db.p[editIdx] = item;
-      } else {
-        db.p.push(item);
-      }
+      if(editIdx >= 0 && editIdx < db.p.length) { eskiAd = db.p[editIdx].ad; db.p[editIdx] = item; }
+      else { db.p.push(item); }
 
       const hedefAd = eskiAd || ad;
-
       if (secilenMevsim !== 'yok') {
         db.kkd = db.kkd.filter(k => !(normalizeTr(k.personel) === normalizeTr(hedefAd) && (k.kategori === 'kis' || k.kategori === 'yaz')));
-        
-        let bitisD = new Date(teslimTarihi);
-        bitisD.setMonth(bitisD.getMonth() + 6);
+        let bitisD = new Date(teslimTarihi); bitisD.setMonth(bitisD.getMonth() + 6);
         const bitisStr = bitisD.toISOString().slice(0, 10);
 
         if (secilenMevsim === 'kis') {
-          if (document.getElementById('chk_kis_mont').checked) {
-            db.kkd.push({ personel: ad, kategori: 'kis', tur: 'Kışlık Mont', beden: document.getElementById('beden_kis_mont').value, adet: parseInt(document.getElementById('adet_kis_mont').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu Kıyafeti (6 Ay)' });
-          }
-          if (document.getElementById('chk_kis_polar_ferm').checked) {
-            db.kkd.push({ personel: ad, kategori: 'kis', tur: 'Kışlık Fermuarlı Polar', beden: document.getElementById('beden_kis_polar_ferm').value, adet: parseInt(document.getElementById('adet_kis_polar_ferm').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu Kıyafeti (6 Ay)' });
-          }
-          if (document.getElementById('chk_kis_polar_uzun').checked) {
-            db.kkd.push({ personel: ad, kategori: 'kis', tur: 'Kışlık Uzun Kollu Polar', beden: document.getElementById('beden_kis_polar_uzun').value, adet: parseInt(document.getElementById('adet_kis_polar_uzun').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu Kıyafeti (6 Ay)' });
-          }
-          if (document.getElementById('chk_kis_pantolon').checked) {
-            db.kkd.push({ personel: ad, kategori: 'kis', tur: 'Kışlık İş Pantolonu', beden: document.getElementById('beden_kis_pantolon').value, adet: parseInt(document.getElementById('adet_kis_pantolon').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu Kıyafeti (6 Ay)' });
-          }
-          if (document.getElementById('chk_kis_ayakkabi').checked) {
-            db.kkd.push({ personel: ad, kategori: 'kis', tur: 'İş Ayakkabısı', beden: document.getElementById('beden_kis_ayakkabi').value, adet: parseInt(document.getElementById('adet_kis_ayakkabi').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu Ayakkabısı (6 Ay)' });
-          }
+          if (document.getElementById('chk_kis_mont').checked) db.kkd.push({ personel: ad, kategori: 'kis', tur: 'Kışlık Mont', beden: document.getElementById('beden_kis_mont').value, adet: parseInt(document.getElementById('adet_kis_mont').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu (6 Ay)' });
+          if (document.getElementById('chk_kis_polar_ferm').checked) db.kkd.push({ personel: ad, kategori: 'kis', tur: 'Kışlık Fermuarlı Polar', beden: document.getElementById('beden_kis_polar_ferm').value, adet: parseInt(document.getElementById('adet_kis_polar_ferm').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu (6 Ay)' });
+          if (document.getElementById('chk_kis_polar_uzun').checked) db.kkd.push({ personel: ad, kategori: 'kis', tur: 'Kışlık Uzun Kollu Polar', beden: document.getElementById('beden_kis_polar_uzun').value, adet: parseInt(document.getElementById('adet_kis_polar_uzun').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu (6 Ay)' });
+          if (document.getElementById('chk_kis_pantolon').checked) db.kkd.push({ personel: ad, kategori: 'kis', tur: 'Kışlık İş Pantolonu', beden: document.getElementById('beden_kis_pantolon').value, adet: parseInt(document.getElementById('adet_kis_pantolon').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu (6 Ay)' });
+          if (document.getElementById('chk_kis_ayakkabi').checked) db.kkd.push({ personel: ad, kategori: 'kis', tur: 'İş Ayakkabısı', beden: document.getElementById('beden_kis_ayakkabi').value, adet: parseInt(document.getElementById('adet_kis_ayakkabi').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Kış Sezonu (6 Ay)' });
         } else if (secilenMevsim === 'yaz') {
-          if (document.getElementById('chk_yaz_kisa_tshirt').checked) {
-            db.kkd.push({ personel: ad, kategori: 'yaz', tur: 'Kısa Kollu Tişört', beden: document.getElementById('beden_yaz_kisa_tshirt').value, adet: parseInt(document.getElementById('adet_yaz_kisa_tshirt').value)||2, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Yaz Sezonu Tişörtü (6 Ay)' });
-          }
-          if (document.getElementById('chk_yaz_uzun_tshirt').checked) {
-            db.kkd.push({ personel: ad, kategori: 'yaz', tur: 'Uzun Kollu Tişört', beden: document.getElementById('beden_yaz_uzun_tshirt').value, adet: parseInt(document.getElementById('adet_yaz_uzun_tshirt').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Yaz Sezonu Tişörtü (6 Ay)' });
-          }
-          if (document.getElementById('chk_yaz_pantolon').checked) {
-            db.kkd.push({ personel: ad, kategori: 'yaz', tur: 'Yazlık İş Pantolonu', beden: document.getElementById('beden_yaz_pantolon').value, adet: parseInt(document.getElementById('adet_yaz_pantolon').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Yaz Sezonu Kıyafeti (6 Ay)' });
-          }
-          if (document.getElementById('chk_yaz_ayakkabi').checked) {
-            db.kkd.push({ personel: ad, kategori: 'yaz', tur: 'İş Ayakkabısı', beden: document.getElementById('beden_yaz_ayakkabi').value, adet: parseInt(document.getElementById('adet_yaz_ayakkabi').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Yaz Sezonu Ayakkabısı (6 Ay)' });
-          }
+          if (document.getElementById('chk_yaz_kisa_tshirt').checked) db.kkd.push({ personel: ad, kategori: 'yaz', tur: 'Kısa Kollu Tişört', beden: document.getElementById('beden_yaz_kisa_tshirt').value, adet: parseInt(document.getElementById('adet_yaz_kisa_tshirt').value)||2, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Yaz Sezonu (6 Ay)' });
+          if (document.getElementById('chk_yaz_uzun_tshirt').checked) db.kkd.push({ personel: ad, kategori: 'yaz', tur: 'Uzun Kollu Tişört', beden: document.getElementById('beden_yaz_uzun_tshirt').value, adet: parseInt(document.getElementById('adet_yaz_uzun_tshirt').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Yaz Sezonu (6 Ay)' });
+          if (document.getElementById('chk_yaz_pantolon').checked) db.kkd.push({ personel: ad, kategori: 'yaz', tur: 'Yazlık İş Pantolonu', beden: document.getElementById('beden_yaz_pantolon').value, adet: parseInt(document.getElementById('adet_yaz_pantolon').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Yaz Sezonu (6 Ay)' });
+          if (document.getElementById('chk_yaz_ayakkabi').checked) db.kkd.push({ personel: ad, kategori: 'yaz', tur: 'İş Ayakkabısı', beden: document.getElementById('beden_yaz_ayakkabi').value, adet: parseInt(document.getElementById('adet_yaz_ayakkabi').value)||1, verilis: teslimTarihi, degisim: bitisStr, aciklama: 'Yaz Sezonu (6 Ay)' });
         }
       }
 
       const ozelAd = document.getElementById('p_ozel_kkd_ad').value.trim();
-      const ozelAdet = parseInt(document.getElementById('p_ozel_kkd_adet').value) || 1;
-      const ozelPeriyot = document.getElementById('p_ozel_kkd_periyot').value;
-      const ozelTarih = document.getElementById('p_ozel_kkd_tarih').value || new Date().toISOString().slice(0, 10);
-      const ozelAciklama = document.getElementById('p_ozel_kkd_aciklama').value.trim();
-
       if (ozelAd) {
+        const ozelAdet = parseInt(document.getElementById('p_ozel_kkd_adet').value) || 1;
+        const ozelPeriyot = document.getElementById('p_ozel_kkd_periyot').value;
+        const ozelTarih = document.getElementById('p_ozel_kkd_tarih').value || new Date().toISOString().slice(0, 10);
+        const ozelAciklama = document.getElementById('p_ozel_kkd_aciklama').value.trim();
         let ozelBitis = new Date(ozelTarih);
         if (ozelPeriyot === 'gunluk') ozelBitis.setDate(ozelBitis.getDate() + 1);
         else if (ozelPeriyot === 'haftalik') ozelBitis.setDate(ozelBitis.getDate() + 7);
@@ -1192,81 +1360,192 @@
         else if (ozelPeriyot === 'mevsimlik') ozelBitis.setMonth(ozelBitis.getMonth() + 6);
         else ozelBitis.setFullYear(ozelBitis.getFullYear() + 1);
 
-        db.kkd.push({
-          personel: ad,
-          kategori: 'ozel',
-          tur: ozelAd,
-          beden: 'Standart',
-          adet: ozelAdet,
-          verilis: ozelTarih,
-          degisim: ozelBitis.toISOString().slice(0, 10),
-          aciklama: ozelAciklama || 'Özel KKD Dağıtımı'
-        });
+        db.kkd.push({ personel: ad, kategori: 'ozel', tur: ozelAd, beden: 'Standart', adet: ozelAdet, verilis: ozelTarih, degisim: ozelBitis.toISOString().slice(0, 10), aciklama: ozelAciklama || 'Özel KKD Dağıtımı' });
       }
 
-      sync();
-      personelCiz();
-      kkdCiz();
-      closeModal('modal-personel');
-      alert(`${ad} personeli ve kıyafet/KKD kayıtları kaydedildi!`);
+      sync(); personelCiz(); kkdCiz(); closeModal('modal-personel');
+      alert(`${ad} personeli başarıyla kaydedildi!`);
     }
 
-    // ================= RESMİ ZİMMET TUTANAĞI YAZDIRMA =================
-    function zimmetTutanagiYazdir(idx) {
-      const p = db.p[idx];
-      if(!p) return;
-
-      const malzemeler = db.kkd.filter(k => normalizeTr(k.personel) === normalizeTr(p.ad));
-      if(malzemeler.length === 0) {
-        return alert("Bu personele ait kayıtlı kıyafet / KKD bulunamadı. Düzenle butonundan kıyafet seçip kaydedin.");
-      }
-
-      const teslimTarihi = malzemeler[0].verilis ? trTarih(malzemeler[0].verilis) : trTarih(new Date().toISOString().slice(0, 10));
-      document.getElementById('print_tarih').innerText = "Teslim Tarihi: " + teslimTarihi;
-      document.getElementById('print_ad').innerText = p.ad || '-';
-      document.getElementById('print_tc').innerText = p.tc || '-';
-      document.getElementById('print_gorev').innerText = p.gorev || '-';
-      document.getElementById('print_sezon').innerText = (p.sonSezon === 'kis' ? 'KIŞLIK DÖNEM (6 AY)' : (p.sonSezon === 'yaz' ? 'YAZLIK DÖNEM (6 AY)' : 'GENEL DAĞITIM'));
-      document.getElementById('print_imza_ad').innerText = p.ad;
-
-      const tbody = document.getElementById('print_malzeme_listesi');
+    // ================= KURUL & EKİPMAN YÖNETİMİ =================
+    function kurulCiz() {
+      const tbody = document.getElementById('kurulTablo');
       tbody.innerHTML = '';
-      malzemeler.forEach((m, i) => {
-        tbody.innerHTML += `
-          <tr>
-            <td style="border: 1px solid #000; padding: 6px; text-align: center;">${i + 1}</td>
-            <td style="border: 1px solid #000; padding: 6px; font-weight: bold;">${m.tur}</td>
-            <td style="border: 1px solid #000; padding: 6px;">${m.beden || '-'}</td>
-            <td style="border: 1px solid #000; padding: 6px; text-align: center; font-weight: bold;">${m.adet || 1} ${m.tur.includes('Ayakkabı') ? 'Çift' : 'Adet'}</td>
-            <td style="border: 1px solid #000; padding: 6px; font-size: 0.80rem;">${m.aciklama || 'Kullanıma Hazır / Sıfır'}</td>
-          </tr>
-        `;
+      db.kurul.forEach((k, idx) => {
+        tbody.innerHTML += `<tr>
+          <td><strong>${k.ad}</strong></td>
+          <td><span class="badge badge-success">${k.gorev}</span></td>
+          <td>${trTarih(k.tarih)}</td>
+          <td>${k.tel || '-'}</td>
+          <td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'kurul', idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td>
+        </tr>`;
       });
+    }
+
+    function kurulEkle() {
+      const ad = document.getElementById('kr_ad').value.trim();
+      const gorev = document.getElementById('kr_gorev').value;
+      const tarih = document.getElementById('kr_tarih').value;
+      const tel = document.getElementById('kr_tel').value.trim();
+      if(!ad) return alert("Personel seçin.");
+      db.kurul.push({ ad, gorev, tarih, tel });
+      sync(); kurulCiz(); closeModal('modal-kurul');
+    }
+
+    function kurulListesiYazdir() {
+      if(db.kurul.length === 0) return alert("Yazdırılacak kurul veya acil durum ekibi kaydı yok.");
+      let rowsHtml = db.kurul.map((k, i) => `
+        <tr>
+          <td style="border:1px solid #000; padding:8px; text-align:center;">${i+1}</td>
+          <td style="border:1px solid #000; padding:8px; font-weight:bold;">${k.ad}</td>
+          <td style="border:1px solid #000; padding:8px;">${k.gorev}</td>
+          <td style="border:1px solid #000; padding:8px; text-align:center;">${trTarih(k.tarih)}</td>
+          <td style="border:1px solid #000; padding:8px; text-align:center;">${k.tel || '-'}</td>
+        </tr>
+      `).join('');
 
       const printArea = document.getElementById('print-area');
+      printArea.innerHTML = `
+        <div style="border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 20px; text-align:center;">
+          <h2 style="font-size: 1.4rem; font-weight: 900;">ECE EGE YAPI A.Ş.</h2>
+          <div style="font-size: 1rem; font-weight: 700; margin-top: 4px;">İSG KURUL ÜYELERİ VE ACİL DURUM EKİPLERİ ATAMA LİSTESİ</div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+          <thead><tr style="background:#f2f2f2;">
+            <th style="border:1px solid #000; padding:8px;">S.No</th>
+            <th style="border:1px solid #000; padding:8px;">Adı Soyadı</th>
+            <th style="border:1px solid #000; padding:8px;">Görevi / Ekibi</th>
+            <th style="border:1px solid #000; padding:8px;">Atama Tarihi</th>
+            <th style="border:1px solid #000; padding:8px;">Telefon</th>
+          </tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
       printArea.style.display = 'block';
       window.print();
       printArea.style.display = 'none';
     }
 
-    // ================= SERTİFİKA / BELGE MODÜLÜ =================
+    function ekipmanTarihHesapla() {
+      const son = document.getElementById('eq_son').value;
+      if(son) {
+        let d = new Date(son); d.setFullYear(d.getFullYear() + 1);
+        document.getElementById('eq_gelecek').value = d.toISOString().slice(0, 10);
+      }
+    }
+
+    function ekipmanCiz() {
+      const q = normalizeTr(document.getElementById('ekipman_ara') ? document.getElementById('ekipman_ara').value : '');
+      const tbody = document.getElementById('ekipmanTablo');
+      tbody.innerHTML = '';
+      db.ekipman.forEach((eq, idx) => {
+        if(normalizeTr(eq.ad).includes(q) || normalizeTr(eq.kat).includes(q)) {
+          const st = getStatus(eq.gelecek);
+          tbody.innerHTML += `<tr>
+            <td><strong>${eq.ad}</strong></td>
+            <td>${eq.kat}</td>
+            <td>${eq.seri || '-'}</td>
+            <td>${trTarih(eq.son)}</td>
+            <td><strong>${trTarih(eq.gelecek)}</strong></td>
+            <td><span class="badge ${st.cls}">${st.text}</span></td>
+            <td>${eq.kurum || '-'}</td>
+            <td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'ekipman', idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td>
+          </tr>`;
+        }
+      });
+    }
+
+    function ekipmanEkle() {
+      const ad = document.getElementById('eq_ad').value.trim();
+      const kat = document.getElementById('eq_kat').value;
+      const seri = document.getElementById('eq_seri').value.trim();
+      const son = document.getElementById('eq_son').value;
+      const gelecek = document.getElementById('eq_gelecek').value;
+      const kurum = document.getElementById('eq_kurum').value.trim();
+      if(!ad) return alert("Ekipman adı girin.");
+      db.ekipman.push({ ad, kat, seri, son, gelecek, kurum });
+      sync(); ekipmanCiz(); closeModal('modal-ekipman');
+    }
+
+    // ================= ZİMMET TUTANAĞI YAZDIRMA =================
+    function zimmetTutanagiYazdir(idx) {
+      const p = db.p[idx];
+      if(!p) return;
+      const malzemeler = db.kkd.filter(k => normalizeTr(k.personel) === normalizeTr(p.ad));
+      if(malzemeler.length === 0) return alert("Bu personele ait kayıtlı kıyafet / KKD bulunamadı.");
+
+      const teslimTarihi = malzemeler[0].verilis ? trTarih(malzemeler[0].verilis) : trTarih(new Date().toISOString().slice(0, 10));
+      let rowsHtml = malzemeler.map((m, i) => `
+        <tr>
+          <td style="border: 1px solid #000; padding: 6px; text-align: center;">${i + 1}</td>
+          <td style="border: 1px solid #000; padding: 6px; font-weight: bold;">${m.tur}</td>
+          <td style="border: 1px solid #000; padding: 6px;">${m.beden || '-'}</td>
+          <td style="border: 1px solid #000; padding: 6px; text-align: center; font-weight: bold;">${m.adet || 1} ${m.tur.includes('Ayakkabı') ? 'Çift' : 'Adet'}</td>
+          <td style="border: 1px solid #000; padding: 6px; font-size: 0.80rem;">${m.aciklama || 'Kullanıma Hazır / Sıfır'}</td>
+        </tr>
+      `).join('');
+
+      const printArea = document.getElementById('print-area');
+      printArea.innerHTML = `
+        <div style="border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2 style="font-size: 1.35rem; font-weight: 900; margin: 0;">ECE EGE YAPI A.Ş.</h2>
+            <div style="font-size: 0.9rem; font-weight: 700; color: #444; margin-top: 4px;">KİŞİSEL KORUYUCU DONANIM (KKD) VE İŞ KIYAFETİ TESLİM - ZİMMET TUTANAĞI</div>
+          </div>
+          <div style="text-align: right; font-size: 0.85rem;"><div><strong>Form No:</strong> İSG-FRM-08</div><div>Teslim Tarihi: ${teslimTarihi}</div></div>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem;">
+          <tr>
+            <td style="border: 1px solid #000; padding: 8px; width: 25%; font-weight: bold; background: #f2f2f2;">Personel Adı Soyadı</td>
+            <td style="border: 1px solid #000; padding: 8px; width: 25%;">${p.ad || '-'}</td>
+            <td style="border: 1px solid #000; padding: 8px; width: 25%; font-weight: bold; background: #f2f2f2;">T.C. Kimlik No</td>
+            <td style="border: 1px solid #000; padding: 8px; width: 25%;">${p.tc || '-'}</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #000; padding: 8px; font-weight: bold; background: #f2f2f2;">Görevi / Pozisyonu</td>
+            <td style="border: 1px solid #000; padding: 8px;">${p.gorev || '-'}</td>
+            <td style="border: 1px solid #000; padding: 8px; font-weight: bold; background: #f2f2f2;">Dağıtım Dönemi</td>
+            <td style="border: 1px solid #000; padding: 8px;">${p.sonSezon === 'kis' ? 'KIŞLIK DÖNEM (6 AY)' : (p.sonSezon === 'yaz' ? 'YAZLIK DÖNEM (6 AY)' : 'GENEL DAĞITIM')}</td>
+          </tr>
+        </table>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.88rem;">
+          <thead><tr style="background: #f2f2f2;">
+            <th style="border: 1px solid #000; padding: 8px; width: 6%; text-align: center;">S.No</th>
+            <th style="border: 1px solid #000; padding: 8px;">Malzeme / Kıyafet Adı</th>
+            <th style="border: 1px solid #000; padding: 8px; width: 16%;">Beden / No</th>
+            <th style="border: 1px solid #000; padding: 8px; width: 12%; text-align: center;">Miktar</th>
+            <th style="border: 1px solid #000; padding: 8px; width: 28%;">Açıklama</th>
+          </tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div style="font-size: 0.78rem; line-height: 1.4; border: 1px solid #666; padding: 10px; margin-bottom: 30px; text-align: justify;">
+          <strong>TAAHHÜTNAME:</strong> 6331 sayılı İş Sağlığı ve Güvenliği Kanunu gereğince tarafıma teslim edilen yukarıdaki kişisel koruyucu donanımları ve iş kıyafetlerini talimatlara uygun olarak kullanacağımı, koruyacağımı ve işten ayrılmam durumunda iade edeceğimi kabul ve taahhüt ederim.
+        </div>
+        <table style="width: 100%; margin-top: 40px;">
+          <tr>
+            <td style="width: 50%; text-align: center;"><div style="font-weight: bold;">TESLİM EDEN (İSG / İdari İşler)</div><div style="margin-top: 50px;">İmza / Kaşe</div></td>
+            <td style="width: 50%; text-align: center;"><div style="font-weight: bold;">TESLİM ALAN (Çalışan)</div><div style="margin-top: 4px; font-size: 0.85rem;">${p.ad}</div><div style="margin-top: 35px;">İmza</div></td>
+          </tr>
+        </table>
+      `;
+      printArea.style.display = 'block';
+      window.print();
+      printArea.style.display = 'none';
+    }
+
+    // ================= SERTİFİKA, KKD, DÖF, İZİN, KAZA =================
     function sertifikaCiz() {
       const tbody = document.getElementById('sertifikaTablo');
       tbody.innerHTML = '';
-      
       db.s.forEach((s, idx) => {
         const d = getStatus(s.bitis);
-        const badgeHtml = getCertBadgeHtml(s.tur);
-
         tbody.innerHTML += `<tr>
           <td><strong>${s.ad}</strong></td>
-          <td>${badgeHtml}</td>
+          <td>${getCertBadgeHtml(s.tur)}</td>
           <td>${s.kurum||'-'}</td>
           <td><strong>${trTarih(s.bitis)}</strong></td>
           <td><span class="badge ${d.cls}">${d.text}</span></td>
-          <td style="text-align:center;">
-            <button class="btn-action-del" title="Sil" onclick="guvenliGorev('sil', {kat:'s', idx:${idx}})"><i class="fa-solid fa-trash"></i></button>
-          </td>
+          <td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'s', idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td>
         </tr>`;
       });
     }
@@ -1276,100 +1555,60 @@
       const tur = document.getElementById('s_tur').value;
       const kurum = document.getElementById('s_kurum').value.trim();
       const bitis = document.getElementById('s_bitis').value;
-      
-      if(!ad) return alert("Personel seçin veya yazın.");
-      if(!bitis) return alert("Vize geçerlilik tarihi belirtin.");
-
+      if(!ad || !bitis) return alert("Personel ve tarih zorunludur.");
       db.s.push({ id: Date.now(), ad, tur, kurum, bitis });
-      sync();
-      sertifikaCiz();
-      personelCiz();
-      closeModal('modal-sertifika');
-      alert(`${ad} personeline ${tur} belgesi başarıyla eklendi!`);
+      sync(); sertifikaCiz(); personelCiz(); closeModal('modal-sertifika');
     }
 
-    // ================= KKD SEKMESİ LİSTESİ =================
     function kkdCiz() {
       const q = normalizeTr(document.getElementById('kkd_ara') ? document.getElementById('kkd_ara').value : '');
       const tbody = document.getElementById('kkdTablo');
       tbody.innerHTML = '';
-
       db.kkd.forEach((k, idx) => {
-        const pMatch = normalizeTr(k.personel).includes(q);
-        const tMatch = normalizeTr(k.tur).includes(q);
-        const aMatch = normalizeTr(k.aciklama).includes(q);
-
-        if (pMatch || tMatch || aMatch) {
+        if (normalizeTr(k.personel).includes(q) || normalizeTr(k.tur).includes(q) || normalizeTr(k.aciklama).includes(q)) {
           const d = getStatus(k.degisim);
-          let katBadge = `<span class="badge badge-season-ozel">Özel / Günlük</span>`;
-          if (k.kategori === 'kis') katBadge = `<span class="badge badge-season-kis">Kışlık (6 Ay)</span>`;
-          else if (k.kategori === 'yaz') katBadge = `<span class="badge badge-season-yaz">Yazlık (6 Ay)</span>`;
-
+          let katBadge = k.kategori === 'kis' ? `<span class="badge badge-season-kis">Kışlık (6 Ay)</span>` : (k.kategori === 'yaz' ? `<span class="badge badge-season-yaz">Yazlık (6 Ay)</span>` : `<span class="badge badge-season-ozel">Özel / Günlük</span>`);
           tbody.innerHTML += `<tr>
-            <td><strong>${k.personel}</strong></td>
-            <td>${katBadge}</td>
-            <td><strong>${k.tur}</strong></td>
+            <td><strong>${k.personel}</strong></td><td>${katBadge}</td><td><strong>${k.tur}</strong></td>
             <td><strong>${k.beden || '-'}</strong> (${k.adet || 1} ${k.tur.includes('Ayakkabı') ? 'Çift' : 'Adet'})</td>
-            <td>${trTarih(k.verilis)}</td>
-            <td><strong>${trTarih(k.degisim)}</strong></td>
-            <td><span class="badge ${d.cls}">${d.text}</span></td>
-            <td style="font-size:0.80rem; color:#475569;">${k.aciklama || '-'}</td>
-            <td style="text-align:center;">
-              <button class="btn-action-del" title="Sil" onclick="guvenliGorev('sil', {kat:'kkd', idx:${idx}})"><i class="fa-solid fa-trash"></i></button>
-            </td>
+            <td>${trTarih(k.verilis)}</td><td><strong>${trTarih(k.degisim)}</strong></td>
+            <td><span class="badge ${d.cls}">${d.text}</span></td><td style="font-size:0.80rem; color:#475569;">${k.aciklama || '-'}</td>
+            <td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'kkd', idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td>
           </tr>`;
         }
       });
     }
 
-    // ================= DİĞER MODÜLLER =================
     function dofCiz() {
-      const tbody = document.getElementById('dofTablo');
-      tbody.innerHTML = '';
+      const tbody = document.getElementById('dofTablo'); tbody.innerHTML = '';
       db.dof.forEach((d, idx) => {
         tbody.innerHTML += `<tr><td>${trTarih(d.tarih)}</td><td>${d.bolum}</td><td>${d.tespit}</td><td>${d.aksiyon}</td><td>${d.sorumlu}</td><td><span class="badge ${d.statu==='Kapatıldı'?'badge-success':'badge-danger'}">${d.statu}</span></td><td><button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'dof', idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       });
     }
     function dofEkle() {
-      const tarih = document.getElementById('dof_tarih').value;
-      const bolum = document.getElementById('dof_bolum').value;
-      const tespit = document.getElementById('dof_tespit').value;
-      const aksiyon = document.getElementById('dof_aksiyon').value;
-      const sorumlu = document.getElementById('dof_sorumlu').value;
-      const statu = document.getElementById('dof_statu').value;
-      db.dof.push({ tarih, bolum, tespit, aksiyon, sorumlu, statu });
+      db.dof.push({ tarih: document.getElementById('dof_tarih').value, bolum: document.getElementById('dof_bolum').value, tespit: document.getElementById('dof_tespit').value, aksiyon: document.getElementById('dof_aksiyon').value, sorumlu: document.getElementById('dof_sorumlu').value, statu: document.getElementById('dof_statu').value });
       sync(); dofCiz(); closeModal('modal-dof');
     }
 
     function izinCiz() {
-      const tbody = document.getElementById('izinTablo');
-      tbody.innerHTML = '';
+      const tbody = document.getElementById('izinTablo'); tbody.innerHTML = '';
       db.izin.forEach((i, idx) => {
         tbody.innerHTML += `<tr><td>${i.no}</td><td>${i.tur}</td><td>${i.alan}</td><td>${i.personel}</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'izin', idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       });
     }
     function izinEkle() {
-      const no = document.getElementById('ptw_no').value;
-      const tur = document.getElementById('ptw_tur').value;
-      const alan = document.getElementById('ptw_alan').value;
-      const personel = document.getElementById('ptw_personel').value;
-      db.izin.push({ no, tur, alan, personel });
+      db.izin.push({ no: document.getElementById('ptw_no').value, tur: document.getElementById('ptw_tur').value, alan: document.getElementById('ptw_alan').value, personel: document.getElementById('ptw_personel').value });
       sync(); izinCiz(); closeModal('modal-izin');
     }
 
     function kazaCiz() {
-      const tbody = document.getElementById('kazaTablo');
-      tbody.innerHTML = '';
+      const tbody = document.getElementById('kazaTablo'); tbody.innerHTML = '';
       db.k.forEach((k, idx) => {
         tbody.innerHTML += `<tr><td>${trTarih(k.tarih)}</td><td>${k.ad}</td><td>${k.tur}</td><td>${k.gun}</td><td><button class="btn-action-del" onclick="guvenliGorev('sil', {kat:'k', idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       });
     }
     function kazaEkle() {
-      const tarih = document.getElementById('k_tarih').value;
-      const ad = document.getElementById('k_ad').value;
-      const tur = document.getElementById('k_tur').value;
-      const gun = document.getElementById('k_gun').value;
-      db.k.push({ tarih, ad, tur, gun });
+      db.k.push({ tarih: document.getElementById('k_tarih').value, ad: document.getElementById('k_ad').value, tur: document.getElementById('k_tur').value, gun: document.getElementById('k_gun').value });
       sync(); kazaCiz(); closeModal('modal-kaza');
     }
 
@@ -1383,24 +1622,12 @@
     }
 
     function silByIndex(kat, idx) {
-      if(confirm("Silinsin mi? Bu işlem buluttan da silecektir.")) {
-        db[kat].splice(idx, 1);
-        sync();
-        cizimlerinHepsiniYenile();
-      }
+      if(confirm("Silinsin mi?")) { db[kat].splice(idx, 1); sync(); cizimlerinHepsiniYenile(); }
     }
 
-    // ================= EXCEL YÖNETİMİ =================
+    // ================= EXCEL İŞLEMLERİ =================
     function ornekSablonIndir() {
-      const sablonVeri = [{
-        "T.C. Kimlik No": "12345678901",
-        "Ad Soyad": "Ahmet Yılmaz",
-        "Görevi": "Kaynakçı",
-        "İşe Başlama Tarihi (YYYY-AA-GG)": "2024-01-15",
-        "Son İSG Eğitimi Tarihi (YYYY-AA-GG)": "2025-05-10",
-        "Son Sağlık Muayenesi Tarihi (YYYY-AA-GG)": "2025-05-10",
-        "Ortak Ağ Evrak Yolu": "\\\\SUNUCU\\ISG\\Ahmet"
-      }];
+      const sablonVeri = [{ "T.C. Kimlik No": "12345678901", "Ad Soyad": "Ahmet Yılmaz", "Görevi": "Kaynakçı", "İşe Başlama Tarihi (YYYY-AA-GG)": "2024-01-15", "Son İSG Eğitimi Tarihi (YYYY-AA-GG)": "2025-05-10", "Son Sağlık Muayenesi Tarihi (YYYY-AA-GG)": "2025-05-10", "Ortak Ağ Evrak Yolu": "\\\\SUNUCU\\ISG\\Ahmet" }];
       const ws = XLSX.utils.json_to_sheet(sablonVeri);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Sablon");
@@ -1419,187 +1646,82 @@
     function excelHazirla(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array', cellDates: true, raw: false });
           const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
-          
-          if (rows.length === 0) {
-            alert("Seçilen Excel dosyasında personel kaydı bulunamadı.");
-            return;
-          }
-
+          if (rows.length === 0) return alert("Excel boş.");
           yuklenecekGeciciExcelRows = rows;
           document.getElementById('lbl_okunan_kisi_sayisi').innerText = rows.length;
           openModal('modal-excel-secim');
           event.target.value = '';
-        } catch (err) {
-          console.error(err);
-          alert("Excel dosyası okunurken hata oluştu. Formatı kontrol edin.");
-        }
+        } catch (err) { alert("Excel okuma hatası."); }
       };
       reader.readAsArrayBuffer(file);
     }
 
     function excelUygula(mod) {
       if (!yuklenecekGeciciExcelRows || yuklenecekGeciciExcelRows.length === 0) return;
-
-      let yeniListe = [];
-      if (mod === 'birlestir') {
-        yeniListe = [...db.p];
-      }
-
+      let yeniListe = mod === 'birlestir' ? [...db.p] : [];
       let eklenen = 0, guncellenen = 0;
 
       yuklenecekGeciciExcelRows.forEach(r => {
         const keys = Object.keys(r);
-        
-        let adKey = keys.find(k => {
-          const t = normalizeTr(k);
-          return t === "ad soyad" || t === "adi soyadi" || t === "personel" || t === "ad" || t === "isim";
-        });
+        let adKey = keys.find(k => ["ad soyad", "adi soyadi", "personel", "ad", "isim"].includes(normalizeTr(k)));
         const ad = adKey ? r[adKey] : '';
         if (!ad) return;
 
-        let tcKey = keys.find(k => {
-          const t = normalizeTr(k).replace(/[\.\s_-]/g, '');
-          return t === "tckimlikno" || t === "tcno" || t === "tc" || t === "tckn" || t === "kimlikno" || t === "tckimlik";
-        });
+        let tcKey = keys.find(k => ["tckimlikno", "tcno", "tc", "tckn", "kimlikno", "tckimlik"].includes(normalizeTr(k).replace(/[\.\s_-]/g, '')));
         const tc = parseTcNo(tcKey ? r[tcKey] : '');
 
-        let gorevKey = keys.find(k => {
-          const t = normalizeTr(k);
-          return t === "gorevi" || t === "görevi" || t === "gorev" || t === "pozisyon" || t === "unvan";
-        });
+        let gorevKey = keys.find(k => ["gorevi", "görevi", "gorev", "pozisyon", "unvan"].includes(normalizeTr(k)));
         const gorev = gorevKey ? r[gorevKey] : '';
 
-        let iseKey = keys.find(k => {
-          const t = normalizeTr(k);
-          return t.includes("baslama") || t.includes("başlama") || t.includes("giris") || t.includes("giriş");
-        });
+        let iseKey = keys.find(k => normalizeTr(k).includes("baslama") || normalizeTr(k).includes("başlama") || normalizeTr(k).includes("giris"));
         const ise_baslama = parseExcelDate(iseKey ? r[iseKey] : '');
 
-        let egitimKey = keys.find(k => {
-          const t = normalizeTr(k);
-          return t.includes("egitim") || t.includes("eğitim");
-        });
+        let egitimKey = keys.find(k => normalizeTr(k).includes("egitim") || normalizeTr(k).includes("eğitim"));
         const egitim_yapilis = parseExcelDate(egitimKey ? r[egitimKey] : '');
 
-        let saglikKey = keys.find(k => {
-          const t = normalizeTr(k);
-          return t.includes("saglik") || t.includes("sağlık") || t.includes("muayene");
-        });
+        let saglikKey = keys.find(k => normalizeTr(k).includes("saglik") || normalizeTr(k).includes("sağlık") || normalizeTr(k).includes("muayene"));
         const saglik_yapilis = parseExcelDate(saglikKey ? r[saglikKey] : '');
 
-        let evrakKey = keys.find(k => {
-          const t = normalizeTr(k);
-          return t.includes("evrak") || t.includes("klasor") || t.includes("klasör") || t.includes("yol");
-        });
+        let evrakKey = keys.find(k => normalizeTr(k).includes("evrak") || normalizeTr(k).includes("klasor") || normalizeTr(k).includes("yol"));
         const evrak_yolu = evrakKey ? r[evrakKey] : '';
 
         let egitim = '', saglik = '';
-        if (egitim_yapilis) {
-          let d = new Date(egitim_yapilis);
-          d.setFullYear(d.getFullYear() + db.ayar.egitimYil);
-          egitim = d.toISOString().slice(0, 10);
-        }
-        if (saglik_yapilis) {
-          let d = new Date(saglik_yapilis);
-          d.setFullYear(d.getFullYear() + db.ayar.saglikYil);
-          saglik = d.toISOString().slice(0, 10);
-        }
+        if (egitim_yapilis) { let d = new Date(egitim_yapilis); d.setFullYear(d.getFullYear() + db.ayar.egitimYil); egitim = d.toISOString().slice(0, 10); }
+        if (saglik_yapilis) { let d = new Date(saglik_yapilis); d.setFullYear(d.getFullYear() + db.ayar.saglikYil); saglik = d.toISOString().slice(0, 10); }
 
-        const personelObj = {
-          ad: String(ad).trim(),
-          tc: tc,
-          gorev: String(gorev).trim(),
-          ise_baslama,
-          egitim_yapilis,
-          egitim,
-          saglik_yapilis,
-          saglik,
-          evrak_yolu: String(evrak_yolu).trim(),
-          sonSezon: 'yok'
-        };
+        const personelObj = { ad: String(ad).trim(), tc, gorev: String(gorev).trim(), ise_baslama, egitim_yapilis, egitim, saglik_yapilis, saglik, evrak_yolu: String(evrak_yolu).trim(), sonSezon: 'yok' };
 
-        if (mod === 'sifirla') {
-          yeniListe.push(personelObj);
-          eklenen++;
-        } else {
-          let mevcutIndex = -1;
-          if (tc && tc !== '') {
-            mevcutIndex = yeniListe.findIndex(x => x.tc === tc);
-          }
-          if (mevcutIndex === -1) {
-            mevcutIndex = yeniListe.findIndex(x => normalizeTr(x.ad) === normalizeTr(personelObj.ad));
-          }
-
-          if (mevcutIndex !== -1) {
-            yeniListe[mevcutIndex] = { ...yeniListe[mevcutIndex], ...personelObj };
-            guncellenen++;
-          } else {
-            yeniListe.push(personelObj);
-            eklenen++;
-          }
+        if (mod === 'sifirla') { yeniListe.push(personelObj); eklenen++; }
+        else {
+          let mevcutIndex = tc ? yeniListe.findIndex(x => x.tc === tc) : -1;
+          if (mevcutIndex === -1) mevcutIndex = yeniListe.findIndex(x => normalizeTr(x.ad) === normalizeTr(personelObj.ad));
+          if (mevcutIndex !== -1) { yeniListe[mevcutIndex] = { ...yeniListe[mevcutIndex], ...personelObj }; guncellenen++; }
+          else { yeniListe.push(personelObj); eklenen++; }
         }
       });
 
       db.p = yeniListe;
-      sync();
-      personelCiz();
-      closeModal('modal-excel-secim');
-
-      if (mod === 'sifirla') {
-        alert(`Liste sıfırlandı. Toplam ${eklenen} personel yüklendi!`);
-      } else {
-        alert(`İşlem tamamlandı:\n- ${guncellenen} personel güncellendi.\n- ${eklenen} yeni personel eklendi.`);
-      }
+      sync(); personelCiz(); closeModal('modal-excel-secim');
+      alert(mod === 'sifirla' ? `Liste sıfırlandı. Toplam ${eklenen} personel yüklendi!` : `${guncellenen} güncellendi, ${eklenen} yeni personel eklendi.`);
     }
 
     function excelIndir() {
       const wb = XLSX.utils.book_new();
-      if(db.p.length > 0) {
-        const pRapor = db.p.map(x => ({
-          "T.C. Kimlik No": x.tc || '',
-          "Adı Soyadı": x.ad || '',
-          "Görevi": x.gorev || '',
-          "İşe Başlama": trTarih(x.ise_baslama),
-          "İSG Eğitimi Bitiş": trTarih(x.egitim),
-          "Periyodik Muayene Bitiş": trTarih(x.saglik),
-          "Evrak Yolu": x.evrak_yolu || ''
-        }));
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(pRapor), "Personel");
-      }
-      if(db.s.length > 0) {
-        const sRapor = db.s.map(x => ({
-          "Personel": x.ad,
-          "Belge / Yetkinlik Türü": x.tur,
-          "Kurum / Belge No": x.kurum || '',
-          "Vize Bitiş Tarihi": trTarih(x.bitis)
-        }));
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sRapor), "Belgeler_MYK");
-      }
-      if(db.kkd.length > 0) {
-        const kkdRapor = db.kkd.map(x => ({
-          "Personel": x.personel,
-          "Kategori": x.kategori === 'kis' ? 'Kışlık' : (x.kategori === 'yaz' ? 'Yazlık' : 'Özel KKD'),
-          "Donanım / Kıyafet": x.tur,
-          "Beden": x.beden || '',
-          "Adet": x.adet || 1,
-          "Teslim Tarihi": trTarih(x.verilis),
-          "Yenileme Tarihi": trTarih(x.degisim),
-          "Açıklama / Not": x.aciklama || ''
-        }));
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(kkdRapor), "KKD_Kiyafet");
-      }
-      XLSX.writeFile(wb, `ECE_EGE_YAPI_ISG.xlsx`);
+      if(db.p.length > 0) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.p.map(x => ({ "T.C. Kimlik No": x.tc || '', "Adı Soyadı": x.ad || '', "Görevi": x.gorev || '', "İşe Başlama": trTarih(x.ise_baslama), "İSG Eğitimi Bitiş": trTarih(x.egitim), "Periyodik Muayene Bitiş": trTarih(x.saglik), "Evrak Yolu": x.evrak_yolu || '' }))), "Personel");
+      if(db.s.length > 0) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.s.map(x => ({ "Personel": x.ad, "Belge Türü": x.tur, "Kurum / No": x.kurum || '', "Vize Bitiş": trTarih(x.bitis) }))), "Belgeler_MYK");
+      if(db.kkd.length > 0) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.kkd.map(x => ({ "Personel": x.personel, "Kategori": x.kategori, "Donanım": x.tur, "Beden": x.beden || '', "Adet": x.adet || 1, "Teslim Tarihi": trTarih(x.verilis), "Yenileme Tarihi": trTarih(x.degisim), "Açıklama": x.aciklama || '' }))), "KKD_Kiyafet");
+      if(db.ekipman.length > 0) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.ekipman), "Periyodik_Ekipman");
+      XLSX.writeFile(wb, `ECE_EGE_YAPI_SmartISG.xlsx`);
     }
 
     function cizimlerinHepsiniYenile() {
-      personelCiz(); sertifikaCiz(); kkdCiz(); dofCiz(); izinCiz(); kazaCiz(); updateMetrics(); hesaplaIstatistik();
+      updateDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); ekipmanCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik();
     }
 
     cizimlerinHepsiniYenile();
