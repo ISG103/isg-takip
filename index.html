@@ -404,13 +404,13 @@
       <!-- 6B. ACİL DURUM EKİPLERİ -->
       <section id="sec-acil_ekip" class="hidden">
         <div class="table-actions">
-          <div style="font-weight:700;">Acil Durum Ekipleri (Söndürme, Kurtarma, Koruma, İlk Yardım)</div>
+          <div style="font-weight:700;">Acil Durum Ekipleri Listesi</div>
           <div style="display:flex; gap:8px;">
             <button class="btn-white" onclick="kurulListesiYazdir('acil')"><i class="fa-solid fa-print"></i> Ekip Pano Çıktısı</button>
             <button class="btn-teal" onclick="guvenliGorev('yeni_acil_ekip')"><i class="fa-solid fa-plus"></i> Ekip Üyesi Ekle</button>
           </div>
         </div>
-        <div class="table-container"><table><thead><tr><th>Personel</th><th>Ekip / Görev</th><th>Atama Tarihi</th><th>Telefon</th><th style="text-align:center;">İşlem</th></tr></thead><tbody id="acilEkipTablo"></tbody></table></div>
+        <div class="table-container"><table><thead><tr><th>Adı Soyadı</th><th>Ekip</th><th>Ekip Görevi</th><th>İşyerindeki Görevi</th><th>Telefon</th><th style="text-align:center;">İşlem</th></tr></thead><tbody id="acilEkipTablo"></tbody></table></div>
       </section>
 
       <!-- 7. EKİPMAN -->
@@ -657,12 +657,30 @@
 
   <!-- MODAL: ACİL DURUM EKİP ÜYESİ EKLE -->
   <div class="modal" id="modal-acil-ekip">
-    <div class="modal-content" style="max-width:480px;">
+    <div class="modal-content" style="max-width:500px;">
       <div class="modal-header"><h3>Acil Durum Ekibi Üyesi Ekle</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-acil-ekip')"></i></div>
-      <div class="form-group"><label>Personel</label><input type="text" id="ae_ad" list="personelListesiDatalist" placeholder="Ad Soyad"></div>
-      <div class="form-group"><label>Ekip / Görev</label><select id="ae_gorev"><option>Acil Durum - Söndürme Ekibi</option><option>Acil Durum - Söndürme Ekip Lideri</option><option>Acil Durum - Kurtarma Ekibi</option><option>Acil Durum - Kurtarma Ekip Lideri</option><option>Acil Durum - Koruma Ekibi</option><option>Acil Durum - Koruma Ekip Lideri</option><option>Acil Durum - İlk Yardım Ekibi</option><option>Acil Durum - İlk Yardım Ekip Lideri</option></select></div>
-      <div class="form-group"><label>Atama Tarihi</label><input type="date" id="ae_tarih"></div>
-      <div class="form-group"><label>Telefon</label><input type="text" id="ae_tel"></div>
+      <div class="form-group">
+        <label>Ekip *</label>
+        <select id="ae_ekip">
+          <option value="Acil Durum Koordinatörü">Acil Durum Koordinatörü</option>
+          <option value="Söndürme Ekibi" selected>Söndürme Ekibi</option>
+          <option value="Kurtarma Ekibi">Kurtarma Ekibi</option>
+          <option value="İlkyardım Ekibi">İlkyardım Ekibi</option>
+          <option value="Çevre ve Koruma Ekibi">Çevre ve Koruma Ekibi</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Adı Soyadı *</label><input type="text" id="ae_ad" list="personelListesiDatalist" placeholder="Ad Soyad"></div>
+      <div class="form-group">
+        <label>Ekip Görevi *</label>
+        <input type="text" id="ae_gorev" list="acilEkipGorevSecenekleri" placeholder="EKİP BAŞKANI / EKİP BAŞKAN YARD. / EKİP ÜYESİ">
+        <datalist id="acilEkipGorevSecenekleri">
+          <option value="EKİP BAŞKANI">
+          <option value="EKİP BAŞKAN YARD.">
+          <option value="EKİP ÜYESİ">
+        </datalist>
+      </div>
+      <div class="form-group"><label>İşyerindeki Görevi</label><input type="text" id="ae_isyeri_gorevi" placeholder="Örn: Üretim Sor., Bakımcı, Kaynakçı"></div>
+      <div class="form-group"><label>Telefon</label><input type="text" id="ae_tel" placeholder="Örn: 542 816 14 83"></div>
       <div class="modal-footer"><button class="btn-teal" onclick="acilEkipEkle()">Kaydet</button></div>
     </div>
   </div>
@@ -781,17 +799,29 @@
     let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', yuklenecekGeciciExcelRows = [];
     let secilenDosyaAdlari = { ek2:'', egitim:'', kkd:'', talimat:'', myk:'', ilkyardim:'' };
 
-    function isAcilEkipGorevi(gorev) {
+    function isAcilEkipGorevi(item) {
+      const gorev = typeof item === 'string' ? item : (item?.gorev || '');
+      const ekip = typeof item === 'object' ? (item?.ekip || '') : '';
       const g = normalizeTr(gorev);
-      return g.startsWith('acil durum') || g.includes('sondurme') || g.includes('kurtarma') || g.includes('koruma') || g.includes('ilk yardim ekibi');
+      const e = normalizeTr(ekip);
+      if (e) return true;
+      return (
+        g.startsWith('acil durum') ||
+        g.startsWith('ekip baskan') ||
+        g.startsWith('ekip uyesi') ||
+        g.includes('sondurme') ||
+        g.includes('kurtarma') ||
+        g.includes('koruma') ||
+        g.includes('ilk yardim ekibi')
+      );
     }
 
     function getKurulKayitlari() {
-      return db.kurul.map((item, idx) => ({ item, idx })).filter(x => !isAcilEkipGorevi(x.item.gorev));
+      return db.kurul.map((item, idx) => ({ item, idx })).filter(x => !isAcilEkipGorevi(x.item));
     }
 
     function getAcilEkipKayitlari() {
-      return db.kurul.map((item, idx) => ({ item, idx })).filter(x => isAcilEkipGorevi(x.item.gorev));
+      return db.kurul.map((item, idx) => ({ item, idx })).filter(x => isAcilEkipGorevi(x.item));
     }
 
     function toggleSidebar() {
@@ -840,7 +870,7 @@
       else if (islem === 'yeni_sertifika') openSertifikaModal();
       else if (islem === 'sertifika_duzenle') sertifikaDuzenleByIndex(p);
       else if (islem === 'yeni_kurul') { document.getElementById('kr_ad').value = ''; document.getElementById('kr_gorev').value = ''; document.getElementById('kr_tel').value = ''; document.getElementById('kr_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-kurul'); }
-      else if (islem === 'yeni_acil_ekip') { document.getElementById('ae_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-acil-ekip'); }
+      else if (islem === 'yeni_acil_ekip') { document.getElementById('ae_ekip').value = 'Söndürme Ekibi'; document.getElementById('ae_ad').value = ''; document.getElementById('ae_gorev').value = 'EKİP ÜYESİ'; document.getElementById('ae_isyeri_gorevi').value = ''; document.getElementById('ae_tel').value = ''; openModal('modal-acil-ekip'); }
       else if (islem === 'yeni_ekipman') openModal('modal-ekipman');
       else if (islem === 'yeni_plan') { document.getElementById('pl_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-plan'); }
       else if (islem === 'dof_ac') openModal('modal-dof');
@@ -1169,15 +1199,23 @@
       if (!t) return;
       t.innerHTML = '';
       getAcilEkipKayitlari().forEach(({ item: k, idx }) => {
-        t.innerHTML += `<tr><td><strong>${k.ad}</strong></td><td><span class="badge badge-warning">${k.gorev}</span></td><td>${trTarih(k.tarih)}</td><td>${k.tel||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'kurul',idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+        const ekipAdi = k.ekip || 'Acil Durum Ekibi';
+        const gorevAdi = k.gorev || 'EKİP ÜYESİ';
+        const isBaskan = normalizeTr(gorevAdi).includes('baskan');
+        t.innerHTML += `<tr><td><strong>${k.ad}</strong></td><td>${ekipAdi}</td><td><span class="badge ${isBaskan?'badge-warning':'badge-success'}">${gorevAdi}</span></td><td>${k.isyeri_gorevi||'-'}</td><td>${k.tel||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'kurul',idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       });
     }
 
     function acilEkipEkle() {
+      const ekip = document.getElementById('ae_ekip').value;
       const a = document.getElementById('ae_ad').value.trim();
-      if (!a) return;
-      db.kurul.push({ ad: a, gorev: document.getElementById('ae_gorev').value, tarih: document.getElementById('ae_tarih').value, tel: document.getElementById('ae_tel').value.trim() });
+      const gorev = document.getElementById('ae_gorev').value.trim() || 'EKİP ÜYESİ';
+      const isyeri_gorevi = document.getElementById('ae_isyeri_gorevi').value.trim();
+      const tel = document.getElementById('ae_tel').value.trim();
+      if (!a) return alert("Adı soyadı alanını doldurun.");
+      db.kurul.push({ ad: a, ekip, gorev, isyeri_gorevi, tel, tarih: new Date().toISOString().slice(0,10) });
       document.getElementById('ae_ad').value = '';
+      document.getElementById('ae_isyeri_gorevi').value = '';
       document.getElementById('ae_tel').value = '';
       sync(); acilEkipCiz(); kurulCiz(); closeModal('modal-acil-ekip');
     }
@@ -1185,9 +1223,13 @@
     function kurulListesiYazdir(tip = 'kurul') {
       const liste = tip === 'acil' ? getAcilEkipKayitlari().map(x => x.item) : getKurulKayitlari().map(x => x.item);
       if (!liste.length) return alert("Yazdırılacak kayıt bulunmuyor.");
-      const baslik = tip === 'acil' ? "ECE EGE YAPI A.Ş. - ACİL DURUM EKİPLERİ" : "ECE EGE YAPI A.Ş. - İŞ SAĞLIĞI VE GÜVENLİĞİ KURULU";
+      const baslik = tip === 'acil' ? "ECE ENERJİ / TRAFO KAZANLARI - ACİL DURUM EKİPLERİ LİSTESİ" : "ECE EGE YAPI A.Ş. - İŞ SAĞLIĞI VE GÜVENLİĞİ KURULU";
       const pa = document.getElementById('print-area');
-      pa.innerHTML = `<h2 style="text-align:center;">${baslik}</h2><table style="width:100%;border-collapse:collapse;margin-top:20px;"><thead><tr style="background:#f2f2f2;"><th style="border:1px solid #000;padding:8px;">No</th><th style="border:1px solid #000;padding:8px;">Ad Soyad</th><th style="border:1px solid #000;padding:8px;">Görev</th><th style="border:1px solid #000;padding:8px;">Tarih</th><th style="border:1px solid #000;padding:8px;">Tel</th></tr></thead><tbody>${liste.map((k,i)=>`<tr><td style="border:1px solid #000;padding:8px;">${i+1}</td><td style="border:1px solid #000;padding:8px;">${k.ad}</td><td style="border:1px solid #000;padding:8px;">${k.gorev}</td><td style="border:1px solid #000;padding:8px;">${trTarih(k.tarih)}</td><td style="border:1px solid #000;padding:8px;">${k.tel||'-'}</td></tr>`).join('')}</tbody></table>`;
+      if (tip === 'acil') {
+        pa.innerHTML = `<h2 style="text-align:center;">${baslik}</h2><table style="width:100%;border-collapse:collapse;margin-top:20px;"><thead><tr style="background:#f2f2f2;"><th style="border:1px solid #000;padding:8px;">No</th><th style="border:1px solid #000;padding:8px;">Adı Soyadı</th><th style="border:1px solid #000;padding:8px;">Ekip</th><th style="border:1px solid #000;padding:8px;">Ekip Görevi</th><th style="border:1px solid #000;padding:8px;">İşyerindeki Görevi</th><th style="border:1px solid #000;padding:8px;">Telefon</th></tr></thead><tbody>${liste.map((k,i)=>`<tr><td style="border:1px solid #000;padding:8px;">${i+1}</td><td style="border:1px solid #000;padding:8px;">${k.ad}</td><td style="border:1px solid #000;padding:8px;">${k.ekip||'-'}</td><td style="border:1px solid #000;padding:8px;">${k.gorev||'-'}</td><td style="border:1px solid #000;padding:8px;">${k.isyeri_gorevi||'-'}</td><td style="border:1px solid #000;padding:8px;">${k.tel||'-'}</td></tr>`).join('')}</tbody></table>`;
+      } else {
+        pa.innerHTML = `<h2 style="text-align:center;">${baslik}</h2><table style="width:100%;border-collapse:collapse;margin-top:20px;"><thead><tr style="background:#f2f2f2;"><th style="border:1px solid #000;padding:8px;">No</th><th style="border:1px solid #000;padding:8px;">Ad Soyad</th><th style="border:1px solid #000;padding:8px;">Görev</th><th style="border:1px solid #000;padding:8px;">Tarih</th><th style="border:1px solid #000;padding:8px;">Tel</th></tr></thead><tbody>${liste.map((k,i)=>`<tr><td style="border:1px solid #000;padding:8px;">${i+1}</td><td style="border:1px solid #000;padding:8px;">${k.ad}</td><td style="border:1px solid #000;padding:8px;">${k.gorev}</td><td style="border:1px solid #000;padding:8px;">${trTarih(k.tarih)}</td><td style="border:1px solid #000;padding:8px;">${k.tel||'-'}</td></tr>`).join('')}</tbody></table>`;
+      }
       pa.style.display='block'; window.print(); pa.style.display='none';
     }
 
