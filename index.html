@@ -901,10 +901,8 @@
         if (aktifPersonelFiltre==='expired' && (e.diff>30 && s.diff>30)) return;
         if (aktifPersonelFiltre==='valid' && (e.diff<=30 || s.diff<=30)) return;
 
-        let bArr = db.s.filter(x => normalizeTr(x.ad) === aN).map(x => getCertBadgeHtml(x.tur));
-        if ((gN.startsWith('ilk yardim')||gN.startsWith('ilkyardim')) && !bArr.some(b=>b.includes('İlk Yardımcı'))) bArr.push(getCertBadgeHtml('İlk Yardımcı Sertifikası'));
-        if (isVinc(p.gorev) && !bArr.some(b=>b.includes('Köprülü Vinç'))) bArr.push(getCertBadgeHtml('Köprülü Vinç Operatörü'));
-        if (isKaynak(p.gorev) && !bArr.some(b=>b.includes('Çelik Kaynakçısı'))) bArr.push(getCertBadgeHtml('Çelik Kaynakçısı (MYK)'));
+        /* YALNIZCA İLK YARDIM & MYK (db.s) SEKMESİNDE KAYITLI BELGELERİ GÖSTER */
+        const bArr = db.s.filter(x => normalizeTr(x.ad) === aN).map(x => getCertBadgeHtml(x.tur));
 
         let evHtml = p.evrak_yolu ? `<button class="btn-action-folder" onclick="agYolunuKopyala('${p.evrak_yolu.replace(/'/g,"\\'")}')"><i class="fa-solid fa-folder-open"></i> Klasör</button> ` : '';
         if (p.dosyalar) { const c = Object.values(p.dosyalar).filter(Boolean).length; if(c) evHtml += `<span class="badge badge-success">${c} Evrak</span>`; }
