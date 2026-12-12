@@ -553,7 +553,7 @@
         <div class="evrak-card" id="card_evrak_myk">
           <div class="evrak-card-head" onclick="toggleEvrakCard('myk')"><div class="evrak-card-title"><i class="fa-regular fa-file-lines"></i> MYK</div><div class="evrak-toggle-btn" id="icon_evrak_myk"><i class="fa-solid fa-plus"></i></div></div>
           <div class="evrak-card-body hidden" id="body_evrak_myk">
-            <div class="form-group"><label>MYK Türü</label><select id="p_myk_tur"><option value="">Seçiniz...</option><option value="Köprülü Vinç Operatörü">Köprülü Vinç Operatörü</option><option value="Çelik Kaynakçısı (MYK)">Çelik Kaynakçısı (MYK)</option><option value="Forklift Operatörü">Forklift Operatörü</option></select></div>
+            <div class="form-group"><label>MYK Türü</label><select id="p_myk_tur" class="myk-select-list"></select></div>
             <div class="form-group"><label>Geçerlilik Bitiş</label><input type="date" id="p_myk_bitis"></div>
             <div class="form-group"><label>Evrak yükle</label><input type="file" id="file_myk" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="dosyaSecildi('myk',this)"><button type="button" class="file-upload-btn" onclick="document.getElementById('file_myk').click()"><i class="fa-solid fa-upload"></i> Fotoğraf / PDF seç</button><span class="file-name-badge" id="fname_myk"></span></div>
             <div class="form-group" style="margin-bottom:0;"><label>Belge No</label><input type="text" id="not_myk" placeholder="MYK Belge No"></div>
@@ -580,7 +580,7 @@
 
   <!-- MODAL: İLK YARDIM & MYK EKLE / DÜZENLE -->
   <div class="modal" id="modal-sertifika">
-    <div class="modal-content" style="max-width:480px;">
+    <div class="modal-content" style="max-width:500px;">
       <div class="modal-header">
         <h3 id="modalSertifikaBaslik">Yeni Belge / Yetkinlik</h3>
         <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-sertifika')"></i>
@@ -592,14 +592,12 @@
         <datalist id="personelListesiDatalist"></datalist>
       </div>
       <div class="form-group">
-        <label>Belge Türü *</label>
-        <select id="s_tur">
-          <option value="İlk Yardımcı Sertifikası">İlk Yardımcı Sertifikası</option>
-          <option value="Köprülü Vinç Operatörü">Köprülü Vinç Operatörü</option>
-          <option value="Çelik Kaynakçısı (MYK)">Çelik Kaynakçısı (MYK)</option>
-          <option value="Forklift Operatörü">Forklift Operatörü</option>
-          <option value="Diğer Belge">Diğer Belge</option>
-        </select>
+        <label>Belge / MYK Türü *</label>
+        <select id="s_tur" class="myk-select-list" onchange="ozelBelgeAlaniniGuncelle()"></select>
+      </div>
+      <div class="form-group hidden" id="s_ozel_tur_kutusu">
+        <label>Özel MYK / Belge Adı *</label>
+        <input type="text" id="s_ozel_tur" placeholder="Örn: CNC Operatörü (MYK) veya Yüksekte Çalışma">
       </div>
       <div class="form-group">
         <label>Kurum / Belge No</label>
@@ -633,6 +631,87 @@
     const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
     const YONETICI_SIFRE = "1923";
     let isYoneticiAktif = false;
+
+    const TUM_MYK_LISTESI = [
+      { grup: "İlk Yardım & Acil Durum", items: [
+        "İlk Yardımcı Sertifikası"
+      ]},
+      { grup: "Kaynak & Metal İşleri (MYK)", items: [
+        "Çelik Kaynakçısı (MYK)",
+        "Kaynak Operatörü (MYK)",
+        "Metal Kesimci (MYK)",
+        "Metal Levha İşlemecisi (MYK)",
+        "Endüstriyel Boru Montajcısı (MYK)",
+        "Çelik Yapı Montajcısı (MYK)",
+        "Boya Operatörü / Endüstriyel Boyacı (MYK)"
+      ]},
+      { grup: "Vinç, Forklift & Kaldırma (MYK)", items: [
+        "Köprülü Vinç Operatörü",
+        "Forklift Operatörü",
+        "Tavan Vinci Operatörü (MYK)",
+        "Mobil Vinç Operatörü (MYK)",
+        "Kule Vinç Operatörü (MYK)",
+        "Sapanlama / İşaretçi (MYK)",
+        "Personel ve Yük Yükseltici Platform Operatörü (MYK)"
+      ]},
+      { grup: "Makine, Talaşlı İmalat & Bakım (MYK)", items: [
+        "CNC Operatörü (MYK)",
+        "CNC Programcısı / Operatörü (MYK)",
+        "Torna Operatörü (MYK)",
+        "Freze Operatörü (MYK)",
+        "Pres Operatörü (MYK)",
+        "Abkant Pres Operatörü (MYK)",
+        "Mekanik Bakımcı (MYK)",
+        "Endüstriyel Bakım Onarımcısı (MYK)"
+      ]},
+      { grup: "Elektrik, Enerji & Trafo (MYK)", items: [
+        "Elektrikçi (MYK)",
+        "Endüstriyel Elektrikçi (MYK)",
+        "AG / YG Elektrik Tesisatçısı (MYK)",
+        "Elektrik Pano Montajcısı (MYK)",
+        "Elektrik Teknisyeni / Teknikeri"
+      ]},
+      { grup: "Depo, Lojistik & İnşaat (MYK)", items: [
+        "Raf Sistemleri / Depo Personeli (MYK)",
+        "İskele Kurulum Elemanı (MYK)",
+        "Ahşap / Çelik Kalıpçı (MYK)",
+        "Betonarme Demircisi (MYK)"
+      ]},
+      { grup: "Diğer İSG & Mesleki Belgeler", items: [
+        "Yüksekte Çalışma Eğitimi / Belgesi",
+        "Kapalı Alan Çalışma Belgesi",
+        "Parlayıcı / Patlayıcı Ortam Güvenliği",
+        "SRC1 / SRC2 / SRC3 / SRC4 / SRC5 Belgesi",
+        "Özel / Diğer MYK Belgesi"
+      ]}
+    ];
+
+    function mykListeleriniDoldur() {
+      document.querySelectorAll('.myk-select-list').forEach(sel => {
+        const isPersonelMyk = sel.id === 'p_myk_tur';
+        let html = `<option value="">${isPersonelMyk ? 'Seçiniz (İsteğe bağlı)...' : 'Belge / MYK seçiniz...'}</option>`;
+        TUM_MYK_LISTESI.forEach(grp => {
+          html += `<optgroup label="${grp.grup}">`;
+          grp.items.forEach(item => {
+            if (isPersonelMyk && item === "İlk Yardımcı Sertifikası") return;
+            html += `<option value="${item}">${item}</option>`;
+          });
+          html += `</optgroup>`;
+        });
+        sel.innerHTML = html;
+      });
+    }
+
+    function ozelBelgeAlaniniGuncelle(zorlaDeger = "") {
+      const sel = document.getElementById('s_tur');
+      const kutu = document.getElementById('s_ozel_tur_kutusu');
+      const inp = document.getElementById('s_ozel_tur');
+      if (!sel || !kutu || !inp) return;
+      const isOzel = sel.value === "Özel / Diğer MYK Belgesi";
+      kutu.classList.toggle('hidden', !isOzel);
+      if (!isOzel) inp.value = "";
+      else if (zorlaDeger) inp.value = zorlaDeger;
+    }
 
     let db = {
       p: JSON.parse(localStorage.getItem('isg_p')) || [],
@@ -713,17 +792,17 @@
 
     function getCertBadgeHtml(tur) {
       if (isIlkYardimci(tur)) return `<span class="cert-badge cert-ilkyardim"><i class="fa-solid fa-heart-pulse"></i> İlk Yardımcı</span>`;
-      if (isVinc(tur)) return `<span class="cert-badge cert-vinc"><i class="fa-solid fa-dolly"></i> Köprülü Vinç</span>`;
-      if (isKaynak(tur)) return `<span class="cert-badge cert-kaynak"><i class="fa-solid fa-fire-burner"></i> Çelik Kaynakçısı</span>`;
-      if (normalizeTr(tur).includes('forklift')) return `<span class="cert-badge cert-forklift">Forklift</span>`;
-      return `<span class="cert-badge cert-diger">${tur}</span>`;
+      if (isVinc(tur)) return `<span class="cert-badge cert-vinc"><i class="fa-solid fa-dolly"></i> ${tur}</span>`;
+      if (isKaynak(tur)) return `<span class="cert-badge cert-kaynak"><i class="fa-solid fa-fire-burner"></i> ${tur}</span>`;
+      if (normalizeTr(tur).includes('forklift')) return `<span class="cert-badge cert-forklift"><i class="fa-solid fa-forklift"></i> ${tur}</span>`;
+      return `<span class="cert-badge cert-diger"><i class="fa-solid fa-certificate"></i> ${tur}</span>`;
     }
 
     function belgeListeAc(kategori) {
       const basliklar = {
         ilkyardim: "İlk Yardımcı Sertifikalı Personeller",
-        vinc: "Köprülü Vinç Belgeli Personeller",
-        kaynak: "Çelik Kaynakçısı (MYK) Belgeli Personeller",
+        vinc: "Vinç / Kaldırma Belgeli Personeller",
+        kaynak: "Kaynak / Metal (MYK) Belgeli Personeller",
         diger: "Diğer MYK / Belgeli Personeller"
       };
       const filtreFonksiyonlari = {
@@ -923,6 +1002,7 @@
     function agYolunuKopyala(y) { navigator.clipboard.writeText(y).then(() => alert("Kopyalandı:\n"+y)).catch(() => prompt("Klasör yolu:", y)); }
 
     function openPersonelModal() {
+      mykListeleriniDoldur();
       document.getElementById('modalPersonelBaslik').innerText = "Yeni Personel Kaydı & İSG Evrakları";
       document.getElementById('p_edit_index').value = "-1";
       ['p_ad','p_tc','p_gorev','p_tel','p_email','p_egitim_yapilis','p_egitim','p_saglik_yapilis','p_saglik','p_evrak_yolu','p_ozel_kkd_ad','p_ozel_kkd_aciklama','not_ek2','not_egitim','not_talimat','not_myk','not_ilkyardim','p_myk_tur','p_myk_bitis','p_iy_bitis'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
@@ -935,6 +1015,7 @@
     }
 
     function personelDuzenleByIndex(idx) {
+      mykListeleriniDoldur();
       const p = db.p[idx]; if(!p) return;
       document.getElementById('modalPersonelBaslik').innerText = "Personel Düzenle: " + p.ad;
       document.getElementById('p_edit_index').value = idx;
@@ -1027,22 +1108,34 @@
 
     /* İLK YARDIM & MYK EKLEME / DÜZENLEME */
     function openSertifikaModal() {
+      mykListeleriniDoldur();
       document.getElementById('modalSertifikaBaslik').innerText = "Yeni Belge / Yetkinlik";
       document.getElementById('s_edit_index').value = "-1";
       document.getElementById('s_ad').value = "";
       document.getElementById('s_tur').value = "İlk Yardımcı Sertifikası";
+      document.getElementById('s_ozel_tur').value = "";
       document.getElementById('s_kurum').value = "";
       document.getElementById('s_bitis').value = "";
+      ozelBelgeAlaniniGuncelle();
       openModal('modal-sertifika');
     }
 
     function sertifikaDuzenleByIndex(idx) {
+      mykListeleriniDoldur();
       const item = db.s[idx];
       if (!item) return;
       document.getElementById('modalSertifikaBaslik').innerText = "Belgeyi Düzenle: " + item.ad;
       document.getElementById('s_edit_index').value = idx;
       document.getElementById('s_ad').value = item.ad || "";
-      document.getElementById('s_tur').value = item.tur || "İlk Yardımcı Sertifikası";
+      const sel = document.getElementById('s_tur');
+      const secenekVarMi = Array.from(sel.options).some(o => o.value === item.tur);
+      if (secenekVarMi) {
+        sel.value = item.tur;
+        ozelBelgeAlaniniGuncelle();
+      } else {
+        sel.value = "Özel / Diğer MYK Belgesi";
+        ozelBelgeAlaniniGuncelle(item.tur || "");
+      }
       document.getElementById('s_kurum').value = item.kurum || "";
       document.getElementById('s_bitis').value = item.bitis || "";
       openModal('modal-sertifika');
@@ -1062,10 +1155,14 @@
     function sertifikaKaydet() {
       const idx = parseInt(document.getElementById('s_edit_index').value);
       const a = document.getElementById('s_ad').value.trim();
-      const tur = document.getElementById('s_tur').value;
+      let tur = document.getElementById('s_tur').value;
+      if (tur === "Özel / Diğer MYK Belgesi") {
+        const ozelAd = document.getElementById('s_ozel_tur').value.trim();
+        if (ozelAd) tur = ozelAd;
+      }
       const kurum = document.getElementById('s_kurum').value.trim();
       const b = document.getElementById('s_bitis').value;
-      if (!a || !b) return alert("Personel ve bitiş tarihi girin.");
+      if (!a || !tur || !b) return alert("Personel, belge türü ve bitiş tarihi girin.");
       const kayit = { id: (idx >= 0 && db.s[idx]?.id) ? db.s[idx].id : Date.now(), ad: a, tur, kurum, bitis: b };
       if (idx >= 0 && idx < db.s.length) db.s[idx] = kayit;
       else db.s.push(kayit);
@@ -1116,7 +1213,7 @@
       XLSX.writeFile(wb, "ECE_TRAFO_ISG.xlsx");
     }
 
-    function cizimlerinHepsiniYenile() { initSidebarState(); initGreeting(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
+    function cizimlerinHepsiniYenile() { mykListeleriniDoldur(); initSidebarState(); initGreeting(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
     cizimlerinHepsiniYenile();
     buluttanYukle();
   </script>
