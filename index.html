@@ -635,7 +635,20 @@
     <div class="modal-content" style="max-width:480px;">
       <div class="modal-header"><h3>İSG Kurulu Üyesi Ekle</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kurul')"></i></div>
       <div class="form-group"><label>Personel</label><input type="text" id="kr_ad" list="personelListesiDatalist" placeholder="Ad Soyad"></div>
-      <div class="form-group"><label>Kurul Görevi</label><select id="kr_gorev"><option>İSG Kurulu - İşveren / Vekili</option><option>İSG Kurulu - İş Güvenliği Teknikeri</option><option>İSG Kurulu - İş Güvenliği Uzmanı</option><option>İSG Kurulu - İşyeri Hekimi</option><option>İSG Kurulu - Çalışan Temsilcisi</option><option>İSG Kurulu - Kurul Sekreteri</option></select></div>
+      <div class="form-group">
+        <label>Kurul Görevi *</label>
+        <input type="text" id="kr_gorev" list="kurulGorevOnerileri" placeholder="Kurul görevini kendiniz yazın...">
+        <datalist id="kurulGorevOnerileri">
+          <option value="Kurul Başkanı (İşveren / İşveren Vekili)">
+          <option value="Kurul Sekreteri (İSG Uzmanı / İş Güvenliği Teknikeri)">
+          <option value="İş Güvenliği Teknikeri">
+          <option value="İş Güvenliği Uzmanı">
+          <option value="İşyeri Hekimi">
+          <option value="Çalışan Temsilcisi">
+          <option value="Formen / Ustabaşı Temsilcisi">
+          <option value="Sivil Savunma Uzmanı">
+        </datalist>
+      </div>
       <div class="form-group"><label>Atama Tarihi</label><input type="date" id="kr_tarih"></div>
       <div class="form-group"><label>Telefon</label><input type="text" id="kr_tel"></div>
       <div class="modal-footer"><button class="btn-teal" onclick="kurulEkle()">Kaydet</button></div>
@@ -826,7 +839,7 @@
       else if (islem === 'sinif_kaydet') sinifAyariKaydet();
       else if (islem === 'yeni_sertifika') openSertifikaModal();
       else if (islem === 'sertifika_duzenle') sertifikaDuzenleByIndex(p);
-      else if (islem === 'yeni_kurul') { document.getElementById('kr_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-kurul'); }
+      else if (islem === 'yeni_kurul') { document.getElementById('kr_ad').value = ''; document.getElementById('kr_gorev').value = ''; document.getElementById('kr_tel').value = ''; document.getElementById('kr_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-kurul'); }
       else if (islem === 'yeni_acil_ekip') { document.getElementById('ae_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-acil-ekip'); }
       else if (islem === 'yeni_ekipman') openModal('modal-ekipman');
       else if (islem === 'yeni_plan') { document.getElementById('pl_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-plan'); }
@@ -1142,9 +1155,11 @@
 
     function kurulEkle() {
       const a = document.getElementById('kr_ad').value.trim();
-      if (!a) return;
-      db.kurul.push({ ad: a, gorev: document.getElementById('kr_gorev').value, tarih: document.getElementById('kr_tarih').value, tel: document.getElementById('kr_tel').value.trim() });
+      const gorev = document.getElementById('kr_gorev').value.trim();
+      if (!a || !gorev) return alert("Personel adı ve kurul görevini yazın.");
+      db.kurul.push({ ad: a, gorev, tarih: document.getElementById('kr_tarih').value, tel: document.getElementById('kr_tel').value.trim() });
       document.getElementById('kr_ad').value = '';
+      document.getElementById('kr_gorev').value = '';
       document.getElementById('kr_tel').value = '';
       sync(); kurulCiz(); acilEkipCiz(); closeModal('modal-kurul');
     }
