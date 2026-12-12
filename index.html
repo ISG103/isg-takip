@@ -133,6 +133,26 @@
     .cert-forklift { background:#f3e8ff; color:#7e22ce; border:1px solid #d8b4fe; }
     .cert-diger { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; }
 
+    /* RENKLİ ACİL DURUM EKİP GRUPLARI */
+    .ekip-color-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:4px; }
+    @media (max-width:560px) { .ekip-color-grid { grid-template-columns:1fr; } }
+    .ekip-color-btn { border:2px solid transparent; border-radius:8px; padding:9px 11px; font-size:0.78rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:space-between; text-align:left; transition:0.15s; }
+    .ekip-color-btn:hover { transform:translateY(-1px); filter:brightness(0.98); }
+    .ekip-color-btn.selected { box-shadow:0 0 0 2px #0f172a; border-color:#0f172a; }
+    .ekip-grp-koordinator { background:#84a93c; color:#ffffff; }
+    .ekip-grp-sondurme { background:#ef7d1a; color:#ffffff; }
+    .ekip-grp-kurtarma { background:#23396d; color:#ffffff; }
+    .ekip-grp-ilkyardim { background:#dc2626; color:#ffffff; }
+    .ekip-grp-cevre { background:#118287; color:#ffffff; }
+    .ekip-badge-koordinator { background:#ecfccb; color:#3f6212; border:1px solid #bef264; }
+    .ekip-badge-sondurme { background:#ffedd5; color:#9a3412; border:1px solid #fdba74; }
+    .ekip-badge-kurtarma { background:#dbeafe; color:#1e3a8a; border:1px solid #93c5fd; }
+    .ekip-badge-ilkyardim { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
+    .ekip-badge-cevre { background:#ccfbf1; color:#115e59; border:1px solid #5eead4; }
+    .gorev-quick-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+    .gorev-chip { padding:4px 9px; border-radius:6px; font-size:0.72rem; font-weight:800; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; cursor:pointer; }
+    .gorev-chip.active { background:#0f172a; color:#ffffff; border-color:#0f172a; }
+
     /* MODALLAR & 6'LI EVRAK KARTLARI */
     .modal { position:fixed; inset:0; background:rgba(15,23,42,0.65); display:flex; align-items:center; justify-content:center; z-index:1000; opacity:0; visibility:hidden; transition:all 0.2s; }
     .modal.active { opacity:1; visibility:visible; }
@@ -655,29 +675,45 @@
     </div>
   </div>
 
-  <!-- MODAL: ACİL DURUM EKİP ÜYESİ EKLE -->
+  <!-- MODAL: ACİL DURUM EKİP ÜYESİ EKLE (RENKLİ GRUPLAR) -->
   <div class="modal" id="modal-acil-ekip">
-    <div class="modal-content" style="max-width:500px;">
+    <div class="modal-content" style="max-width:560px;">
       <div class="modal-header"><h3>Acil Durum Ekibi Üyesi Ekle</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-acil-ekip')"></i></div>
+      <input type="hidden" id="ae_ekip" value="Söndürme Ekibi">
       <div class="form-group">
-        <label>Ekip *</label>
-        <select id="ae_ekip">
-          <option value="Acil Durum Koordinatörü">Acil Durum Koordinatörü</option>
-          <option value="Söndürme Ekibi" selected>Söndürme Ekibi</option>
-          <option value="Kurtarma Ekibi">Kurtarma Ekibi</option>
-          <option value="İlkyardım Ekibi">İlkyardım Ekibi</option>
-          <option value="Çevre ve Koruma Ekibi">Çevre ve Koruma Ekibi</option>
-        </select>
+        <label>Ekip Grubu Seçin *</label>
+        <div class="ekip-color-grid">
+          <button type="button" class="ekip-color-btn ekip-grp-koordinator" id="btn_ekip_koordinator" onclick="acilEkipGrubuSec('Acil Durum Koordinatörü')">
+            <span><i class="fa-solid fa-user-tie"></i> Acil Durum Koordinatörü</span>
+            <i class="fa-solid fa-check" id="chk_ekip_koordinator" style="display:none;"></i>
+          </button>
+          <button type="button" class="ekip-color-btn ekip-grp-sondurme selected" id="btn_ekip_sondurme" onclick="acilEkipGrubuSec('Söndürme Ekibi')">
+            <span><i class="fa-solid fa-fire-extinguisher"></i> Söndürme Ekibi</span>
+            <i class="fa-solid fa-check" id="chk_ekip_sondurme"></i>
+          </button>
+          <button type="button" class="ekip-color-btn ekip-grp-kurtarma" id="btn_ekip_kurtarma" onclick="acilEkipGrubuSec('Kurtarma Ekibi')">
+            <span><i class="fa-solid fa-people-carry-box"></i> Kurtarma Ekibi</span>
+            <i class="fa-solid fa-check" id="chk_ekip_kurtarma" style="display:none;"></i>
+          </button>
+          <button type="button" class="ekip-color-btn ekip-grp-ilkyardim" id="btn_ekip_ilkyardim" onclick="acilEkipGrubuSec('İlkyardım Ekibi')">
+            <span><i class="fa-solid fa-heart-pulse"></i> İlkyardım Ekibi</span>
+            <i class="fa-solid fa-check" id="chk_ekip_ilkyardim" style="display:none;"></i>
+          </button>
+          <button type="button" class="ekip-color-btn ekip-grp-cevre" id="btn_ekip_cevre" onclick="acilEkipGrubuSec('Çevre ve Koruma Ekibi')">
+            <span><i class="fa-solid fa-leaf"></i> Çevre ve Koruma Ekibi</span>
+            <i class="fa-solid fa-check" id="chk_ekip_cevre" style="display:none;"></i>
+          </button>
+        </div>
       </div>
       <div class="form-group"><label>Adı Soyadı *</label><input type="text" id="ae_ad" list="personelListesiDatalist" placeholder="Ad Soyad"></div>
       <div class="form-group">
         <label>Ekip Görevi *</label>
-        <input type="text" id="ae_gorev" list="acilEkipGorevSecenekleri" placeholder="EKİP BAŞKANI / EKİP BAŞKAN YARD. / EKİP ÜYESİ">
-        <datalist id="acilEkipGorevSecenekleri">
-          <option value="EKİP BAŞKANI">
-          <option value="EKİP BAŞKAN YARD.">
-          <option value="EKİP ÜYESİ">
-        </datalist>
+        <div class="gorev-quick-row">
+          <button type="button" class="gorev-chip" id="gchip_baskan" onclick="acilEkipGoreviSec('EKİP BAŞKANI')">EKİP BAŞKANI</button>
+          <button type="button" class="gorev-chip" id="gchip_yard" onclick="acilEkipGoreviSec('EKİP BAŞKAN YARD.')">EKİP BAŞKAN YARD.</button>
+          <button type="button" class="gorev-chip active" id="gchip_uye" onclick="acilEkipGoreviSec('EKİP ÜYESİ')">EKİP ÜYESİ</button>
+        </div>
+        <input type="text" id="ae_gorev" oninput="acilEkipGoreviSenkronize()" placeholder="EKİP BAŞKANI / EKİP BAŞKAN YARD. / EKİP ÜYESİ">
       </div>
       <div class="form-group"><label>İşyerindeki Görevi</label><input type="text" id="ae_isyeri_gorevi" placeholder="Örn: Üretim Sor., Bakımcı, Kaynakçı"></div>
       <div class="form-group"><label>Telefon</label><input type="text" id="ae_tel" placeholder="Örn: 542 816 14 83"></div>
@@ -799,6 +835,44 @@
     let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', yuklenecekGeciciExcelRows = [];
     let secilenDosyaAdlari = { ek2:'', egitim:'', kkd:'', talimat:'', myk:'', ilkyardim:'' };
 
+    function acilEkipGrubuSec(ekipAdi) {
+      document.getElementById('ae_ekip').value = ekipAdi;
+      const harita = [
+        { ad: 'Acil Durum Koordinatörü', btn: 'btn_ekip_koordinator', chk: 'chk_ekip_koordinator' },
+        { ad: 'Söndürme Ekibi', btn: 'btn_ekip_sondurme', chk: 'chk_ekip_sondurme' },
+        { ad: 'Kurtarma Ekibi', btn: 'btn_ekip_kurtarma', chk: 'chk_ekip_kurtarma' },
+        { ad: 'İlkyardım Ekibi', btn: 'btn_ekip_ilkyardim', chk: 'chk_ekip_ilkyardim' },
+        { ad: 'Çevre ve Koruma Ekibi', btn: 'btn_ekip_cevre', chk: 'chk_ekip_cevre' }
+      ];
+      harita.forEach(item => {
+        const secili = item.ad === ekipAdi;
+        document.getElementById(item.btn).classList.toggle('selected', secili);
+        document.getElementById(item.chk).style.display = secili ? 'inline-block' : 'none';
+      });
+    }
+
+    function acilEkipGoreviSec(gorevMetni) {
+      document.getElementById('ae_gorev').value = gorevMetni;
+      acilEkipGoreviSenkronize();
+    }
+
+    function acilEkipGoreviSenkronize() {
+      const val = normalizeTr(document.getElementById('ae_gorev').value);
+      document.getElementById('gchip_baskan').classList.toggle('active', val === 'ekip baskani');
+      document.getElementById('gchip_yard').classList.toggle('active', val === 'ekip baskan yard.');
+      document.getElementById('gchip_uye').classList.toggle('active', val === 'ekip uyesi');
+    }
+
+    function getEkipBadgeClass(ekipAdi) {
+      const e = normalizeTr(ekipAdi);
+      if (e.includes('koordinator')) return 'ekip-badge-koordinator';
+      if (e.includes('sondurme')) return 'ekip-badge-sondurme';
+      if (e.includes('kurtarma')) return 'ekip-badge-kurtarma';
+      if (e.includes('ilkyardim') || e.includes('ilk yardim')) return 'ekip-badge-ilkyardim';
+      if (e.includes('cevre') || e.includes('koruma')) return 'ekip-badge-cevre';
+      return 'badge-success';
+    }
+
     function isAcilEkipGorevi(item) {
       const gorev = typeof item === 'string' ? item : (item?.gorev || '');
       const ekip = typeof item === 'object' ? (item?.ekip || '') : '';
@@ -870,7 +944,7 @@
       else if (islem === 'yeni_sertifika') openSertifikaModal();
       else if (islem === 'sertifika_duzenle') sertifikaDuzenleByIndex(p);
       else if (islem === 'yeni_kurul') { document.getElementById('kr_ad').value = ''; document.getElementById('kr_gorev').value = ''; document.getElementById('kr_tel').value = ''; document.getElementById('kr_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-kurul'); }
-      else if (islem === 'yeni_acil_ekip') { document.getElementById('ae_ekip').value = 'Söndürme Ekibi'; document.getElementById('ae_ad').value = ''; document.getElementById('ae_gorev').value = 'EKİP ÜYESİ'; document.getElementById('ae_isyeri_gorevi').value = ''; document.getElementById('ae_tel').value = ''; openModal('modal-acil-ekip'); }
+      else if (islem === 'yeni_acil_ekip') { acilEkipGrubuSec('Söndürme Ekibi'); document.getElementById('ae_ad').value = ''; acilEkipGoreviSec('EKİP ÜYESİ'); document.getElementById('ae_isyeri_gorevi').value = ''; document.getElementById('ae_tel').value = ''; openModal('modal-acil-ekip'); }
       else if (islem === 'yeni_ekipman') openModal('modal-ekipman');
       else if (islem === 'yeni_plan') { document.getElementById('pl_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-plan'); }
       else if (islem === 'dof_ac') openModal('modal-dof');
@@ -1202,7 +1276,7 @@
         const ekipAdi = k.ekip || 'Acil Durum Ekibi';
         const gorevAdi = k.gorev || 'EKİP ÜYESİ';
         const isBaskan = normalizeTr(gorevAdi).includes('baskan');
-        t.innerHTML += `<tr><td><strong>${k.ad}</strong></td><td>${ekipAdi}</td><td><span class="badge ${isBaskan?'badge-warning':'badge-success'}">${gorevAdi}</span></td><td>${k.isyeri_gorevi||'-'}</td><td>${k.tel||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'kurul',idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+        t.innerHTML += `<tr><td><strong>${k.ad}</strong></td><td><span class="badge ${getEkipBadgeClass(ekipAdi)}">${ekipAdi}</span></td><td><span class="badge ${isBaskan?'badge-warning':'badge-success'}">${gorevAdi}</span></td><td>${k.isyeri_gorevi||'-'}</td><td>${k.tel||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'kurul',idx:${idx}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       });
     }
 
@@ -1286,17 +1360,6 @@
       openModal('modal-sertifika');
     }
 
-    function sertifikaCiz() {
-      const q = normalizeTr(document.getElementById('s_ara')?.value);
-      const t = document.getElementById('sertifikaTablo');
-      t.innerHTML = '';
-      db.s.forEach((s, i) => {
-        if (q && !(normalizeTr(s.ad).includes(q) || normalizeTr(s.tur).includes(q) || normalizeTr(s.kurum).includes(q))) return;
-        const d = getStatus(s.bitis);
-        t.innerHTML += `<tr><td><strong>${s.ad}</strong></td><td>${getCertBadgeHtml(s.tur)}</td><td>${s.kurum||'-'}</td><td><strong>${trTarih(s.bitis)}</strong></td><td><span class="badge ${d.cls}">${d.text}</span></td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('sertifika_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'s',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
-      });
-    }
-
     function sertifikaKaydet() {
       const idx = parseInt(document.getElementById('s_edit_index').value);
       const a = document.getElementById('s_ad').value.trim();
@@ -1312,6 +1375,17 @@
       if (idx >= 0 && idx < db.s.length) db.s[idx] = kayit;
       else db.s.push(kayit);
       sync(); sertifikaCiz(); personelCiz(); closeModal('modal-sertifika');
+    }
+
+    function sertifikaCiz() {
+      const q = normalizeTr(document.getElementById('s_ara')?.value);
+      const t = document.getElementById('sertifikaTablo');
+      t.innerHTML = '';
+      db.s.forEach((s, i) => {
+        if (q && !(normalizeTr(s.ad).includes(q) || normalizeTr(s.tur).includes(q) || normalizeTr(s.kurum).includes(q))) return;
+        const d = getStatus(s.bitis);
+        t.innerHTML += `<tr><td><strong>${s.ad}</strong></td><td>${getCertBadgeHtml(s.tur)}</td><td>${s.kurum||'-'}</td><td><strong>${trTarih(s.bitis)}</strong></td><td><span class="badge ${d.cls}">${d.text}</span></td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('sertifika_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'s',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+      });
     }
 
     function kkdCiz() { const q=normalizeTr(document.getElementById('kkd_ara')?.value), t=document.getElementById('kkdTablo'); t.innerHTML=''; db.kkd.forEach((k,i)=>{ if(normalizeTr(k.personel).includes(q)||normalizeTr(k.tur).includes(q)||normalizeTr(k.aciklama).includes(q)){ const d=getStatus(k.degisim); t.innerHTML+=`<tr><td><strong>${k.personel}</strong></td><td><span class="badge ${k.kategori==='kis'?'badge-season-kis':(k.kategori==='yaz'?'badge-season-yaz':'badge-season-ozel')}">${k.kategori==='kis'?'Kışlık':(k.kategori==='yaz'?'Yazlık':'Özel')}</span></td><td><strong>${k.tur}</strong></td><td>${k.beden||'-'} (${k.adet||1})</td><td>${trTarih(k.verilis)}</td><td><strong>${trTarih(k.degisim)}</strong></td><td><span class="badge ${d.cls}">${d.text}</span></td><td>${k.aciklama||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'kkd',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; } }); }
