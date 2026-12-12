@@ -360,7 +360,10 @@
 
       <!-- 4. SERTİFİKA -->
       <section id="sec-sertifika" class="hidden">
-        <div class="table-actions"><button class="btn-teal" onclick="guvenliGorev('yeni_sertifika')"><i class="fa-solid fa-plus"></i> Yeni Belge Ekle</button></div>
+        <div class="table-actions">
+          <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="s_ara" placeholder="Personel veya Belge Türü Ara..." oninput="sertifikaCiz()"></div>
+          <button class="btn-teal" onclick="guvenliGorev('yeni_sertifika')"><i class="fa-solid fa-plus"></i> Yeni Belge Ekle</button>
+        </div>
         <div class="table-container"><table><thead><tr><th>Personel</th><th>Belge Türü</th><th>Kurum / No</th><th>Vize Bitiş</th><th>Durum</th><th style="text-align:center;">İşlem</th></tr></thead><tbody id="sertifikaTablo"></tbody></table></div>
       </section>
 
@@ -539,11 +542,48 @@
     </div>
   </div>
 
+  <!-- MODAL: İLK YARDIM & MYK EKLE / DÜZENLE -->
+  <div class="modal" id="modal-sertifika">
+    <div class="modal-content" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 id="modalSertifikaBaslik">Yeni Belge / Yetkinlik</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-sertifika')"></i>
+      </div>
+      <input type="hidden" id="s_edit_index" value="-1">
+      <div class="form-group">
+        <label>Personel *</label>
+        <input type="text" id="s_ad" list="personelListesiDatalist" placeholder="Ad Soyad">
+        <datalist id="personelListesiDatalist"></datalist>
+      </div>
+      <div class="form-group">
+        <label>Belge Türü *</label>
+        <select id="s_tur">
+          <option value="İlk Yardımcı Sertifikası">İlk Yardımcı Sertifikası</option>
+          <option value="Köprülü Vinç Operatörü">Köprülü Vinç Operatörü</option>
+          <option value="Çelik Kaynakçısı (MYK)">Çelik Kaynakçısı (MYK)</option>
+          <option value="Forklift Operatörü">Forklift Operatörü</option>
+          <option value="Diğer Belge">Diğer Belge</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Kurum / Belge No</label>
+        <input type="text" id="s_kurum" placeholder="Örn: Sağlık Bakanlığı / MYK-12345">
+      </div>
+      <div class="form-group">
+        <label>Vize / Geçerlilik Bitiş Tarihi *</label>
+        <input type="date" id="s_bitis">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-white" onclick="closeModal('modal-sertifika')">Vazgeç</button>
+        <button type="button" class="btn-teal" id="btnSertifikaKaydet" onclick="sertifikaKaydet()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
   <!-- DİĞER MODALLAR -->
   <div class="modal" id="modal-plan"><div class="modal-content" style="max-width:460px;"><div class="modal-header"><h3>Yeni Çalışma Planı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-plan')"></i></div><div class="form-group"><label>Tarih</label><input type="date" id="pl_tarih"></div><div class="form-group"><label>Konu</label><input type="text" id="pl_konu"></div><div class="form-group"><label>Not</label><textarea id="pl_not" rows="2"></textarea></div><div class="modal-footer"><button class="btn-teal" onclick="planEkle()">Kaydet</button></div></div></div>
   <div class="modal" id="modal-kurul"><div class="modal-content" style="max-width:480px;"><div class="modal-header"><h3>İSG Kurulu / Ekip</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kurul')"></i></div><div class="form-group"><label>Personel</label><input type="text" id="kr_ad" list="personelListesiDatalist"></div><div class="form-group"><label>Görevi</label><select id="kr_gorev"><option>İSG Kurulu - İşveren / Vekili</option><option>İSG Kurulu - İş Güvenliği Teknikeri</option><option>İSG Kurulu - İş Güvenliği Uzmanı</option><option>İSG Kurulu - İşyeri Hekimi</option><option>İSG Kurulu - Çalışan Temsilcisi</option><option>Acil Durum - Söndürme Ekibi</option><option>Acil Durum - Kurtarma Ekibi</option><option>Acil Durum - Koruma Ekibi</option><option>Acil Durum - İlk Yardım Ekibi</option></select></div><div class="form-group"><label>Atama Tarihi</label><input type="date" id="kr_tarih"></div><div class="form-group"><label>Telefon</label><input type="text" id="kr_tel"></div><div class="modal-footer"><button class="btn-teal" onclick="kurulEkle()">Kaydet</button></div></div></div>
   <div class="modal" id="modal-ekipman"><div class="modal-content" style="max-width:500px;"><div class="modal-header"><h3>Periyodik Ekipman Kontrolü</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-ekipman')"></i></div><div class="form-group"><label>Ekipman Adı</label><input type="text" id="eq_ad"></div><div class="form-group"><label>Kategori</label><select id="eq_kat"><option>Kaldırma & İletme (Vinç / Forklift)</option><option>Basınçlı Kaplar (Kompresör / Tank)</option><option>Elektrik Topraklama & Paratoner</option><option>Yangın Söndürme Tesisatı</option></select></div><div class="form-group"><label>Seri No</label><input type="text" id="eq_seri"></div><div style="display:flex; gap:10px;"><div class="form-group" style="flex:1;"><label>Son Kontrol</label><input type="date" id="eq_son" onchange="ekipmanTarihHesapla()"></div><div class="form-group" style="flex:1;"><label>Gelecek Kontrol</label><input type="date" id="eq_gelecek"></div></div><div class="form-group"><label>Kuruluş</label><input type="text" id="eq_kurum"></div><div class="modal-footer"><button class="btn-teal" onclick="ekipmanEkle()">Kaydet</button></div></div></div>
-  <div class="modal" id="modal-sertifika"><div class="modal-content" style="max-width:480px;"><div class="modal-header"><h3>Yeni Belge / Yetkinlik</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-sertifika')"></i></div><div class="form-group"><label>Personel</label><input type="text" id="s_ad" list="personelListesiDatalist"><datalist id="personelListesiDatalist"></datalist></div><div class="form-group"><label>Belge Türü</label><select id="s_tur"><option value="İlk Yardımcı Sertifikası">İlk Yardımcı Sertifikası</option><option value="Köprülü Vinç Operatörü">Köprülü Vinç Operatörü</option><option value="Çelik Kaynakçısı (MYK)">Çelik Kaynakçısı (MYK)</option><option value="Forklift Operatörü">Forklift Operatörü</option><option value="Diğer Belge">Diğer Belge</option></select></div><div class="form-group"><label>Kurum / No</label><input type="text" id="s_kurum"></div><div class="form-group"><label>Vize Bitiş</label><input type="date" id="s_bitis"></div><div class="modal-footer"><button class="btn-teal" onclick="sertifikaEkle()">Kaydet</button></div></div></div>
   <div class="modal" id="modal-excel-secim"><div class="modal-content" style="max-width:480px;"><div class="modal-header"><h3>İK Excel Listesi Aktarım</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-excel-secim')"></i></div><p style="font-size:0.85rem; margin-bottom:12px;">Dosyada <strong id="lbl_okunan_kisi_sayisi">0</strong> personel bulundu:</p><div style="display:flex; flex-direction:column; gap:10px;"><div style="border:2px solid #ef4444; border-radius:8px; padding:12px; background:#fef2f2; cursor:pointer;" onclick="excelUygula('sifirla')"><strong style="color:#b91c1c;">1. Tüm Listeyi Sıfırla ve Yeni Listeyi Yükle</strong></div><div style="border:2px solid #0284c7; border-radius:8px; padding:12px; background:#f0f9ff; cursor:pointer;" onclick="excelUygula('birlestir')"><strong style="color:#0369a1;">2. Mevcutları Güncelle / Yenileri Ekle</strong></div></div></div></div>
   <div class="modal" id="modal-dof"><div class="modal-content"><div class="modal-header"><h3>DÖF Aç</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-dof')"></i></div><div class="form-group"><label>Tarih</label><input type="date" id="dof_tarih"></div><div class="form-group"><label>Bölüm</label><input type="text" id="dof_bolum"></div><div class="form-group"><label>Tespit</label><textarea id="dof_tespit"></textarea></div><div class="form-group"><label>Aksiyon</label><textarea id="dof_aksiyon"></textarea></div><div class="form-group"><label>Sorumlu</label><input type="text" id="dof_sorumlu"></div><div class="form-group"><label>Statü</label><select id="dof_statu"><option>Açık</option><option>Kapatıldı</option></select></div><div class="modal-footer"><button class="btn-teal" onclick="dofEkle()">Kaydet</button></div></div></div>
   <div class="modal" id="modal-izin"><div class="modal-content"><div class="modal-header"><h3>İş İzni Aç</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-izin')"></i></div><div class="form-group"><label>İzin No</label><input type="text" id="ptw_no"></div><div class="form-group"><label>Tür</label><input type="text" id="ptw_tur"></div><div class="form-group"><label>Alan</label><input type="text" id="ptw_alan"></div><div class="form-group"><label>Personel</label><input type="text" id="ptw_personel"></div><div class="modal-footer"><button class="btn-teal" onclick="izinEkle()">Kaydet</button></div></div></div>
@@ -617,7 +657,8 @@
       else if (islem === 'sil') silByIndex(p.kat, p.idx);
       else if (islem === 'excel_yukle') document.getElementById('excelYukleInput').click();
       else if (islem === 'sinif_kaydet') sinifAyariKaydet();
-      else if (islem === 'yeni_sertifika') openModal('modal-sertifika');
+      else if (islem === 'yeni_sertifika') openSertifikaModal();
+      else if (islem === 'sertifika_duzenle') sertifikaDuzenleByIndex(p);
       else if (islem === 'yeni_kurul') openModal('modal-kurul');
       else if (islem === 'yeni_ekipman') openModal('modal-ekipman');
       else if (islem === 'yeni_plan') { document.getElementById('pl_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-plan'); }
@@ -901,8 +942,52 @@
     function sinifSec(k) { geciciSinifSecim=k; ['tehlikeli','cok_tehlikeli','az_tehlikeli'].forEach(x=>{ document.getElementById('card_'+x).classList.toggle('selected',x===k); document.getElementById('check_'+x).className=x===k?'fa-solid fa-circle-check':'fa-regular fa-circle'; document.getElementById('check_'+x).style.color=x===k?'var(--teal-primary)':'#cbd5e1'; }); }
     function sinifAyariKaydet() { db.ayar = geciciSinifSecim==='tehlikeli'?{sinif:'tehlikeli',egitimYil:2,saglikYil:3,baslik:'Tehlikeli'}:(geciciSinifSecim==='cok_tehlikeli'?{sinif:'cok_tehlikeli',egitimYil:1,saglikYil:1,baslik:'Çok Tehlikeli'}:{sinif:'az_tehlikeli',egitimYil:3,saglikYil:5,baslik:'Az Tehlikeli'}); sync(); document.getElementById('bannerClassTag').innerHTML=`<i class="fa-solid fa-triangle-exclamation"></i> ${db.ayar.baslik}`; alert("Sınıf güncellendi."); }
 
-    function sertifikaCiz() { const t=document.getElementById('sertifikaTablo'); t.innerHTML=''; db.s.forEach((s,i)=>{ const d=getStatus(s.bitis); t.innerHTML+=`<tr><td><strong>${s.ad}</strong></td><td>${getCertBadgeHtml(s.tur)}</td><td>${s.kurum||'-'}</td><td><strong>${trTarih(s.bitis)}</strong></td><td><span class="badge ${d.cls}">${d.text}</span></td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'s',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; }); }
-    function sertifikaEkle() { const a=document.getElementById('s_ad').value.trim(), b=document.getElementById('s_bitis').value; if(!a||!b) return alert("Personel ve tarih girin."); db.s.push({ id:Date.now(), ad:a, tur:document.getElementById('s_tur').value, kurum:document.getElementById('s_kurum').value.trim(), bitis:b }); sync(); sertifikaCiz(); personelCiz(); closeModal('modal-sertifika'); }
+    /* İLK YARDIM & MYK EKLEME / DÜZENLEME */
+    function openSertifikaModal() {
+      document.getElementById('modalSertifikaBaslik').innerText = "Yeni Belge / Yetkinlik";
+      document.getElementById('s_edit_index').value = "-1";
+      document.getElementById('s_ad').value = "";
+      document.getElementById('s_tur').value = "İlk Yardımcı Sertifikası";
+      document.getElementById('s_kurum').value = "";
+      document.getElementById('s_bitis').value = "";
+      openModal('modal-sertifika');
+    }
+
+    function sertifikaDuzenleByIndex(idx) {
+      const item = db.s[idx];
+      if (!item) return;
+      document.getElementById('modalSertifikaBaslik').innerText = "Belgeyi Düzenle: " + item.ad;
+      document.getElementById('s_edit_index').value = idx;
+      document.getElementById('s_ad').value = item.ad || "";
+      document.getElementById('s_tur').value = item.tur || "İlk Yardımcı Sertifikası";
+      document.getElementById('s_kurum').value = item.kurum || "";
+      document.getElementById('s_bitis').value = item.bitis || "";
+      openModal('modal-sertifika');
+    }
+
+    function sertifikaCiz() {
+      const q = normalizeTr(document.getElementById('s_ara')?.value);
+      const t = document.getElementById('sertifikaTablo');
+      t.innerHTML = '';
+      db.s.forEach((s, i) => {
+        if (q && !(normalizeTr(s.ad).includes(q) || normalizeTr(s.tur).includes(q) || normalizeTr(s.kurum).includes(q))) return;
+        const d = getStatus(s.bitis);
+        t.innerHTML += `<tr><td><strong>${s.ad}</strong></td><td>${getCertBadgeHtml(s.tur)}</td><td>${s.kurum||'-'}</td><td><strong>${trTarih(s.bitis)}</strong></td><td><span class="badge ${d.cls}">${d.text}</span></td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('sertifika_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'s',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+      });
+    }
+
+    function sertifikaKaydet() {
+      const idx = parseInt(document.getElementById('s_edit_index').value);
+      const a = document.getElementById('s_ad').value.trim();
+      const tur = document.getElementById('s_tur').value;
+      const kurum = document.getElementById('s_kurum').value.trim();
+      const b = document.getElementById('s_bitis').value;
+      if (!a || !b) return alert("Personel ve bitiş tarihi girin.");
+      const kayit = { id: (idx >= 0 && db.s[idx]?.id) ? db.s[idx].id : Date.now(), ad: a, tur, kurum, bitis: b };
+      if (idx >= 0 && idx < db.s.length) db.s[idx] = kayit;
+      else db.s.push(kayit);
+      sync(); sertifikaCiz(); personelCiz(); closeModal('modal-sertifika');
+    }
 
     function kkdCiz() { const q=normalizeTr(document.getElementById('kkd_ara')?.value), t=document.getElementById('kkdTablo'); t.innerHTML=''; db.kkd.forEach((k,i)=>{ if(normalizeTr(k.personel).includes(q)||normalizeTr(k.tur).includes(q)||normalizeTr(k.aciklama).includes(q)){ const d=getStatus(k.degisim); t.innerHTML+=`<tr><td><strong>${k.personel}</strong></td><td><span class="badge ${k.kategori==='kis'?'badge-season-kis':(k.kategori==='yaz'?'badge-season-yaz':'badge-season-ozel')}">${k.kategori==='kis'?'Kışlık':(k.kategori==='yaz'?'Yazlık':'Özel')}</span></td><td><strong>${k.tur}</strong></td><td>${k.beden||'-'} (${k.adet||1})</td><td>${trTarih(k.verilis)}</td><td><strong>${trTarih(k.degisim)}</strong></td><td><span class="badge ${d.cls}">${d.text}</span></td><td>${k.aciklama||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'kkd',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; } }); }
     function dofCiz() { const t=document.getElementById('dofTablo'); t.innerHTML=''; db.dof.forEach((d,i)=>{ t.innerHTML+=`<tr><td>${trTarih(d.tarih)}</td><td>${d.bolum}</td><td>${d.tespit}</td><td>${d.aksiyon}</td><td>${d.sorumlu}</td><td><span class="badge ${d.statu==='Kapatıldı'?'badge-success':'badge-danger'}">${d.statu}</span></td><td><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'dof',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; }); }
