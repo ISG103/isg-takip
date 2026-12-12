@@ -793,11 +793,19 @@
       document.getElementById('missingDetailsContainer').innerHTML = det.length ? det.slice(0,40).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;">Tüm evraklar eksiksiz.</div>`;
       document.getElementById('recentKkdContainer').innerHTML = db.kkd.length ? db.kkd.slice(-15).reverse().map(k => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${k.personel}</strong> — ${k.tur} (${k.beden||'-'})</div><span>${trTarih(k.verilis)}</span></div>`).join('') : `<div style="padding:16px;color:#64748b;font-size:0.84rem;">KKD kaydı yok.</div>`;
 
+      /* YALNIZCA İLK YARDIM & MYK (db.s) KAYITLARINI SAY */
       const iyS = new Set(), vS = new Set(), kS = new Set();
-      db.s.forEach(s => { const a = normalizeTr(s.ad); if(isIlkYardimci(s.tur)) iyS.add(a); if(isVinc(s.tur)) vS.add(a); if(isKaynak(s.tur)) kS.add(a); });
-      db.p.forEach(p => { const a = normalizeTr(p.ad), g = normalizeTr(p.gorev); if(g.startsWith('ilk yardim')||g.startsWith('ilkyardim')) iyS.add(a); if(isVinc(p.gorev)) vS.add(a); if(isKaynak(p.gorev)) kS.add(a); });
+      db.s.forEach(s => {
+        const a = normalizeTr(s.ad);
+        if (!a) return;
+        if (isIlkYardimci(s.tur)) iyS.add(a);
+        if (isVinc(s.tur)) vS.add(a);
+        if (isKaynak(s.tur)) kS.add(a);
+      });
       const zIy = Math.ceil(tp / 15) || 1;
-      document.getElementById('stat_ilkyardim').innerText = iyS.size; document.getElementById('stat_vinc').innerText = vS.size; document.getElementById('stat_kaynak').innerText = kS.size;
+      document.getElementById('stat_ilkyardim').innerText = iyS.size;
+      document.getElementById('stat_vinc').innerText = vS.size;
+      document.getElementById('stat_kaynak').innerText = kS.size;
       document.getElementById('req_ilkyardim').innerText = iyS.size >= zIy ? `Yeterli (Zorunlu: ${zIy})` : `Zorunlu: ${zIy} (${zIy - iyS.size} Eksik)`;
 
       const bugun = new Date().toISOString().slice(0,10), bp = db.plan.filter(x => x.tarih === bugun);
