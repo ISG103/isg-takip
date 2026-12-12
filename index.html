@@ -81,8 +81,10 @@
     .smart-kpi-val small { font-size:0.72rem; color:#94a3b8; }
     .smart-kpi-lbl { font-size:0.74rem; color:#64748b; font-weight:600; margin-top:2px; }
 
-    .cert-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
-    .cert-mini-card { background:white; border:1px solid var(--border); border-radius:10px; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; }
+    .cert-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+    @media (max-width:950px) { .cert-strip { grid-template-columns:repeat(2,1fr); } }
+    .cert-mini-card { background:white; border:1px solid var(--border); border-radius:10px; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; transition:0.15s; }
+    .cert-mini-card:hover { border-color:var(--teal-primary); transform:translateY(-2px); background:#f8fafc; }
     .cert-mini-left { display:flex; align-items:center; gap:10px; }
     .cert-mini-title { font-size:0.76rem; font-weight:700; color:#475569; }
     .cert-mini-sub { font-size:0.69rem; color:#64748b; }
@@ -274,9 +276,22 @@
             </div>
 
             <div class="cert-strip">
-              <div class="cert-mini-card"><div class="cert-mini-left"><i class="fa-solid fa-heart-pulse" style="color:#dc2626; font-size:1.3rem;"></i><div><div class="cert-mini-title">İlk Yardımcı</div><div class="cert-mini-sub" id="req_ilkyardim">Zorunlu: 0</div></div></div><div class="cert-mini-num" id="stat_ilkyardim" style="color:#dc2626;">0</div></div>
-              <div class="cert-mini-card"><div class="cert-mini-left"><i class="fa-solid fa-dolly" style="color:#d97706; font-size:1.3rem;"></i><div><div class="cert-mini-title">Köprülü Vinç</div><div class="cert-mini-sub">Belgeli Operatör</div></div></div><div class="cert-mini-num" id="stat_vinc" style="color:#d97706;">0</div></div>
-              <div class="cert-mini-card"><div class="cert-mini-left"><i class="fa-solid fa-fire-burner" style="color:#0284c7; font-size:1.3rem;"></i><div><div class="cert-mini-title">Çelik Kaynakçısı</div><div class="cert-mini-sub">MYK Belgeli</div></div></div><div class="cert-mini-num" id="stat_kaynak" style="color:#0284c7;">0</div></div>
+              <div class="cert-mini-card" onclick="belgeListeAc('ilkyardim')" title="Personelleri görmek için tıklayın">
+                <div class="cert-mini-left"><i class="fa-solid fa-heart-pulse" style="color:#dc2626; font-size:1.3rem;"></i><div><div class="cert-mini-title">İlk Yardımcı</div><div class="cert-mini-sub" id="req_ilkyardim">Zorunlu: 0</div></div></div>
+                <div class="cert-mini-num" id="stat_ilkyardim" style="color:#dc2626;">0</div>
+              </div>
+              <div class="cert-mini-card" onclick="belgeListeAc('vinc')" title="Personelleri görmek için tıklayın">
+                <div class="cert-mini-left"><i class="fa-solid fa-dolly" style="color:#d97706; font-size:1.3rem;"></i><div><div class="cert-mini-title">Köprülü Vinç</div><div class="cert-mini-sub">Belgeli Operatör</div></div></div>
+                <div class="cert-mini-num" id="stat_vinc" style="color:#d97706;">0</div>
+              </div>
+              <div class="cert-mini-card" onclick="belgeListeAc('kaynak')" title="Personelleri görmek için tıklayın">
+                <div class="cert-mini-left"><i class="fa-solid fa-fire-burner" style="color:#0284c7; font-size:1.3rem;"></i><div><div class="cert-mini-title">Çelik Kaynakçısı</div><div class="cert-mini-sub">MYK Belgeli</div></div></div>
+                <div class="cert-mini-num" id="stat_kaynak" style="color:#0284c7;">0</div>
+              </div>
+              <div class="cert-mini-card" onclick="belgeListeAc('diger')" title="Diğer MYK / Belgeli personelleri görmek için tıklayın">
+                <div class="cert-mini-left"><i class="fa-solid fa-certificate" style="color:#7e22ce; font-size:1.3rem;"></i><div><div class="cert-mini-title">Diğer MYK / Belgeler</div><div class="cert-mini-sub">Forklift ve Diğer</div></div></div>
+                <div class="cert-mini-num" id="stat_diger_myk" style="color:#7e22ce;">0</div>
+              </div>
             </div>
 
             <div class="tabs-bar">
@@ -419,6 +434,27 @@
       </section>
     </div>
   </main>
+
+  <!-- MODAL: BELGELİ PERSONEL LİSTESİ -->
+  <div class="modal" id="modal-belge-liste">
+    <div class="modal-content" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 id="belgeListeBaslik">Belgeli Personeller</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-belge-liste')"></i>
+      </div>
+      <div id="belgeListeOzet" style="font-size:0.8rem; color:#64748b; margin-bottom:10px;"></div>
+      <div class="table-container" style="max-height:380px; overflow-y:auto;">
+        <table>
+          <thead><tr><th>Ad Soyad</th><th>Belge Türü</th><th>Kurum / No</th><th>Vize Bitiş</th><th>Durum</th></tr></thead>
+          <tbody id="belgeListeTablo"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-white" onclick="closeModal('modal-belge-liste')">Kapat</button>
+        <button type="button" class="btn-teal" onclick="closeModal('modal-belge-liste'); switchNavByName('sertifika');">İlk Yardım & MYK Sekmesine Git</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: PERSONEL & 6'LI EVRAK YÖNETİMİ -->
   <div class="modal" id="modal-personel">
@@ -673,6 +709,7 @@
     function isIlkYardimci(t) { const s = normalizeTr(t); return s.includes('ilk yardim') || s.includes('ilkyardim'); }
     function isVinc(t) { const s = normalizeTr(t); return s.includes('vinc') || s.includes('vinç') || s.includes('koprulu') || s.includes('köprülü') || s.includes('tavan'); }
     function isKaynak(t) { const s = normalizeTr(t); return s.includes('kaynak') || s.includes('kaynakci') || s.includes('kaynakçı'); }
+    function isDigerMyk(t) { return !isIlkYardimci(t) && !isVinc(t) && !isKaynak(t); }
 
     function getCertBadgeHtml(tur) {
       if (isIlkYardimci(tur)) return `<span class="cert-badge cert-ilkyardim"><i class="fa-solid fa-heart-pulse"></i> İlk Yardımcı</span>`;
@@ -680,6 +717,44 @@
       if (isKaynak(tur)) return `<span class="cert-badge cert-kaynak"><i class="fa-solid fa-fire-burner"></i> Çelik Kaynakçısı</span>`;
       if (normalizeTr(tur).includes('forklift')) return `<span class="cert-badge cert-forklift">Forklift</span>`;
       return `<span class="cert-badge cert-diger">${tur}</span>`;
+    }
+
+    function belgeListeAc(kategori) {
+      const basliklar = {
+        ilkyardim: "İlk Yardımcı Sertifikalı Personeller",
+        vinc: "Köprülü Vinç Belgeli Personeller",
+        kaynak: "Çelik Kaynakçısı (MYK) Belgeli Personeller",
+        diger: "Diğer MYK / Belgeli Personeller"
+      };
+      const filtreFonksiyonlari = {
+        ilkyardim: isIlkYardimci,
+        vinc: isVinc,
+        kaynak: isKaynak,
+        diger: isDigerMyk
+      };
+      const fn = filtreFonksiyonlari[kategori];
+      const kayitlar = fn ? db.s.filter(s => fn(s.tur)) : [];
+      const kisiSayisi = new Set(kayitlar.map(s => normalizeTr(s.ad)).filter(Boolean)).size;
+
+      document.getElementById('belgeListeBaslik').innerText = basliklar[kategori] || "Belgeli Personeller";
+      document.getElementById('belgeListeOzet').innerText = `Toplam ${kisiSayisi} kişi (${kayitlar.length} belge kaydı)`;
+
+      const tbody = document.getElementById('belgeListeTablo');
+      if (!kayitlar.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:18px; color:#64748b;">Bu kategoride kayıtlı personel bulunmuyor.</td></tr>`;
+      } else {
+        tbody.innerHTML = kayitlar.map(s => {
+          const st = getStatus(s.bitis);
+          return `<tr>
+            <td><strong>${s.ad || '-'}</strong></td>
+            <td>${getCertBadgeHtml(s.tur)}</td>
+            <td>${s.kurum || '-'}</td>
+            <td><strong>${trTarih(s.bitis)}</strong></td>
+            <td><span class="badge ${st.cls}">${st.text}</span></td>
+          </tr>`;
+        }).join('');
+      }
+      openModal('modal-belge-liste');
     }
 
     function updateCloudStatus(st, tx) {
@@ -794,18 +869,20 @@
       document.getElementById('recentKkdContainer').innerHTML = db.kkd.length ? db.kkd.slice(-15).reverse().map(k => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${k.personel}</strong> — ${k.tur} (${k.beden||'-'})</div><span>${trTarih(k.verilis)}</span></div>`).join('') : `<div style="padding:16px;color:#64748b;font-size:0.84rem;">KKD kaydı yok.</div>`;
 
       /* YALNIZCA İLK YARDIM & MYK (db.s) KAYITLARINI SAY */
-      const iyS = new Set(), vS = new Set(), kS = new Set();
+      const iyS = new Set(), vS = new Set(), kS = new Set(), dS = new Set();
       db.s.forEach(s => {
         const a = normalizeTr(s.ad);
         if (!a) return;
         if (isIlkYardimci(s.tur)) iyS.add(a);
-        if (isVinc(s.tur)) vS.add(a);
-        if (isKaynak(s.tur)) kS.add(a);
+        else if (isVinc(s.tur)) vS.add(a);
+        else if (isKaynak(s.tur)) kS.add(a);
+        else dS.add(a);
       });
       const zIy = Math.ceil(tp / 15) || 1;
       document.getElementById('stat_ilkyardim').innerText = iyS.size;
       document.getElementById('stat_vinc').innerText = vS.size;
       document.getElementById('stat_kaynak').innerText = kS.size;
+      document.getElementById('stat_diger_myk').innerText = dS.size;
       document.getElementById('req_ilkyardim').innerText = iyS.size >= zIy ? `Yeterli (Zorunlu: ${zIy})` : `Zorunlu: ${zIy} (${zIy - iyS.size} Eksik)`;
 
       const bugun = new Date().toISOString().slice(0,10), bp = db.plan.filter(x => x.tarih === bugun);
