@@ -453,8 +453,24 @@
 
       <!-- 10. KAZALAR -->
       <section id="sec-kazalar" class="hidden">
-        <div class="table-actions"><button class="btn-teal" onclick="guvenliGorev('kaza_bildir')"><i class="fa-solid fa-plus"></i> Kaza Bildir</button></div>
-        <div class="table-container"><table><thead><tr><th>Tarih</th><th>Kazazede</th><th>Tür</th><th>Kayıp Gün</th><th>İşlem</th></tr></thead><tbody id="kazaTablo"></tbody></table></div>
+        <div class="table-actions">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="k_ara" placeholder="Kazazede, Tür veya Bölüm Ara..." oninput="kazaCiz()"></div>
+            <span class="badge badge-danger" id="kazaOzetBadge">Toplam: 0 Kayıt</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-white" onclick="kazaSablonuIndir()"><i class="fa-solid fa-download"></i> Kaza Şablonu İndir</button>
+            <input type="file" id="kazaExcelInput" accept=".xlsx,.xls" style="display:none;" onchange="kazaExcelYukle(event)">
+            <button class="btn-white" onclick="guvenliGorev('kaza_excel_yukle')"><i class="fa-solid fa-file-import" style="color:#107c41;"></i> Excel'den Kaza Yükle</button>
+            <button class="btn-teal" onclick="guvenliGorev('kaza_bildir')"><i class="fa-solid fa-plus"></i> Kaza Bildir</button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Tarih</th><th>Kazazede</th><th>Tür</th><th>Bölüm / Açıklama</th><th>Kayıp Gün</th><th style="text-align:center;">İşlem</th></tr></thead>
+            <tbody id="kazaTablo"></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- 11. İSTATİSTİK -->
@@ -737,12 +753,39 @@
     </div>
   </div>
 
+  <!-- MODAL: İŞ KAZASI EKLE / DÜZENLE -->
+  <div class="modal" id="modal-kaza">
+    <div class="modal-content" style="max-width:500px;">
+      <div class="modal-header"><h3 id="modalKazaBaslik">İş Kazası Kaydı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kaza')"></i></div>
+      <input type="hidden" id="k_edit_index" value="-1">
+      <div class="form-group"><label>Kaza Tarihi *</label><input type="date" id="k_tarih"></div>
+      <div class="form-group"><label>Kazazede Ad Soyad *</label><input type="text" id="k_ad" list="personelListesiDatalist" placeholder="Ad Soyad"></div>
+      <div class="form-group">
+        <label>Olay / Kaza Türü *</label>
+        <input type="text" id="k_tur" list="kazaTurleriList" placeholder="İş Kazası, Ramak Kala, Meslek Hastalığı...">
+        <datalist id="kazaTurleriList">
+          <option value="İş Kazası">
+          <option value="Ramak Kala">
+          <option value="Meslek Hastalığı">
+          <option value="Uzuv Yaralanması">
+          <option value="Göz / Yüz Yaralanması">
+          <option value="Düşme / Burkulma">
+        </datalist>
+      </div>
+      <div class="form-group"><label>Bölüm / Açıklama</label><input type="text" id="k_bolum" placeholder="Örn: Trafo Kazanı İmalatı / Kaynak Hattı"></div>
+      <div class="form-group"><label>Kayıp Gün</label><input type="number" id="k_gun" value="0" min="0"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-white" onclick="closeModal('modal-kaza')">Vazgeç</button>
+        <button type="button" class="btn-teal" onclick="kazaEkle()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
   <!-- DİĞER MODALLAR -->
   <div class="modal" id="modal-plan"><div class="modal-content" style="max-width:460px;"><div class="modal-header"><h3>Yeni Çalışma Planı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-plan')"></i></div><div class="form-group"><label>Tarih</label><input type="date" id="pl_tarih"></div><div class="form-group"><label>Konu</label><input type="text" id="pl_konu"></div><div class="form-group"><label>Not</label><textarea id="pl_not" rows="2"></textarea></div><div class="modal-footer"><button class="btn-teal" onclick="planEkle()">Kaydet</button></div></div></div>
   <div class="modal" id="modal-excel-secim"><div class="modal-content" style="max-width:480px;"><div class="modal-header"><h3>İK Excel Listesi Aktarım</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-excel-secim')"></i></div><p style="font-size:0.85rem; margin-bottom:12px;">Dosyada <strong id="lbl_okunan_kisi_sayisi">0</strong> personel bulundu:</p><div style="display:flex; flex-direction:column; gap:10px;"><div style="border:2px solid #ef4444; border-radius:8px; padding:12px; background:#fef2f2; cursor:pointer;" onclick="excelUygula('sifirla')"><strong style="color:#b91c1c;">1. Tüm Listeyi Sıfırla ve Yeni Listeyi Yükle</strong></div><div style="border:2px solid #0284c7; border-radius:8px; padding:12px; background:#f0f9ff; cursor:pointer;" onclick="excelUygula('birlestir')"><strong style="color:#0369a1;">2. Mevcutları Güncelle / Yenileri Ekle</strong></div></div></div></div>
   <div class="modal" id="modal-dof"><div class="modal-content"><div class="modal-header"><h3>DÖF Aç</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-dof')"></i></div><div class="form-group"><label>Tarih</label><input type="date" id="dof_tarih"></div><div class="form-group"><label>Bölüm</label><input type="text" id="dof_bolum"></div><div class="form-group"><label>Tespit</label><textarea id="dof_tespit"></textarea></div><div class="form-group"><label>Aksiyon</label><textarea id="dof_aksiyon"></textarea></div><div class="form-group"><label>Sorumlu</label><input type="text" id="dof_sorumlu"></div><div class="form-group"><label>Statü</label><select id="dof_statu"><option>Açık</option><option>Kapatıldı</option></select></div><div class="modal-footer"><button class="btn-teal" onclick="dofEkle()">Kaydet</button></div></div></div>
   <div class="modal" id="modal-izin"><div class="modal-content"><div class="modal-header"><h3>İş İzni Aç</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-izin')"></i></div><div class="form-group"><label>İzin No</label><input type="text" id="ptw_no"></div><div class="form-group"><label>Tür</label><input type="text" id="ptw_tur"></div><div class="form-group"><label>Alan</label><input type="text" id="ptw_alan"></div><div class="form-group"><label>Personel</label><input type="text" id="ptw_personel"></div><div class="modal-footer"><button class="btn-teal" onclick="izinEkle()">Kaydet</button></div></div></div>
-  <div class="modal" id="modal-kaza"><div class="modal-content"><div class="modal-header"><h3>Kaza Kaydı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kaza')"></i></div><div class="form-group"><label>Tarih</label><input type="date" id="k_tarih"></div><div class="form-group"><label>Kazazede</label><input type="text" id="k_ad"></div><div class="form-group"><label>Tür</label><input type="text" id="k_tur"></div><div class="form-group"><label>Kayıp Gün</label><input type="number" id="k_gun" value="0"></div><div class="modal-footer"><button class="btn-teal" onclick="kazaEkle()">Kaydet</button></div></div></div>
 
   <div id="print-area" style="display:none; padding:40px; font-family:'Segoe UI',Arial,sans-serif; color:#000; background:white;"></div>
 
@@ -955,6 +998,7 @@
       else if (islem === 'personel_duzenle') personelDuzenleByIndex(p);
       else if (islem === 'sil') silByIndex(p.kat, p.idx);
       else if (islem === 'excel_yukle') document.getElementById('excelYukleInput').click();
+      else if (islem === 'kaza_excel_yukle') document.getElementById('kazaExcelInput').click();
       else if (islem === 'sinif_kaydet') sinifAyariKaydet();
       else if (islem === 'yeni_sertifika') openSertifikaModal();
       else if (islem === 'sertifika_duzenle') sertifikaDuzenleByIndex(p);
@@ -993,7 +1037,17 @@
       else if (islem === 'yeni_plan') { document.getElementById('pl_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-plan'); }
       else if (islem === 'dof_ac') openModal('modal-dof');
       else if (islem === 'izin_ac') openModal('modal-izin');
-      else if (islem === 'kaza_bildir') openModal('modal-kaza');
+      else if (islem === 'kaza_bildir') {
+        document.getElementById('modalKazaBaslik').innerText = "Yeni İş Kazası Kaydı";
+        document.getElementById('k_edit_index').value = "-1";
+        document.getElementById('k_tarih').value = new Date().toISOString().slice(0,10);
+        document.getElementById('k_ad').value = '';
+        document.getElementById('k_tur').value = 'İş Kazası';
+        document.getElementById('k_bolum').value = '';
+        document.getElementById('k_gun').value = '0';
+        openModal('modal-kaza');
+      }
+      else if (islem === 'kaza_duzenle') kazaDuzenleByIndex(p);
     }
 
     function trTarih(d) { if(!d) return '-'; const p = String(d).split('-'); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d; }
@@ -1099,6 +1153,7 @@
       if (target==='acil_ekip') acilEkipCiz();
       if (target==='ekipman') ekipmanCiz();
       if (target==='plan') planCiz();
+      if (target==='kazalar') kazaCiz();
     }
 
     function switchNavByName(target) { document.querySelectorAll('.nav-item').forEach(i => { if(i.getAttribute('onclick')?.includes(`'${target}'`)) switchNav(target, i); }); }
@@ -1493,9 +1548,129 @@
     function dofEkle() { db.dof.push({ tarih:document.getElementById('dof_tarih').value, bolum:document.getElementById('dof_bolum').value, tespit:document.getElementById('dof_tespit').value, aksiyon:document.getElementById('dof_aksiyon').value, sorumlu:document.getElementById('dof_sorumlu').value, statu:document.getElementById('dof_statu').value }); sync(); dofCiz(); closeModal('modal-dof'); }
     function izinCiz() { const t=document.getElementById('izinTablo'); t.innerHTML=''; db.izin.forEach((x,i)=>{ t.innerHTML+=`<tr><td>${x.no}</td><td>${x.tur}</td><td>${x.alan}</td><td>${x.personel}</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'izin',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; }); }
     function izinEkle() { db.izin.push({ no:document.getElementById('ptw_no').value, tur:document.getElementById('ptw_tur').value, alan:document.getElementById('ptw_alan').value, personel:document.getElementById('ptw_personel').value }); sync(); izinCiz(); closeModal('modal-izin'); }
-    function kazaCiz() { const t=document.getElementById('kazaTablo'); t.innerHTML=''; db.k.forEach((x,i)=>{ t.innerHTML+=`<tr><td>${trTarih(x.tarih)}</td><td>${x.ad}</td><td>${x.tur}</td><td>${x.gun}</td><td><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'k',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; }); }
-    function kazaEkle() { db.k.push({ tarih:document.getElementById('k_tarih').value, ad:document.getElementById('k_ad').value, tur:document.getElementById('k_tur').value, gun:document.getElementById('k_gun').value }); sync(); kazaCiz(); closeModal('modal-kaza'); }
-    function hesaplaIstatistik() { const f=parseFloat(document.getElementById('stat_fiili_saat').value)||1, ks=db.k.filter(x=>x.tur!=='Ramak Kala').length; let tk=0; db.k.forEach(x=>{if(x.tur!=='Ramak Kala')tk+=Number(x.gun)||0;}); document.getElementById('res_kso').innerText=((ks*1e6)/f).toFixed(2); document.getElementById('res_kao').innerText=((tk*1e3)/f).toFixed(2); }
+
+    /* İŞ KAZALARI LİSTELEME, DÜZENLEME & EXCEL AKTARIMI */
+    function kazaCiz() {
+      const q = normalizeTr(document.getElementById('k_ara')?.value);
+      const t = document.getElementById('kazaTablo');
+      const ozet = document.getElementById('kazaOzetBadge');
+      if (!t) return;
+      t.innerHTML = '';
+      let gosterilen = 0, toplamKayipGun = 0;
+      db.k.forEach((x, i) => {
+        const gun = Number(x.gun) || 0;
+        toplamKayipGun += gun;
+        if (q && !(normalizeTr(x.ad).includes(q) || normalizeTr(x.tur).includes(q) || normalizeTr(x.bolum).includes(q))) return;
+        gosterilen++;
+        const isRamak = normalizeTr(x.tur).includes('ramak');
+        const turRozet = isRamak ? 'badge-warning' : 'badge-danger';
+        t.innerHTML += `<tr>
+          <td><strong>${trTarih(x.tarih)}</strong></td>
+          <td><strong>${x.ad || '-'}</strong></td>
+          <td><span class="badge ${turRozet}">${x.tur || 'İş Kazası'}</span></td>
+          <td>${x.bolum || '-'}</td>
+          <td><strong>${gun} Gün</strong></td>
+          <td style="text-align:center;white-space:nowrap;">
+            <button class="btn-action-edit" onclick="guvenliGorev('kaza_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button>
+            <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'k',idx:${i}})"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>`;
+      });
+      if (ozet) ozet.innerText = `Kayıt: ${gosterilen}/${db.k.length} • Toplam Kayıp: ${toplamKayipGun} Gün`;
+    }
+
+    function kazaDuzenleByIndex(idx) {
+      const x = db.k[idx];
+      if (!x) return;
+      document.getElementById('modalKazaBaslik').innerText = "İş Kazasını Düzenle: " + (x.ad || '');
+      document.getElementById('k_edit_index').value = idx;
+      document.getElementById('k_tarih').value = x.tarih || '';
+      document.getElementById('k_ad').value = x.ad || '';
+      document.getElementById('k_tur').value = x.tur || 'İş Kazası';
+      document.getElementById('k_bolum').value = x.bolum || '';
+      document.getElementById('k_gun').value = Number(x.gun) || 0;
+      openModal('modal-kaza');
+    }
+
+    function kazaEkle() {
+      const idx = parseInt(document.getElementById('k_edit_index').value);
+      const tarih = document.getElementById('k_tarih').value;
+      const ad = document.getElementById('k_ad').value.trim();
+      const tur = document.getElementById('k_tur').value.trim() || 'İş Kazası';
+      const bolum = document.getElementById('k_bolum').value.trim();
+      const gun = parseInt(document.getElementById('k_gun').value, 10) || 0;
+      if (!ad) return alert("Kazazede adı soyadı girin.");
+      const kayit = { tarih: tarih || new Date().toISOString().slice(0,10), ad, tur, bolum, gun };
+      if (idx >= 0 && idx < db.k.length) db.k[idx] = kayit;
+      else db.k.push(kayit);
+      document.getElementById('k_edit_index').value = "-1";
+      sync(); kazaCiz(); closeModal('modal-kaza');
+    }
+
+    function kazaSablonuIndir() {
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet([
+        {
+          "Tarih (GG.AA.YYYY)": "15.11.2026",
+          "Kazazede": "Örnek Personel",
+          "Tür": "İş Kazası",
+          "Bölüm / Açıklama": "Trafo Kazanı İmalatı - El Yaralanması",
+          "Kayıp Gün": 3
+        },
+        {
+          "Tarih (GG.AA.YYYY)": "28.11.2026",
+          "Kazazede": "Örnek Operatör",
+          "Tür": "Ramak Kala",
+          "Bölüm / Açıklama": "Vinç Sahası - Yük Salınımı",
+          "Kayıp Gün": 0
+        }
+      ]);
+      XLSX.utils.book_append_sheet(wb, ws, "Is_Kazalari");
+      XLSX.writeFile(wb, "Is_Kazalari_Sablonu.xlsx");
+    }
+
+    function kazaExcelYukle(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type:'array', cellDates:true, raw:false });
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval:'' });
+          if (!rows.length) return alert("Excel dosyası boş.");
+          let eklenen = 0;
+          rows.forEach(row => {
+            const ks = Object.keys(row);
+            const adKey = ks.find(k => ["kazazede","personel","ad soyad","adi soyadi","yarali","yaralı","ad","isim"].includes(normalizeTr(k)));
+            const ad = adKey ? String(row[adKey]).trim() : '';
+            const tarihKey = ks.find(k => normalizeTr(k).includes("tarih") || normalizeTr(k).includes("date"));
+            const tarih = tarihKey ? parseExcelDate(row[tarihKey]) : new Date().toISOString().slice(0,10);
+            const turKey = ks.find(k => normalizeTr(k).includes("tur") || normalizeTr(k).includes("tür") || normalizeTr(k).includes("tip") || normalizeTr(k).includes("olay"));
+            const tur = turKey && String(row[turKey]).trim() ? String(row[turKey]).trim() : 'İş Kazası';
+            const bolumKey = ks.find(k => normalizeTr(k).includes("bolum") || normalizeTr(k).includes("bölüm") || normalizeTr(k).includes("aciklama") || normalizeTr(k).includes("açıklama") || normalizeTr(k).includes("not") || normalizeTr(k).includes("yer"));
+            const bolum = bolumKey ? String(row[bolumKey]).trim() : '';
+            const gunKey = ks.find(k => normalizeTr(k).includes("gun") || normalizeTr(k).includes("gün") || normalizeTr(k).includes("kayip") || normalizeTr(k).includes("kayıp"));
+            const gunRaw = gunKey ? String(row[gunKey]).replace(/[^0-9-]/g,'') : '0';
+            const gun = parseInt(gunRaw, 10) || 0;
+            if (ad || bolum) {
+              db.k.push({ tarih: tarih || new Date().toISOString().slice(0,10), ad: ad || 'Belirtilmedi', tur, bolum, gun });
+              eklenen++;
+            }
+          });
+          ev.target.value = '';
+          if (!eklenen) return alert("Geçerli kaza satırı bulunamadı.");
+          sync();
+          kazaCiz();
+          alert(`${eklenen} adet iş kazası kaydı eklendi.`);
+        } catch (err) {
+          ev.target.value = '';
+          alert("Excel okuma hatası.");
+        }
+      };
+      r.readAsArrayBuffer(f);
+    }
+
+    function hesaplaIstatistik() { const f=parseFloat(document.getElementById('stat_fiili_saat').value)||1, ks=db.k.filter(x=>normalizeTr(x.tur)!=='ramak kala').length; let tk=0; db.k.forEach(x=>{if(normalizeTr(x.tur)!=='ramak kala')tk+=Number(x.gun)||0;}); document.getElementById('res_kso').innerText=((ks*1e6)/f).toFixed(2); document.getElementById('res_kao').innerText=((tk*1e3)/f).toFixed(2); }
     function silByIndex(kat, idx) { if(confirm("Silinsin mi?")){ db[kat].splice(idx,1); sync(); cizimlerinHepsiniYenile(); } }
 
     function ornekSablonIndir() { const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet([{"T.C. Kimlik No":"12345678901","Ad Soyad":"Ahmet Yılmaz","Görevi":"Kaynakçı","İşe Başlama Tarihi (YYYY-AA-GG)":"2024-01-15","Son İSG Eğitimi Tarihi (YYYY-AA-GG)":"2025-05-10","Son Sağlık Muayenesi Tarihi (YYYY-AA-GG)":"2025-05-10","Ortak Ağ Evrak Yolu":"\\\\SUNUCU\\ISG\\Ahmet"}]),"Sablon"); XLSX.writeFile(wb,"Personel_Sablonu.xlsx"); }
@@ -1529,6 +1704,7 @@
       if(db.p.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.p.map(x=>({"T.C. No":x.tc||'',"Ad Soyad":x.ad||'',"Görevi":x.gorev||'',"İşe Başlama":trTarih(x.ise_baslama),"Eğitim Bitiş":trTarih(x.egitim),"Muayene Bitiş":trTarih(x.saglik)}))), "Personel");
       if(db.s.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.s), "Belgeler");
       if(db.kkd.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.kkd), "KKD");
+      if(db.k.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.k.map(x=>({"Tarih":trTarih(x.tarih),"Kazazede":x.ad||'',"Tür":x.tur||'İş Kazası',"Bölüm / Açıklama":x.bolum||'','Kayıp Gün':Number(x.gun)||0}))), "Is_Kazalari");
       XLSX.writeFile(wb, "ECE_TRAFO_ISG.xlsx");
     }
 
