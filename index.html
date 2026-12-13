@@ -72,22 +72,25 @@
     .btn-teal:hover { background:#0e6b70; }
     .btn-white { background:white; color:#334155; padding:8px 14px; border-radius:8px; font-size:0.83rem; font-weight:700; border:1px solid var(--border); cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
     .btn-white:hover { background:#f8fafc; }
+    .btn-danger-soft { background:#fef2f2; color:#b91c1c; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; border:1px solid #fecaca; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .btn-danger-soft:hover { background:#fee2e2; }
 
     .kpi-row-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px; }
     .kpi-row-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
     @media (max-width:900px) { .kpi-row-5, .kpi-row-4 { grid-template-columns:repeat(2,1fr); } }
-    .smart-kpi { background:white; border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:0.15s; }
+    .smart-kpi { background:white; border:1px solid var(--border); border-radius:12px; padding:15px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:0.15s; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
     .smart-kpi:hover { border-color:var(--teal-primary); transform:translateY(-2px); }
-    .smart-kpi-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0; }
-    .smart-kpi-val { font-size:1.35rem; font-weight:800; color:#0f172a; line-height:1.1; }
+    .smart-kpi-icon { width:42px; height:42px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0; }
+    .smart-kpi-val { font-size:1.4rem; font-weight:800; color:#0f172a; line-height:1.1; }
     .smart-kpi-val small { font-size:0.72rem; color:#94a3b8; }
-    .smart-kpi-lbl { font-size:0.74rem; color:#64748b; font-weight:600; margin-top:2px; }
+    .smart-kpi-lbl { font-size:0.75rem; color:#64748b; font-weight:600; margin-top:2px; }
 
-    .charts-grid-2 { display:grid; grid-template-columns:1.45fr 1fr; gap:16px; margin-bottom:16px; }
+    .charts-grid-2 { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; margin-bottom:16px; }
     @media (max-width:1024px) { .charts-grid-2 { grid-template-columns:1fr; } }
-    .chart-box { background:white; border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
-    .chart-box-title { font-size:0.9rem; font-weight:800; color:#0f172a; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
-    .chart-canvas-wrap { position:relative; height:235px; width:100%; }
+    .chart-box { background:white; border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:16px; box-shadow:0 1px 3px rgba(15,23,42,0.04); }
+    .chart-box-title { font-size:0.92rem; font-weight:800; color:#0f172a; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .chart-canvas-wrap { position:relative; height:255px; width:100%; }
+    .chart-canvas-wrap-lg { position:relative; height:230px; width:100%; }
 
     .cert-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
     @media (max-width:950px) { .cert-strip { grid-template-columns:repeat(2,1fr); } }
@@ -108,15 +111,15 @@
     .right-card-date { font-size:0.74rem; color:#64748b; font-weight:600; }
     .empty-plan { text-align:center; padding:18px 10px; color:#64748b; font-size:0.82rem; }
     .link-teal { color:var(--teal-primary); font-size:0.8rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
-    .pill-filters { display:flex; gap:6px; }
-    .p-flt { padding:4px 12px; border-radius:16px; font-size:0.76rem; font-weight:700; cursor:pointer; border:1px solid var(--border); background:#f8fafc; color:#475569; }
+    .pill-filters { display:flex; gap:6px; flex-wrap:wrap; }
+    .p-flt { padding:5px 12px; border-radius:16px; font-size:0.76rem; font-weight:700; cursor:pointer; border:1px solid var(--border); background:#f8fafc; color:#475569; }
     .p-flt.active { background:var(--teal-primary); color:white; border-color:var(--teal-primary); }
 
     .table-actions { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:12px; flex-wrap:wrap; }
-    .search-box { position:relative; width:280px; }
+    .search-box { position:relative; width:270px; }
     .search-box input { width:100%; padding:8px 12px 8px 34px; border:1px solid var(--border); border-radius:8px; font-size:0.85rem; outline:none; background:white; }
     .search-box i { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:#94a3b8; }
-    .table-container { background:white; border-radius:10px; border:1px solid var(--border); overflow-x:auto; }
+    .table-container { background:white; border-radius:12px; border:1px solid var(--border); overflow-x:auto; }
     table { width:100%; border-collapse:collapse; text-align:left; font-size:0.84rem; }
     th { background:#f8fafc; padding:11px 14px; color:#334155; font-weight:700; border-bottom:1px solid var(--border); white-space:nowrap; }
     td { padding:10px 14px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
@@ -131,6 +134,7 @@
     .badge-success { background:#dcfce7; color:var(--success); }
     .badge-warning { background:#fef3c7; color:var(--warning); }
     .badge-danger { background:#fee2e2; color:var(--danger); }
+    .badge-info { background:#e0f2fe; color:#0369a1; }
     .badge-season-kis { background:#e0e7ff; color:#4338ca; }
     .badge-season-yaz { background:#ffedd5; color:#c2410c; }
     .badge-season-ozel { background:#fef3c7; color:#b45309; }
@@ -483,8 +487,8 @@
         <div class="charts-grid-2">
           <div class="chart-box">
             <div class="chart-box-title">
-              <span><i class="fa-solid fa-chart-column" style="color:var(--teal-primary);"></i> Aylık İş Kazası ve Ramak Kala Trendi</span>
-              <span class="badge badge-success" id="kazaYilEtiketi">Tüm Kayıtlar</span>
+              <span><i class="fa-solid fa-chart-column" style="color:#0f766e;"></i> Aylık İş Kazası ve Ramak Kala Trendi</span>
+              <span class="badge badge-info" id="kazaYilEtiketi">Sütun Analiz</span>
             </div>
             <div class="chart-canvas-wrap">
               <canvas id="kazaAylikChart"></canvas>
@@ -501,15 +505,26 @@
           </div>
         </div>
 
+        <div class="chart-box">
+          <div class="chart-box-title">
+            <span><i class="fa-solid fa-industry" style="color:#4338ca;"></i> Bölüm / Alan Bazlı Olay Sayısı ve Kayıp Gün Karşılaştırması</span>
+            <span class="badge badge-success">Saha Performans</span>
+          </div>
+          <div class="chart-canvas-wrap-lg">
+            <canvas id="kazaBolumChart"></canvas>
+          </div>
+        </div>
+
         <div class="table-actions">
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="k_ara" placeholder="Kazazede, Tür veya Bölüm Ara..." oninput="kazaCiz()"></div>
             <button class="p-flt active" id="flt_k_all" onclick="setKazaFilter('all')">Tümü</button>
             <button class="p-flt" id="flt_k_is" onclick="setKazaFilter('is')">İş Kazası</button>
             <button class="p-flt" id="flt_k_ramak" onclick="setKazaFilter('ramak')">Ramak Kala</button>
-            <span class="badge badge-danger" id="kazaOzetBadge">Toplam: 0 Kayıt</span>
+            <span class="badge badge-danger" id="kazaOzetBadge">Kayıt: 0/0 • Kayıp: 0 Gün</span>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-danger-soft" onclick="guvenliGorev('kazalari_temizle')"><i class="fa-solid fa-broom"></i> Tümünü Temizle</button>
             <button class="btn-white" onclick="kazaSablonuIndir()"><i class="fa-solid fa-download"></i> Kaza Şablonu İndir</button>
             <input type="file" id="kazaExcelInput" accept=".xlsx,.xls" style="display:none;" onchange="kazaExcelYukle(event)">
             <button class="btn-white" onclick="guvenliGorev('kaza_excel_yukle')"><i class="fa-solid fa-file-import" style="color:#107c41;"></i> Excel'den Kaza Yükle</button>
@@ -944,7 +959,7 @@
 
     let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', aktifKazaFiltre = 'all', yuklenecekGeciciExcelRows = [];
     let secilenDosyaAdlari = { ek2:'', egitim:'', kkd:'', talimat:'', myk:'', ilkyardim:'' };
-    let kazaAylikChartInstance = null, kazaTurChartInstance = null;
+    let kazaAylikChartInstance = null, kazaTurChartInstance = null, kazaBolumChartInstance = null;
 
     function acilEkipGrubuSec(ekipAdi) {
       document.getElementById('ae_ekip').value = ekipAdi;
@@ -1052,6 +1067,13 @@
       else if (islem === 'sil') silByIndex(p.kat, p.idx);
       else if (islem === 'excel_yukle') document.getElementById('excelYukleInput').click();
       else if (islem === 'kaza_excel_yukle') document.getElementById('kazaExcelInput').click();
+      else if (islem === 'kazalari_temizle') {
+        if (confirm(`Mevcut ${db.k.length} adet kaza/olay kaydının tamamı silinsin mi? (Sonrasında kendi 45 adetlik Excel listenizi yükleyebilirsiniz.)`)) {
+          db.k = [];
+          sync();
+          kazaCiz();
+        }
+      }
       else if (islem === 'sinif_kaydet') sinifAyariKaydet();
       else if (islem === 'yeni_sertifika') openSertifikaModal();
       else if (islem === 'sertifika_duzenle') sertifikaDuzenleByIndex(p);
@@ -1602,12 +1624,58 @@
     function izinCiz() { const t=document.getElementById('izinTablo'); t.innerHTML=''; db.izin.forEach((x,i)=>{ t.innerHTML+=`<tr><td>${x.no}</td><td>${x.tur}</td><td>${x.alan}</td><td>${x.personel}</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'izin',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; }); }
     function izinEkle() { db.izin.push({ no:document.getElementById('ptw_no').value, tur:document.getElementById('ptw_tur').value, alan:document.getElementById('ptw_alan').value, personel:document.getElementById('ptw_personel').value }); sync(); izinCiz(); closeModal('modal-izin'); }
 
-    /* İŞ KAZALARI LİSTELEME, GRAFİKLER, DÜZENLEME & EXCEL AKTARIMI */
+    /* İŞ KAZALARI LİSTELEME, PROFESYONEL GRAFİKLER, DÜZENLEME & EXCEL AKTARIMI */
     function setKazaFilter(f) {
       aktifKazaFiltre = f;
       ['all','is','ramak'].forEach(k => document.getElementById('flt_k_'+k)?.classList.toggle('active', k===f));
       kazaCiz();
     }
+
+    const barDegerEtiketPlugin = {
+      id: 'barDegerEtiketPlugin',
+      afterDatasetsDraw(chart) {
+        if (chart.config.type !== 'bar') return;
+        const { ctx } = chart;
+        ctx.save();
+        ctx.font = 'bold 11px "Segoe UI", system-ui, sans-serif';
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        chart.data.datasets.forEach((dataset, dsIdx) => {
+          const meta = chart.getDatasetMeta(dsIdx);
+          if (meta.hidden) return;
+          meta.data.forEach((bar, index) => {
+            const val = dataset.data[index];
+            if (val > 0) {
+              ctx.fillText(val, bar.x, bar.y - 4);
+            }
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    const doughnutMerkezPlugin = {
+      id: 'doughnutMerkezPlugin',
+      afterDraw(chart) {
+        if (chart.config.type !== 'doughnut') return;
+        const { ctx, chartArea } = chart;
+        if (!chartArea) return;
+        const cx = (chartArea.left + chartArea.right) / 2;
+        const cy = (chartArea.top + chartArea.bottom) / 2;
+        const toplam = chart.data.datasets[0].data.reduce((a, b) => a + (Number(b) || 0), 0);
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 22px "Segoe UI", system-ui, sans-serif';
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(toplam, cx, cy - 8);
+        ctx.font = '700 11px "Segoe UI", system-ui, sans-serif';
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('TOPLAM OLAY', cx, cy + 12);
+        ctx.restore();
+      }
+    };
 
     function kazaOzetKartlariniGuncelle() {
       let toplamOlay = db.k.length, isKazasiSayisi = 0, ramakKalaSayisi = 0, toplamGun = 0;
@@ -1630,17 +1698,22 @@
     function kazaGrafikleriniCiz() {
       const cAylik = document.getElementById('kazaAylikChart');
       const cTur = document.getElementById('kazaTurChart');
+      const cBolum = document.getElementById('kazaBolumChart');
       if (!cAylik || !cTur || typeof Chart === 'undefined') return;
 
       const aylar = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
       const aylikIs = Array(12).fill(0);
       const aylikRamak = Array(12).fill(0);
       const turSayaclari = {};
+      const bolumOlaySayaclari = {};
+      const bolumKayipGunSayaclari = {};
 
       db.k.forEach(item => {
-        const turAd = (item.tur || 'İş Kazası').trim();
-        turSayaclari[turAd] = (turSayaclari[turAd] || 0) + 1;
-        const isRamak = normalizeTr(turAd).includes('ramak');
+        const turRaw = (item.tur || 'İş Kazası').trim();
+        const isRamak = normalizeTr(turRaw).includes('ramak');
+        const turEtiket = isRamak ? 'Ramak Kala' : (normalizeTr(turRaw) === 'is kazasi' || normalizeTr(turRaw) === 'iş kazası' ? 'İş Kazası' : turRaw);
+        turSayaclari[turEtiket] = (turSayaclari[turEtiket] || 0) + 1;
+
         if (item.tarih) {
           const parcalar = String(item.tarih).split('-');
           const ayIdx = parcalar.length >= 2 ? (parseInt(parcalar[1], 10) - 1) : -1;
@@ -1649,65 +1722,158 @@
             else aylikIs[ayIdx]++;
           }
         }
+
+        const bolumAd = (item.bolum || 'Genel Saha / Belirtilmemiş').split('/')[0].trim() || 'Genel Saha';
+        bolumOlaySayaclari[bolumAd] = (bolumOlaySayaclari[bolumAd] || 0) + 1;
+        bolumKayipGunSayaclari[bolumAd] = (bolumKayipGunSayaclari[bolumAd] || 0) + (Number(item.gun) || 0);
       });
 
+      const ctxAylik = cAylik.getContext('2d');
+      const gradIs = ctxAylik.createLinearGradient(0, 0, 0, 240);
+      gradIs.addColorStop(0, '#ef4444');
+      gradIs.addColorStop(1, '#b91c1c');
+
+      const gradRamak = ctxAylik.createLinearGradient(0, 0, 0, 240);
+      gradRamak.addColorStop(0, '#f59e0b');
+      gradRamak.addColorStop(1, '#d97706');
+
       if (kazaAylikChartInstance) kazaAylikChartInstance.destroy();
-      kazaAylikChartInstance = new Chart(cAylik.getContext('2d'), {
+      kazaAylikChartInstance = new Chart(ctxAylik, {
         type: 'bar',
+        plugins: [barDegerEtiketPlugin],
         data: {
           labels: aylar,
           datasets: [
             {
               label: 'İş Kazası',
               data: aylikIs,
-              backgroundColor: 'rgba(220, 38, 38, 0.82)',
-              borderRadius: 6
+              backgroundColor: gradIs,
+              hoverBackgroundColor: '#dc2626',
+              borderRadius: 6,
+              maxBarThickness: 22
             },
             {
               label: 'Ramak Kala',
               data: aylikRamak,
-              backgroundColor: 'rgba(217, 119, 6, 0.82)',
-              borderRadius: 6
+              backgroundColor: gradRamak,
+              hoverBackgroundColor: '#b45309',
+              borderRadius: 6,
+              maxBarThickness: 22
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { top: 18 } },
           plugins: {
-            legend: { position: 'top', labels: { font: { size: 12, weight: 'bold' } } }
+            legend: { position: 'top', labels: { usePointStyle: true, padding: 14, font: { size: 12, weight: '700' } } },
+            tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 8 }
           },
           scales: {
-            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            x: { grid: { display: false }, ticks: { font: { weight: '600' } } },
+            y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#f1f5f9', borderDash: [4, 4] } }
           }
         }
       });
 
       const turEtiketleri = Object.keys(turSayaclari);
       const turDegerleri = Object.values(turSayaclari);
-      const renkPaleti = ['#dc2626', '#d97706', '#118287', '#0284c7', '#7e22ce', '#16a34a', '#475569'];
+      const renkPaleti = ['#dc2626', '#f59e0b', '#0d9488', '#2563eb', '#7c3aed', '#16a34a', '#475569'];
 
       if (kazaTurChartInstance) kazaTurChartInstance.destroy();
       kazaTurChartInstance = new Chart(cTur.getContext('2d'), {
         type: 'doughnut',
+        plugins: [doughnutMerkezPlugin],
         data: {
           labels: turEtiketleri.length ? turEtiketleri : ['Kayıt Yok'],
           datasets: [{
             data: turDegerleri.length ? turDegerleri : [1],
-            backgroundColor: turDegerleri.length ? turEtiketleri.map((_, idx) => renkPaleti[idx % renkPaleti.length]) : ['#e2e8f0'],
-            borderWidth: 2,
-            borderColor: '#ffffff'
+            backgroundColor: turEtiketleri.length ? turEtiketleri.map((_, idx) => renkPaleti[idx % renkPaleti.length]) : ['#e2e8f0'],
+            borderWidth: 3,
+            borderColor: '#ffffff',
+            hoverOffset: 6
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '58%',
+          cutout: '64%',
           plugins: {
-            legend: { position: 'right', labels: { font: { size: 11, weight: 'bold' }, boxWidth: 12 } }
+            legend: {
+              position: 'bottom',
+              labels: {
+                usePointStyle: true,
+                padding: 12,
+                font: { size: 11, weight: '700' },
+                generateLabels(chart) {
+                  const ds = chart.data.datasets[0];
+                  const tot = ds.data.reduce((a, b) => a + (Number(b) || 0), 0) || 1;
+                  return chart.data.labels.map((lbl, i) => {
+                    const val = Number(ds.data[i]) || 0;
+                    const pct = turEtiketleri.length ? ((val / tot) * 100).toFixed(0) : 0;
+                    return {
+                      text: turEtiketleri.length ? `${lbl}: ${val} (%${pct})` : lbl,
+                      fillStyle: ds.backgroundColor[i],
+                      strokeStyle: '#ffffff',
+                      lineWidth: 2,
+                      hidden: !chart.getDataVisibility(i),
+                      index: i
+                    };
+                  });
+                }
+              }
+            },
+            tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 8 }
           }
         }
       });
+
+      if (cBolum) {
+        const bolumSirali = Object.keys(bolumOlaySayaclari)
+          .sort((a, b) => bolumOlaySayaclari[b] - bolumOlaySayaclari[a])
+          .slice(0, 8);
+        const olayDegerleri = bolumSirali.map(b => bolumOlaySayaclari[b]);
+        const gunDegerleri = bolumSirali.map(b => bolumKayipGunSayaclari[b]);
+
+        if (kazaBolumChartInstance) kazaBolumChartInstance.destroy();
+        kazaBolumChartInstance = new Chart(cBolum.getContext('2d'), {
+          type: 'bar',
+          plugins: [barDegerEtiketPlugin],
+          data: {
+            labels: bolumSirali.length ? bolumSirali : ['Kayıt Yok'],
+            datasets: [
+              {
+                label: 'Olay Sayısı',
+                data: olayDegerleri.length ? olayDegerleri : [0],
+                backgroundColor: '#0f766e',
+                borderRadius: 6,
+                maxBarThickness: 28
+              },
+              {
+                label: 'Kayıp Gün',
+                data: gunDegerleri.length ? gunDegerleri : [0],
+                backgroundColor: '#6366f1',
+                borderRadius: 6,
+                maxBarThickness: 28
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 18 } },
+            plugins: {
+              legend: { position: 'top', labels: { usePointStyle: true, padding: 14, font: { size: 12, weight: '700' } } },
+              tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 8 }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { weight: '600' } } },
+              y: { beginAtZero: true, grid: { color: '#f1f5f9', borderDash: [4, 4] } }
+            }
+          }
+        });
+      }
     }
 
     function kazaCiz() {
@@ -1802,7 +1968,7 @@
           const wb = XLSX.read(new Uint8Array(e.target.result), { type:'array', cellDates:true, raw:false });
           const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval:'' });
           if (!rows.length) return alert("Excel dosyası boş.");
-          let eklenen = 0;
+          let eklenen = 0, atlanan = 0;
           rows.forEach(row => {
             const ks = Object.keys(row);
             const adKey = ks.find(k => ["kazazede","personel","ad soyad","adi soyadi","yarali","yaralı","ad","isim"].includes(normalizeTr(k)));
@@ -1817,15 +1983,27 @@
             const gunRaw = gunKey ? String(row[gunKey]).replace(/[^0-9-]/g,'') : '0';
             const gun = parseInt(gunRaw, 10) || 0;
             if (ad || bolum) {
-              db.k.push({ tarih: tarih || new Date().toISOString().slice(0,10), ad: ad || 'Belirtilmedi', tur, bolum, gun });
-              eklenen++;
+              const kayitAd = ad || 'Belirtilmedi';
+              const kayitTarih = tarih || new Date().toISOString().slice(0,10);
+              const ayniVarMi = db.k.some(m =>
+                normalizeTr(m.ad) === normalizeTr(kayitAd) &&
+                String(m.tarih || '').slice(0,10) === String(kayitTarih).slice(0,10) &&
+                normalizeTr(m.bolum) === normalizeTr(bolum) &&
+                normalizeTr(m.tur) === normalizeTr(tur)
+              );
+              if (ayniVarMi) {
+                atlanmasi = ++atlanan;
+              } else {
+                db.k.push({ tarih: kayitTarih, ad: kayitAd, tur, bolum, gun });
+                eklenen++;
+              }
             }
           });
           ev.target.value = '';
-          if (!eklenen) return alert("Geçerli kaza satırı bulunamadı.");
+          if (!eklenen && !atlanan) return alert("Geçerli kaza satırı bulunamadı.");
           sync();
           kazaCiz();
-          alert(`${eklenen} adet iş kazası kaydı eklendi.`);
+          alert(`${eklenen} adet yeni kayıt eklendi${atlanan ? `, ${atlanan} mükerrer kayıt atlandı` : ''}.`);
         } catch (err) {
           ev.target.value = '';
           alert("Excel okuma hatası.");
