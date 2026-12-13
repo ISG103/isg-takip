@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ECE TRAFO İSG - İş Sağlığı ve Güvenliği Yönetim Sistemi</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root { --sidebar-bg:#12232e; --sidebar-hover:#1b3240; --teal-primary:#118287; --teal-light:#e6f4f4; --bg-main:#f4f7f9; --card-bg:#ffffff; --border:#e2e8f0; --text-dark:#1e293b; --text-muted:#64748b; --danger:#dc2626; --warning:#d97706; --success:#16a34a; }
@@ -73,13 +74,20 @@
     .btn-white:hover { background:#f8fafc; }
 
     .kpi-row-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px; }
-    @media (max-width:900px) { .kpi-row-5 { grid-template-columns:repeat(2,1fr); } }
+    .kpi-row-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+    @media (max-width:900px) { .kpi-row-5, .kpi-row-4 { grid-template-columns:repeat(2,1fr); } }
     .smart-kpi { background:white; border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:0.15s; }
     .smart-kpi:hover { border-color:var(--teal-primary); transform:translateY(-2px); }
     .smart-kpi-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0; }
     .smart-kpi-val { font-size:1.35rem; font-weight:800; color:#0f172a; line-height:1.1; }
     .smart-kpi-val small { font-size:0.72rem; color:#94a3b8; }
     .smart-kpi-lbl { font-size:0.74rem; color:#64748b; font-weight:600; margin-top:2px; }
+
+    .charts-grid-2 { display:grid; grid-template-columns:1.45fr 1fr; gap:16px; margin-bottom:16px; }
+    @media (max-width:1024px) { .charts-grid-2 { grid-template-columns:1fr; } }
+    .chart-box { background:white; border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+    .chart-box-title { font-size:0.9rem; font-weight:800; color:#0f172a; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
+    .chart-canvas-wrap { position:relative; height:235px; width:100%; }
 
     .cert-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
     @media (max-width:950px) { .cert-strip { grid-template-columns:repeat(2,1fr); } }
@@ -451,11 +459,54 @@
         <div class="table-container"><table><thead><tr><th>İzin No</th><th>Tür</th><th>Alan</th><th>Personel</th><th>Statü</th><th>İşlem</th></tr></thead><tbody id="izinTablo"></tbody></table></div>
       </section>
 
-      <!-- 10. KAZALAR -->
+      <!-- 10. KAZALAR (GRAFİKLİ PROFESYONEL MODÜL) -->
       <section id="sec-kazalar" class="hidden">
+        <div class="kpi-row-4">
+          <div class="smart-kpi">
+            <div class="smart-kpi-icon" style="background:#fee2e2; color:#dc2626;"><i class="fa-solid fa-kit-medical"></i></div>
+            <div><div class="smart-kpi-val" id="kaza_kpi_toplam">0</div><div class="smart-kpi-lbl">Toplam Olay Kaydı</div></div>
+          </div>
+          <div class="smart-kpi">
+            <div class="smart-kpi-icon" style="background:#ffedd5; color:#c2410c;"><i class="fa-solid fa-burst"></i></div>
+            <div><div class="smart-kpi-val" id="kaza_kpi_is">0</div><div class="smart-kpi-lbl">İş Kazası</div></div>
+          </div>
+          <div class="smart-kpi">
+            <div class="smart-kpi-icon" style="background:#fef3c7; color:#b45309;"><i class="fa-solid fa-eye"></i></div>
+            <div><div class="smart-kpi-val" id="kaza_kpi_ramak">0</div><div class="smart-kpi-lbl">Ramak Kala</div></div>
+          </div>
+          <div class="smart-kpi">
+            <div class="smart-kpi-icon" style="background:#e0e7ff; color:#4338ca;"><i class="fa-solid fa-bed-pulse"></i></div>
+            <div><div class="smart-kpi-val" id="kaza_kpi_gun">0</div><div class="smart-kpi-lbl">Toplam Kayıp Gün</div></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-2">
+          <div class="chart-box">
+            <div class="chart-box-title">
+              <span><i class="fa-solid fa-chart-column" style="color:var(--teal-primary);"></i> Aylık İş Kazası ve Ramak Kala Trendi</span>
+              <span class="badge badge-success" id="kazaYilEtiketi">Tüm Kayıtlar</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="kazaAylikChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-box-title">
+              <span><i class="fa-solid fa-chart-pie" style="color:#dc2626;"></i> Olay / Kaza Türü Dağılımı</span>
+              <span class="badge badge-warning" id="kazaTurEtiketi">Oransal Analiz</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="kazaTurChart"></canvas>
+            </div>
+          </div>
+        </div>
+
         <div class="table-actions">
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="k_ara" placeholder="Kazazede, Tür veya Bölüm Ara..." oninput="kazaCiz()"></div>
+            <button class="p-flt active" id="flt_k_all" onclick="setKazaFilter('all')">Tümü</button>
+            <button class="p-flt" id="flt_k_is" onclick="setKazaFilter('is')">İş Kazası</button>
+            <button class="p-flt" id="flt_k_ramak" onclick="setKazaFilter('ramak')">Ramak Kala</button>
             <span class="badge badge-danger" id="kazaOzetBadge">Toplam: 0 Kayıt</span>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -465,6 +516,7 @@
             <button class="btn-teal" onclick="guvenliGorev('kaza_bildir')"><i class="fa-solid fa-plus"></i> Kaza Bildir</button>
           </div>
         </div>
+
         <div class="table-container">
           <table>
             <thead><tr><th>Tarih</th><th>Kazazede</th><th>Tür</th><th>Bölüm / Açıklama</th><th>Kayıp Gün</th><th style="text-align:center;">İşlem</th></tr></thead>
@@ -890,8 +942,9 @@
       ayar: JSON.parse(localStorage.getItem('isg_ayar')) || { sinif:'tehlikeli', egitimYil:2, saglikYil:3, baslik:'Tehlikeli' }
     };
 
-    let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', yuklenecekGeciciExcelRows = [];
+    let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', aktifKazaFiltre = 'all', yuklenecekGeciciExcelRows = [];
     let secilenDosyaAdlari = { ek2:'', egitim:'', kkd:'', talimat:'', myk:'', ilkyardim:'' };
+    let kazaAylikChartInstance = null, kazaTurChartInstance = null;
 
     function acilEkipGrubuSec(ekipAdi) {
       document.getElementById('ae_ekip').value = ekipAdi;
@@ -1153,7 +1206,7 @@
       if (target==='acil_ekip') acilEkipCiz();
       if (target==='ekipman') ekipmanCiz();
       if (target==='plan') planCiz();
-      if (target==='kazalar') kazaCiz();
+      if (target==='kazalar') { kazaCiz(); kazaGrafikleriniCiz(); }
     }
 
     function switchNavByName(target) { document.querySelectorAll('.nav-item').forEach(i => { if(i.getAttribute('onclick')?.includes(`'${target}'`)) switchNav(target, i); }); }
@@ -1549,8 +1602,116 @@
     function izinCiz() { const t=document.getElementById('izinTablo'); t.innerHTML=''; db.izin.forEach((x,i)=>{ t.innerHTML+=`<tr><td>${x.no}</td><td>${x.tur}</td><td>${x.alan}</td><td>${x.personel}</td><td><span class="badge badge-success">Aktif</span></td><td><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'izin',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; }); }
     function izinEkle() { db.izin.push({ no:document.getElementById('ptw_no').value, tur:document.getElementById('ptw_tur').value, alan:document.getElementById('ptw_alan').value, personel:document.getElementById('ptw_personel').value }); sync(); izinCiz(); closeModal('modal-izin'); }
 
-    /* İŞ KAZALARI LİSTELEME, DÜZENLEME & EXCEL AKTARIMI */
+    /* İŞ KAZALARI LİSTELEME, GRAFİKLER, DÜZENLEME & EXCEL AKTARIMI */
+    function setKazaFilter(f) {
+      aktifKazaFiltre = f;
+      ['all','is','ramak'].forEach(k => document.getElementById('flt_k_'+k)?.classList.toggle('active', k===f));
+      kazaCiz();
+    }
+
+    function kazaOzetKartlariniGuncelle() {
+      let toplamOlay = db.k.length, isKazasiSayisi = 0, ramakKalaSayisi = 0, toplamGun = 0;
+      db.k.forEach(x => {
+        const gun = Number(x.gun) || 0;
+        toplamGun += gun;
+        if (normalizeTr(x.tur).includes('ramak')) ramakKalaSayisi++;
+        else isKazasiSayisi++;
+      });
+      const elToplam = document.getElementById('kaza_kpi_toplam');
+      const elIs = document.getElementById('kaza_kpi_is');
+      const elRamak = document.getElementById('kaza_kpi_ramak');
+      const elGun = document.getElementById('kaza_kpi_gun');
+      if (elToplam) elToplam.innerText = toplamOlay;
+      if (elIs) elIs.innerText = isKazasiSayisi;
+      if (elRamak) elRamak.innerText = ramakKalaSayisi;
+      if (elGun) elGun.innerText = toplamGun;
+    }
+
+    function kazaGrafikleriniCiz() {
+      const cAylik = document.getElementById('kazaAylikChart');
+      const cTur = document.getElementById('kazaTurChart');
+      if (!cAylik || !cTur || typeof Chart === 'undefined') return;
+
+      const aylar = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+      const aylikIs = Array(12).fill(0);
+      const aylikRamak = Array(12).fill(0);
+      const turSayaclari = {};
+
+      db.k.forEach(item => {
+        const turAd = (item.tur || 'İş Kazası').trim();
+        turSayaclari[turAd] = (turSayaclari[turAd] || 0) + 1;
+        const isRamak = normalizeTr(turAd).includes('ramak');
+        if (item.tarih) {
+          const parcalar = String(item.tarih).split('-');
+          const ayIdx = parcalar.length >= 2 ? (parseInt(parcalar[1], 10) - 1) : -1;
+          if (ayIdx >= 0 && ayIdx < 12) {
+            if (isRamak) aylikRamak[ayIdx]++;
+            else aylikIs[ayIdx]++;
+          }
+        }
+      });
+
+      if (kazaAylikChartInstance) kazaAylikChartInstance.destroy();
+      kazaAylikChartInstance = new Chart(cAylik.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: aylar,
+          datasets: [
+            {
+              label: 'İş Kazası',
+              data: aylikIs,
+              backgroundColor: 'rgba(220, 38, 38, 0.82)',
+              borderRadius: 6
+            },
+            {
+              label: 'Ramak Kala',
+              data: aylikRamak,
+              backgroundColor: 'rgba(217, 119, 6, 0.82)',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 12, weight: 'bold' } } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+          }
+        }
+      });
+
+      const turEtiketleri = Object.keys(turSayaclari);
+      const turDegerleri = Object.values(turSayaclari);
+      const renkPaleti = ['#dc2626', '#d97706', '#118287', '#0284c7', '#7e22ce', '#16a34a', '#475569'];
+
+      if (kazaTurChartInstance) kazaTurChartInstance.destroy();
+      kazaTurChartInstance = new Chart(cTur.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: turEtiketleri.length ? turEtiketleri : ['Kayıt Yok'],
+          datasets: [{
+            data: turDegerleri.length ? turDegerleri : [1],
+            backgroundColor: turDegerleri.length ? turEtiketleri.map((_, idx) => renkPaleti[idx % renkPaleti.length]) : ['#e2e8f0'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { position: 'right', labels: { font: { size: 11, weight: 'bold' }, boxWidth: 12 } }
+          }
+        }
+      });
+    }
+
     function kazaCiz() {
+      kazaOzetKartlariniGuncelle();
       const q = normalizeTr(document.getElementById('k_ara')?.value);
       const t = document.getElementById('kazaTablo');
       const ozet = document.getElementById('kazaOzetBadge');
@@ -1559,10 +1720,12 @@
       let gosterilen = 0, toplamKayipGun = 0;
       db.k.forEach((x, i) => {
         const gun = Number(x.gun) || 0;
+        const isRamak = normalizeTr(x.tur).includes('ramak');
+        if (aktifKazaFiltre === 'is' && isRamak) return;
+        if (aktifKazaFiltre === 'ramak' && !isRamak) return;
         toplamKayipGun += gun;
         if (q && !(normalizeTr(x.ad).includes(q) || normalizeTr(x.tur).includes(q) || normalizeTr(x.bolum).includes(q))) return;
         gosterilen++;
-        const isRamak = normalizeTr(x.tur).includes('ramak');
         const turRozet = isRamak ? 'badge-warning' : 'badge-danger';
         t.innerHTML += `<tr>
           <td><strong>${trTarih(x.tarih)}</strong></td>
@@ -1576,7 +1739,8 @@
           </td>
         </tr>`;
       });
-      if (ozet) ozet.innerText = `Kayıt: ${gosterilen}/${db.k.length} • Toplam Kayıp: ${toplamKayipGun} Gün`;
+      if (ozet) ozet.innerText = `Kayıt: ${gosterilen}/${db.k.length} • Kayıp: ${toplamKayipGun} Gün`;
+      kazaGrafikleriniCiz();
     }
 
     function kazaDuzenleByIndex(idx) {
