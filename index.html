@@ -72,8 +72,18 @@
     .btn-teal:hover { background:#0e6b70; }
     .btn-white { background:white; color:#334155; padding:8px 14px; border-radius:8px; font-size:0.83rem; font-weight:700; border:1px solid var(--border); cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
     .btn-white:hover { background:#f8fafc; }
+    .btn-excel-soft { background:#ecfdf5; color:#047857; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; border:1px solid #a7f3d0; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .btn-excel-soft:hover { background:#d1fae5; }
     .btn-danger-soft { background:#fef2f2; color:#b91c1c; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; border:1px solid #fecaca; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
     .btn-danger-soft:hover { background:#fee2e2; }
+
+    .excel-choice-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    @media (max-width:560px) { .excel-choice-grid { grid-template-columns:1fr; } }
+    .excel-choice-card { border:1px solid var(--border); border-radius:10px; padding:12px; background:#f8fafc; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; transition:0.15s; text-align:left; }
+    .excel-choice-card:hover { border-color:#107c41; background:#ecfdf5; transform:translateY(-1px); }
+    .excel-choice-card.full-span { grid-column:1 / -1; background:#f0fdf4; border-color:#86efac; }
+    .excel-choice-title { font-size:0.84rem; font-weight:800; color:#0f172a; }
+    .excel-choice-sub { font-size:0.72rem; color:#64748b; margin-top:2px; }
 
     .kpi-row-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px; }
     .kpi-row-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
@@ -189,7 +199,7 @@
     .evrak-card-head { display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
     .evrak-card-title { display:flex; align-items:center; gap:7px; font-size:0.85rem; font-weight:700; color:#1e293b; }
     .opt-tag { font-size:0.64rem; background:#f1f5f9; color:#64748b; padding:2px 6px; border-radius:4px; }
-    .evrak-toggle-btn { width:22px; height:22px; border-radius:50%; border:1px solid #cbd5e1; display:flex; align-items:justify-content; justify-content:center; color:#64748b; font-size:0.72rem; background:#f8fafc; }
+    .evrak-toggle-btn { width:22px; height:22px; border-radius:50%; border:1px solid #cbd5e1; display:flex; align-items:center; justify-content:center; color:#64748b; font-size:0.72rem; background:#f8fafc; }
     .evrak-card-body { margin-top:10px; padding-top:10px; border-top:1px solid #f1f5f9; }
     .expiry-hint { font-size:0.72rem; color:#64748b; margin-bottom:8px; font-weight:600; }
     .expiry-hint.valid { color:var(--success); }
@@ -273,7 +283,7 @@
         <div class="status-pill auth-pill locked" id="authBadge" onclick="toggleYoneticiModu()">
           <i class="fa-solid fa-lock" id="authIcon"></i> <span id="authText">Salt Okunur</span>
         </div>
-        <button class="btn-white" onclick="excelIndir()"><i class="fa-solid fa-file-excel" style="color:#107c41;"></i> Excel Rapor</button>
+        <button class="btn-white" onclick="excelSecimModalAc()"><i class="fa-solid fa-file-excel" style="color:#107c41;"></i> Excel Rapor</button>
       </div>
     </header>
 
@@ -376,7 +386,8 @@
             <button class="p-flt" id="flt_p_expired" onclick="setPersonelFilter('expired')">Süresi Dolan / Eksik</button>
             <button class="p-flt" id="flt_p_valid" onclick="setPersonelFilter('valid')">Geçerli Olanlar</button>
           </div>
-          <div style="display:flex; gap:8px; align-items:center;">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('personel')"><i class="fa-solid fa-file-excel"></i> Personel Excel Al</button>
             <button class="btn-white" onclick="ornekSablonIndir()"><i class="fa-solid fa-download"></i> Şablon İndir</button>
             <input type="file" id="excelYukleInput" accept=".xlsx,.xls" style="display:none;" onchange="excelHazirla(event)">
             <button class="btn-white" onclick="guvenliGorev('excel_yukle')"><i class="fa-solid fa-file-import" style="color:#107c41;"></i> Excel'den Güncelle</button>
@@ -393,7 +404,13 @@
 
       <!-- 2. PLAN -->
       <section id="sec-plan" class="hidden">
-        <div class="table-actions"><div style="font-weight:700;">Çalışma Planı</div><button class="btn-teal" onclick="guvenliGorev('yeni_plan')"><i class="fa-solid fa-plus"></i> Plan Ekle</button></div>
+        <div class="table-actions">
+          <div style="font-weight:700;">Çalışma Planı</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('plan')"><i class="fa-solid fa-file-excel"></i> Plan Excel Al</button>
+            <button class="btn-teal" onclick="guvenliGorev('yeni_plan')"><i class="fa-solid fa-plus"></i> Plan Ekle</button>
+          </div>
+        </div>
         <div class="table-container"><table><thead><tr><th>Tarih</th><th>Konu</th><th>Not</th><th style="text-align:center;">İşlem</th></tr></thead><tbody id="planTablo"></tbody></table></div>
       </section>
 
@@ -412,14 +429,20 @@
       <section id="sec-sertifika" class="hidden">
         <div class="table-actions">
           <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="s_ara" placeholder="Personel veya Belge Türü Ara..." oninput="sertifikaCiz()"></div>
-          <button class="btn-teal" onclick="guvenliGorev('yeni_sertifika')"><i class="fa-solid fa-plus"></i> Yeni Belge Ekle</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('sertifika')"><i class="fa-solid fa-file-excel"></i> Belgeler Excel Al</button>
+            <button class="btn-teal" onclick="guvenliGorev('yeni_sertifika')"><i class="fa-solid fa-plus"></i> Yeni Belge Ekle</button>
+          </div>
         </div>
         <div class="table-container"><table><thead><tr><th>Personel</th><th>Belge Türü</th><th>Kurum / No</th><th>Vize Bitiş</th><th>Durum</th><th style="text-align:center;">İşlem</th></tr></thead><tbody id="sertifikaTablo"></tbody></table></div>
       </section>
 
       <!-- 5. KKD -->
       <section id="sec-kkd" class="hidden">
-        <div class="table-actions"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="kkd_ara" placeholder="Personel veya KKD Ara..." oninput="kkdCiz()"></div></div>
+        <div class="table-actions">
+          <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="kkd_ara" placeholder="Personel veya KKD Ara..." oninput="kkdCiz()"></div>
+          <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('kkd')"><i class="fa-solid fa-file-excel"></i> KKD Excel Al</button>
+        </div>
         <div class="table-container"><table><thead><tr><th>Personel</th><th>Tür</th><th>Donanım</th><th>Beden & Adet</th><th>Teslim</th><th>Yenileme</th><th>Durum</th><th>Açıklama</th><th style="text-align:center;">İşlem</th></tr></thead><tbody id="kkdTablo"></tbody></table></div>
       </section>
 
@@ -427,7 +450,8 @@
       <section id="sec-kurul" class="hidden">
         <div class="table-actions">
           <div style="font-weight:700;">İş Sağlığı ve Güvenliği Kurulu</div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('kurul')"><i class="fa-solid fa-file-excel"></i> Kurul Excel Al</button>
             <button class="btn-white" onclick="kurulListesiYazdir('kurul')"><i class="fa-solid fa-print"></i> Kurul Pano Çıktısı</button>
             <button class="btn-teal" onclick="guvenliGorev('yeni_kurul')"><i class="fa-solid fa-plus"></i> Kurul Üyesi Ekle</button>
           </div>
@@ -439,7 +463,8 @@
       <section id="sec-acil_ekip" class="hidden">
         <div class="table-actions">
           <div style="font-weight:700;">Acil Durum Ekipleri Listesi</div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('acil_ekip')"><i class="fa-solid fa-file-excel"></i> Ekipler Excel Al</button>
             <button class="btn-white" onclick="kurulListesiYazdir('acil')"><i class="fa-solid fa-print"></i> Ekip Pano Çıktısı</button>
             <button class="btn-teal" onclick="guvenliGorev('yeni_acil_ekip')"><i class="fa-solid fa-plus"></i> Ekip Üyesi Ekle</button>
           </div>
@@ -449,19 +474,37 @@
 
       <!-- 7. EKİPMAN -->
       <section id="sec-ekipman" class="hidden">
-        <div class="table-actions"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="ekipman_ara" placeholder="Vinç, Kompresör Ara..." oninput="ekipmanCiz()"></div><button class="btn-teal" onclick="guvenliGorev('yeni_ekipman')"><i class="fa-solid fa-plus"></i> Ekipman Ekle</button></div>
+        <div class="table-actions">
+          <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="ekipman_ara" placeholder="Vinç, Kompresör Ara..." oninput="ekipmanCiz()"></div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('ekipman')"><i class="fa-solid fa-file-excel"></i> Kontroller Excel Al</button>
+            <button class="btn-teal" onclick="guvenliGorev('yeni_ekipman')"><i class="fa-solid fa-plus"></i> Ekipman Ekle</button>
+          </div>
+        </div>
         <div class="table-container"><table><thead><tr><th>Ekipman</th><th>Kategori</th><th>Seri No</th><th>Son Kontrol</th><th>Gelecek Kontrol</th><th>Durum</th><th>Kuruluş</th><th style="text-align:center;">İşlem</th></tr></thead><tbody id="ekipmanTablo"></tbody></table></div>
       </section>
 
       <!-- 8. DÖF -->
       <section id="sec-dof" class="hidden">
-        <div class="table-actions"><button class="btn-teal" onclick="guvenliGorev('dof_ac')"><i class="fa-solid fa-plus"></i> DÖF Aç</button></div>
+        <div class="table-actions">
+          <div style="font-weight:700;">Saha Denetimi & DÖF</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('dof')"><i class="fa-solid fa-file-excel"></i> DÖF Excel Al</button>
+            <button class="btn-teal" onclick="guvenliGorev('dof_ac')"><i class="fa-solid fa-plus"></i> DÖF Aç</button>
+          </div>
+        </div>
         <div class="table-container"><table><thead><tr><th>Tarih</th><th>Bölüm</th><th>Uygunsuzluk</th><th>Aksiyon</th><th>Sorumlu</th><th>Statü</th><th>İşlem</th></tr></thead><tbody id="dofTablo"></tbody></table></div>
       </section>
 
       <!-- 9. İŞ İZNİ -->
       <section id="sec-izin" class="hidden">
-        <div class="table-actions"><button class="btn-teal" onclick="guvenliGorev('izin_ac')"><i class="fa-solid fa-plus"></i> İş İzni Aç</button></div>
+        <div class="table-actions">
+          <div style="font-weight:700;">İş İzinleri (PTW)</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('izin')"><i class="fa-solid fa-file-excel"></i> İzinler Excel Al</button>
+            <button class="btn-teal" onclick="guvenliGorev('izin_ac')"><i class="fa-solid fa-plus"></i> İş İzni Aç</button>
+          </div>
+        </div>
         <div class="table-container"><table><thead><tr><th>İzin No</th><th>Tür</th><th>Alan</th><th>Personel</th><th>Statü</th><th>İşlem</th></tr></thead><tbody id="izinTablo"></tbody></table></div>
       </section>
 
@@ -526,6 +569,7 @@
             <span class="badge badge-danger" id="kazaOzetBadge">Kayıt: 0/0 • Kayıp: 0 Gün</span>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-excel-soft" onclick="tekKategoriExcelIndir('kazalar')"><i class="fa-solid fa-file-excel"></i> Kazalar Excel Al</button>
             <button class="btn-danger-soft" onclick="guvenliGorev('kazalari_temizle')"><i class="fa-solid fa-broom"></i> Tümünü Temizle</button>
             <button class="btn-white" onclick="kazaSablonuIndir()"><i class="fa-solid fa-download"></i> Kaza Şablonu İndir</button>
             <input type="file" id="kazaExcelInput" accept=".xlsx,.xls" style="display:none;" onchange="kazaExcelYukle(event)">
@@ -555,6 +599,21 @@
       </section>
     </div>
   </main>
+
+  <!-- MODAL: AYRI AYRI EXCEL ÇIKTI SEÇİMİ -->
+  <div class="modal" id="modal-excel-cikti">
+    <div class="modal-content" style="max-width:620px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-excel" style="color:#107c41;"></i> Excel Raporu — Modül Seçin</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-excel-cikti')"></i>
+      </div>
+      <p style="font-size:0.82rem; color:#64748b; margin-bottom:12px;">Kayıtları ayrı ayrı tek Excel dosyası olarak indirebilir veya tüm modülleri tek dosyada birleştirebilirsiniz:</p>
+      <div class="excel-choice-grid" id="excelSecimListesi"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-white" onclick="closeModal('modal-excel-cikti')">Kapat</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: BELGELİ PERSONEL LİSTESİ -->
   <div class="modal" id="modal-belge-liste">
@@ -2137,13 +2196,202 @@
       db.p=yL; sync(); personelCiz(); closeModal('modal-excel-secim'); alert(mod==='sifirla'?`${ek} personel yüklendi!`:`${gn} güncellendi, ${ek} eklendi.`);
     }
 
+    function kategoriVerisiHazirla(anahtar) {
+      if (anahtar === 'personel') {
+        return {
+          sayfaAdi: 'Personel_Evrak',
+          dosyaAdi: 'ECE_TRAFO_Personel_Listesi.xlsx',
+          satirlar: db.p.map(x => ({
+            "T.C. No": x.tc || '',
+            "Ad Soyad": x.ad || '',
+            "Görevi": x.gorev || '',
+            "Telefon": x.tel || '',
+            "Durum": x.durum || 'Aktif',
+            "İşe Başlama": trTarih(x.ise_baslama),
+            "EK-2 Yapılış": trTarih(x.saglik_yapilis),
+            "EK-2 Bitiş": trTarih(x.saglik),
+            "Eğitim Yapılış": trTarih(x.egitim_yapilis),
+            "Eğitim Bitiş": trTarih(x.egitim),
+            "Klasör Yolu": x.evrak_yolu || ''
+          }))
+        };
+      }
+      if (anahtar === 'sertifika') {
+        return {
+          sayfaAdi: 'IlkYardim_MYK',
+          dosyaAdi: 'ECE_TRAFO_IlkYardim_MYK.xlsx',
+          satirlar: db.s.map(x => ({
+            "Personel": x.ad || '',
+            "Belge / MYK Türü": x.tur || '',
+            "Kurum / No": x.kurum || '',
+            "Vize / Bitiş Tarihi": trTarih(x.bitis),
+            "Durum": getStatus(x.bitis).text
+          }))
+        };
+      }
+      if (anahtar === 'kkd') {
+        return {
+          sayfaAdi: 'KKD_Zimmet',
+          dosyaAdi: 'ECE_TRAFO_KKD_Zimmet.xlsx',
+          satirlar: db.kkd.map(x => ({
+            "Personel": x.personel || '',
+            "Dönem": x.kategori === 'kis' ? 'Kışlık' : (x.kategori === 'yaz' ? 'Yazlık' : 'Özel'),
+            "Donanım": x.tur || '',
+            "Beden": x.beden || '-',
+            "Adet": Number(x.adet) || 1,
+            "Teslim Tarihi": trTarih(x.verilis),
+            "Yenileme Tarihi": trTarih(x.degisim),
+            "Açıklama": x.aciklama || ''
+          }))
+        };
+      }
+      if (anahtar === 'kurul') {
+        const liste = getKurulKayitlari().map(x => x.item);
+        return {
+          sayfaAdi: 'ISG_Kurulu',
+          dosyaAdi: 'ECE_TRAFO_ISG_Kurulu.xlsx',
+          satirlar: liste.map(x => ({
+            "Ad Soyad": x.ad || '',
+            "Kurul Görevi": x.gorev || '',
+            "Atama Tarihi": trTarih(x.tarih),
+            "Telefon": x.tel || ''
+          }))
+        };
+      }
+      if (anahtar === 'acil_ekip') {
+        const liste = getAcilEkipKayitlari().map(x => x.item);
+        return {
+          sayfaAdi: 'Acil_Durum_Ekipleri',
+          dosyaAdi: 'ECE_TRAFO_Acil_Durum_Ekipleri.xlsx',
+          satirlar: liste.map(x => ({
+            "Adı Soyadı": x.ad || '',
+            "Ekip": x.ekip || '',
+            "Ekip Görevi": x.gorev || '',
+            "İşyerindeki Görevi": x.isyeri_gorevi || '',
+            "Telefon": x.tel || ''
+          }))
+        };
+      }
+      if (anahtar === 'ekipman') {
+        return {
+          sayfaAdi: 'Periyodik_Kontroller',
+          dosyaAdi: 'ECE_TRAFO_Periyodik_Kontroller.xlsx',
+          satirlar: db.ekipman.map(x => ({
+            "Ekipman": x.ad || '',
+            "Kategori": x.kat || '',
+            "Seri No": x.seri || '',
+            "Son Kontrol": trTarih(x.son),
+            "Gelecek Kontrol": trTarih(x.gelecek),
+            "Durum": getStatus(x.gelecek).text,
+            "Kuruluş": x.kurum || ''
+          }))
+        };
+      }
+      if (anahtar === 'dof') {
+        return {
+          sayfaAdi: 'Saha_DOF',
+          dosyaAdi: 'ECE_TRAFO_Saha_DOF.xlsx',
+          satirlar: db.dof.map(x => ({
+            "Tarih": trTarih(x.tarih),
+            "Bölüm": x.bolum || '',
+            "Uygunsuzluk": x.tespit || '',
+            "Aksiyon": x.aksiyon || '',
+            "Sorumlu": x.sorumlu || '',
+            "Statü": x.statu || 'Açık'
+          }))
+        };
+      }
+      if (anahtar === 'izin') {
+        return {
+          sayfaAdi: 'Is_Izinleri',
+          dosyaAdi: 'ECE_TRAFO_Is_Izinleri.xlsx',
+          satirlar: db.izin.map(x => ({
+            "İzin No": x.no || '',
+            "Tür": x.tur || '',
+            "Alan": x.alan || '',
+            "Personel": x.personel || ''
+          }))
+        };
+      }
+      if (anahtar === 'plan') {
+        return {
+          sayfaAdi: 'Calisma_Plani',
+          dosyaAdi: 'ECE_TRAFO_Calisma_Plani.xlsx',
+          satirlar: db.plan.map(x => ({
+            "Tarih": trTarih(x.tarih),
+            "Konu": x.konu || '',
+            "Not": x.not || ''
+          }))
+        };
+      }
+      return {
+        sayfaAdi: 'Is_Kazalari',
+        dosyaAdi: 'ECE_TRAFO_Is_Kazalari.xlsx',
+        satirlar: db.k.map(x => ({
+          "Tarih": trTarih(x.tarih),
+          "Kazazede": x.ad || '',
+          "Tür": x.tur || 'İş Kazası',
+          "Bölüm / Açıklama": x.bolum || '',
+          "Kayıp Gün": Number(x.gun) || 0
+        }))
+      };
+    }
+
+    function tekKategoriExcelIndir(anahtar) {
+      const hazir = kategoriVerisiHazirla(anahtar);
+      if (!hazir.satirlar.length) {
+        return alert("Bu modülde dışa aktarılacak kayıt bulunmuyor.");
+      }
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(hazir.satirlar), hazir.sayfaAdi);
+      XLSX.writeFile(wb, hazir.dosyaAdi);
+      closeModal('modal-excel-cikti');
+    }
+
+    function excelSecimModalAc() {
+      const secenekler = [
+        { key: 'personel', ad: 'Personel Evrak Listesi', say: db.p.length, ikon: 'fa-users' },
+        { key: 'sertifika', ad: 'İlk Yardım & MYK Belgeleri', say: db.s.length, ikon: 'fa-award' },
+        { key: 'kkd', ad: 'KKD & Kıyafet Zimmet', say: db.kkd.length, ikon: 'fa-vest' },
+        { key: 'kurul', ad: 'İSG Kurulu Üyeleri', say: getKurulKayitlari().length, ikon: 'fa-people-group' },
+        { key: 'acil_ekip', ad: 'Acil Durum Ekipleri', say: getAcilEkipKayitlari().length, ikon: 'fa-fire-extinguisher' },
+        { key: 'ekipman', ad: 'Periyodik Kontroller', say: db.ekipman.length, ikon: 'fa-gears' },
+        { key: 'dof', ad: 'Saha Denetimi & DÖF', say: db.dof.length, ikon: 'fa-triangle-exclamation' },
+        { key: 'izin', ad: 'İş İzinleri (PTW)', say: db.izin.length, ikon: 'fa-file-signature' },
+        { key: 'plan', ad: 'Çalışma Planı', say: db.plan.length, ikon: 'fa-calendar-check' },
+        { key: 'kazalar', ad: 'İş Kazası & Olay Raporu', say: db.k.length, ikon: 'fa-kit-medical' }
+      ];
+      const kapsayici = document.getElementById('excelSecimListesi');
+      kapsayici.innerHTML = secenekler.map(s => `
+        <button type="button" class="excel-choice-card" onclick="tekKategoriExcelIndir('${s.key}')">
+          <div>
+            <div class="excel-choice-title"><i class="fa-solid ${s.ikon}" style="color:#107c41; margin-right:5px;"></i> ${s.ad}</div>
+            <div class="excel-choice-sub">${s.say} kayıt • Ayrı Excel dosyası</div>
+          </div>
+          <i class="fa-solid fa-download" style="color:#047857;"></i>
+        </button>
+      `).join('') + `
+        <button type="button" class="excel-choice-card full-span" onclick="excelIndir()">
+          <div>
+            <div class="excel-choice-title"><i class="fa-solid fa-layer-group" style="color:#0f766e; margin-right:5px;"></i> Tüm Modülleri Tek Excel Dosyasında İndir (Çok Sayfalı)</div>
+            <div class="excel-choice-sub">Kayıtlı tüm sekmeleri tek çalışma kitabında dışa aktarır</div>
+          </div>
+          <i class="fa-solid fa-file-export" style="color:#0f766e;"></i>
+        </button>
+      `;
+      openModal('modal-excel-cikti');
+    }
+
     function excelIndir() {
       const wb = XLSX.utils.book_new();
-      if(db.p.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.p.map(x=>({"T.C. No":x.tc||'',"Ad Soyad":x.ad||'',"Görevi":x.gorev||'',"İşe Başlama":trTarih(x.ise_baslama),"Eğitim Bitiş":trTarih(x.egitim),"Muayene Bitiş":trTarih(x.saglik)}))), "Personel");
-      if(db.s.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.s), "Belgeler");
-      if(db.kkd.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.kkd), "KKD");
-      if(db.k.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(db.k.map(x=>({"Tarih":trTarih(x.tarih),"Kazazede":x.ad||'',"Tür":x.tur||'İş Kazası',"Bölüm / Açıklama":x.bolum||'','Kayıp Gün':Number(x.gun)||0}))), "Is_Kazalari");
-      XLSX.writeFile(wb, "ECE_TRAFO_ISG.xlsx");
+      ['personel','sertifika','kkd','kurul','acil_ekip','ekipman','dof','izin','plan','kazalar'].forEach(k => {
+        const h = kategoriVerisiHazirla(k);
+        if (h.satirlar.length) {
+          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(h.satirlar), h.sayfaAdi);
+        }
+      });
+      XLSX.writeFile(wb, "ECE_TRAFO_ISG_TUM_RAPOR.xlsx");
+      closeModal('modal-excel-cikti');
     }
 
     function cizimlerinHepsiniYenile() { kazaTurleriListesiniDoldur(); mykListeleriniDoldur(); initSidebarState(); initGreeting(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); acilEkipCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
