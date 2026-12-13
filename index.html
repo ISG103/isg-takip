@@ -135,6 +135,8 @@
     .badge-warning { background:#fef3c7; color:var(--warning); }
     .badge-danger { background:#fee2e2; color:var(--danger); }
     .badge-info { background:#e0f2fe; color:#0369a1; }
+    .badge-purple { background:#f3e8ff; color:#7e22ce; }
+    .badge-orange { background:#ffedd5; color:#c2410c; }
     .badge-season-kis { background:#e0e7ff; color:#4338ca; }
     .badge-season-yaz { background:#ffedd5; color:#c2410c; }
     .badge-season-ozel { background:#fef3c7; color:#b45309; }
@@ -187,7 +189,7 @@
     .evrak-card-head { display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
     .evrak-card-title { display:flex; align-items:center; gap:7px; font-size:0.85rem; font-weight:700; color:#1e293b; }
     .opt-tag { font-size:0.64rem; background:#f1f5f9; color:#64748b; padding:2px 6px; border-radius:4px; }
-    .evrak-toggle-btn { width:22px; height:22px; border-radius:50%; border:1px solid #cbd5e1; display:flex; align-items:center; justify-content:center; color:#64748b; font-size:0.72rem; background:#f8fafc; }
+    .evrak-toggle-btn { width:22px; height:22px; border-radius:50%; border:1px solid #cbd5e1; display:flex; align-items:justify-content; justify-content:center; color:#64748b; font-size:0.72rem; background:#f8fafc; }
     .evrak-card-body { margin-top:10px; padding-top:10px; border-top:1px solid #f1f5f9; }
     .expiry-hint { font-size:0.72rem; color:#64748b; margin-bottom:8px; font-weight:600; }
     .expiry-hint.valid { color:var(--success); }
@@ -822,22 +824,18 @@
 
   <!-- MODAL: İŞ KAZASI EKLE / DÜZENLE -->
   <div class="modal" id="modal-kaza">
-    <div class="modal-content" style="max-width:500px;">
+    <div class="modal-content" style="max-width:520px;">
       <div class="modal-header"><h3 id="modalKazaBaslik">İş Kazası Kaydı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kaza')"></i></div>
       <input type="hidden" id="k_edit_index" value="-1">
       <div class="form-group"><label>Kaza Tarihi *</label><input type="date" id="k_tarih"></div>
       <div class="form-group"><label>Kazazede Ad Soyad *</label><input type="text" id="k_ad" list="personelListesiDatalist" placeholder="Ad Soyad"></div>
       <div class="form-group">
         <label>Olay / Kaza Türü *</label>
-        <input type="text" id="k_tur" list="kazaTurleriList" placeholder="İş Kazası, Ramak Kala, Meslek Hastalığı...">
-        <datalist id="kazaTurleriList">
-          <option value="İş Kazası">
-          <option value="Ramak Kala">
-          <option value="Meslek Hastalığı">
-          <option value="Uzuv Yaralanması">
-          <option value="Göz / Yüz Yaralanması">
-          <option value="Düşme / Burkulma">
-        </datalist>
+        <select id="k_tur_sec" onchange="kazaTuruSecimDegisti()"></select>
+      </div>
+      <div class="form-group hidden" id="k_ozel_tur_kutusu">
+        <label>Özel / Diğer Kaza Türü Yazın *</label>
+        <input type="text" id="k_ozel_tur" placeholder="Örn: Taşlama Diski Kırılması / Sac Kesilmesi">
       </div>
       <div class="form-group"><label>Bölüm / Açıklama</label><input type="text" id="k_bolum" placeholder="Örn: Trafo Kazanı İmalatı / Kaynak Hattı"></div>
       <div class="form-group"><label>Kayıp Gün</label><input type="number" id="k_gun" value="0" min="0"></div>
@@ -862,6 +860,102 @@
     const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
     const YONETICI_SIFRE = "1923";
     let isYoneticiAktif = false;
+
+    const KAZA_TURLERI_GRUPLU = [
+      {
+        grup: "Temel Olay Türleri",
+        items: [
+          "İş Kazası",
+          "Ramak Kala",
+          "Meslek Hastalığı"
+        ]
+      },
+      {
+        grup: "Mekanik & El Aleti Yaralanmaları",
+        items: [
+          "Kesik / Sıyrık / Batma",
+          "Ezilme / Sıkışma",
+          "Çarpma / Darbe",
+          "Burkulma / İncinme / Kas Zorlanması",
+          "Uzuv Yaralanması / Kopma"
+        ]
+      },
+      {
+        grup: "Kaynak, Isı, Elektrik & Kimyasal",
+        items: [
+          "Yanık (Kaynak / Çapak / Sıcak Yüzey)",
+          "Göz Yaralanması (Çapak / Ark / Kimyasal)",
+          "Elektrik Çarpması / Ark",
+          "Kimyasal / Gaz / Duman Maruziyeti"
+        ]
+      },
+      {
+        grup: "Yüksekte Çalışma & Kaldırma / Taşıma",
+        items: [
+          "Yüksekten Düşme",
+          "Aynı Seviyede Düşme / Takılma / Kayma",
+          "Malzeme / Yük Düşmesi",
+          "Forklift / Transpalet / Vinç İle İlgili Olay"
+        ]
+      },
+      {
+        grup: "Diğer",
+        items: [
+          "Özel / Diğer Tür"
+        ]
+      }
+    ];
+
+    function kazaTurleriListesiniDoldur() {
+      const sel = document.getElementById('k_tur_sec');
+      if (!sel) return;
+      let html = '';
+      KAZA_TURLERI_GRUPLU.forEach(grp => {
+        html += `<optgroup label="${grp.grup}">`;
+        grp.items.forEach(item => {
+          html += `<option value="${item}">${item}</option>`;
+        });
+        html += `</optgroup>`;
+      });
+      sel.innerHTML = html;
+    }
+
+    function kazaTuruSecimDegisti(ozelDeger = "") {
+      const sel = document.getElementById('k_tur_sec');
+      const kutu = document.getElementById('k_ozel_tur_kutusu');
+      const inp = document.getElementById('k_ozel_tur');
+      if (!sel || !kutu || !inp) return;
+      const isOzel = sel.value === "Özel / Diğer Tür";
+      kutu.classList.toggle('hidden', !isOzel);
+      if (!isOzel) {
+        inp.value = "";
+      } else if (ozelDeger) {
+        inp.value = ozelDeger;
+      }
+    }
+
+    function kazaTurunuFormaYukle(turDegeri) {
+      kazaTurleriListesiniDoldur();
+      const sel = document.getElementById('k_tur_sec');
+      const temizTur = (turDegeri || 'İş Kazası').trim();
+      const mevcutSecenek = Array.from(sel.options).find(opt => normalizeTr(opt.value) === normalizeTr(temizTur));
+      if (mevcutSecenek) {
+        sel.value = mevcutSecenek.value;
+        kazaTuruSecimDegisti();
+      } else {
+        sel.value = "Özel / Diğer Tür";
+        kazaTuruSecimDegisti(temizTur);
+      }
+    }
+
+    function getKazaRozetSinifi(tur) {
+      const s = normalizeTr(tur);
+      if (s.includes('ramak')) return 'badge-warning';
+      if (s.includes('yanik') || s.includes('yanık') || s.includes('elektrik') || s.includes('ark')) return 'badge-orange';
+      if (s.includes('kesik') || s.includes('ezilme') || s.includes('goz') || s.includes('göz') || s.includes('yuksek') || s.includes('yüksek')) return 'badge-danger';
+      if (s.includes('burkulma') || s.includes('carpma') || s.includes('çarpma') || s.includes('meslek')) return 'badge-purple';
+      return 'badge-danger';
+    }
 
     const TUM_MYK_LISTESI = [
       { grup: "İlk Yardım & Acil Durum", items: [
@@ -1068,7 +1162,7 @@
       else if (islem === 'excel_yukle') document.getElementById('excelYukleInput').click();
       else if (islem === 'kaza_excel_yukle') document.getElementById('kazaExcelInput').click();
       else if (islem === 'kazalari_temizle') {
-        if (confirm(`Mevcut ${db.k.length} adet kaza/olay kaydının tamamı silinsin mi? (Sonrasında kendi 45 adetlik Excel listenizi yükleyebilirsiniz.)`)) {
+        if (confirm(`Mevcut ${db.k.length} adet kaza/olay kaydının tamamı silinsin mi?`)) {
           db.k = [];
           sync();
           kazaCiz();
@@ -1113,11 +1207,11 @@
       else if (islem === 'dof_ac') openModal('modal-dof');
       else if (islem === 'izin_ac') openModal('modal-izin');
       else if (islem === 'kaza_bildir') {
-        document.getElementById('modalKazaBaslik').innerText = "Yeni İş Kazası Kaydı";
+        document.getElementById('modalKazaBaslik').innerText = "Yeni İş Kazası / Olay Kaydı";
         document.getElementById('k_edit_index').value = "-1";
         document.getElementById('k_tarih').value = new Date().toISOString().slice(0,10);
         document.getElementById('k_ad').value = '';
-        document.getElementById('k_tur').value = 'İş Kazası';
+        kazaTurunuFormaYukle('İş Kazası');
         document.getElementById('k_bolum').value = '';
         document.getElementById('k_gun').value = '0';
         openModal('modal-kaza');
@@ -1711,7 +1805,7 @@
       db.k.forEach(item => {
         const turRaw = (item.tur || 'İş Kazası').trim();
         const isRamak = normalizeTr(turRaw).includes('ramak');
-        const turEtiket = isRamak ? 'Ramak Kala' : (normalizeTr(turRaw) === 'is kazasi' || normalizeTr(turRaw) === 'iş kazası' ? 'İş Kazası' : turRaw);
+        const turEtiket = isRamak ? 'Ramak Kala' : turRaw;
         turSayaclari[turEtiket] = (turSayaclari[turEtiket] || 0) + 1;
 
         if (item.tarih) {
@@ -1779,7 +1873,7 @@
 
       const turEtiketleri = Object.keys(turSayaclari);
       const turDegerleri = Object.values(turSayaclari);
-      const renkPaleti = ['#dc2626', '#f59e0b', '#0d9488', '#2563eb', '#7c3aed', '#16a34a', '#475569'];
+      const renkPaleti = ['#dc2626', '#f59e0b', '#0d9488', '#2563eb', '#7c3aed', '#ea580c', '#16a34a', '#475569'];
 
       if (kazaTurChartInstance) kazaTurChartInstance.destroy();
       kazaTurChartInstance = new Chart(cTur.getContext('2d'), {
@@ -1892,7 +1986,7 @@
         toplamKayipGun += gun;
         if (q && !(normalizeTr(x.ad).includes(q) || normalizeTr(x.tur).includes(q) || normalizeTr(x.bolum).includes(q))) return;
         gosterilen++;
-        const turRozet = isRamak ? 'badge-warning' : 'badge-danger';
+        const turRozet = getKazaRozetSinifi(x.tur);
         t.innerHTML += `<tr>
           <td><strong>${trTarih(x.tarih)}</strong></td>
           <td><strong>${x.ad || '-'}</strong></td>
@@ -1916,7 +2010,7 @@
       document.getElementById('k_edit_index').value = idx;
       document.getElementById('k_tarih').value = x.tarih || '';
       document.getElementById('k_ad').value = x.ad || '';
-      document.getElementById('k_tur').value = x.tur || 'İş Kazası';
+      kazaTurunuFormaYukle(x.tur || 'İş Kazası');
       document.getElementById('k_bolum').value = x.bolum || '';
       document.getElementById('k_gun').value = Number(x.gun) || 0;
       openModal('modal-kaza');
@@ -1926,7 +2020,9 @@
       const idx = parseInt(document.getElementById('k_edit_index').value);
       const tarih = document.getElementById('k_tarih').value;
       const ad = document.getElementById('k_ad').value.trim();
-      const tur = document.getElementById('k_tur').value.trim() || 'İş Kazası';
+      const seciliTur = document.getElementById('k_tur_sec')?.value || 'İş Kazası';
+      const ozelTur = document.getElementById('k_ozel_tur')?.value.trim() || '';
+      const tur = seciliTur === "Özel / Diğer Tür" ? (ozelTur || 'Diğer Olay') : seciliTur;
       const bolum = document.getElementById('k_bolum').value.trim();
       const gun = parseInt(document.getElementById('k_gun').value, 10) || 0;
       if (!ad) return alert("Kazazede adı soyadı girin.");
@@ -1943,9 +2039,9 @@
         {
           "Tarih (GG.AA.YYYY)": "15.11.2026",
           "Kazazede": "Örnek Personel",
-          "Tür": "İş Kazası",
-          "Bölüm / Açıklama": "Trafo Kazanı İmalatı - El Yaralanması",
-          "Kayıp Gün": 3
+          "Tür": "Kesik / Sıyrık / Batma",
+          "Bölüm / Açıklama": "Trafo Kazanı İmalatı - Sac Kesimi",
+          "Kayıp Gün": 2
         },
         {
           "Tarih (GG.AA.YYYY)": "28.11.2026",
@@ -1992,7 +2088,7 @@
                 normalizeTr(m.tur) === normalizeTr(tur)
               );
               if (ayniVarMi) {
-                atlanmasi = ++atlanan;
+                atlanan++;
               } else {
                 db.k.push({ tarih: kayitTarih, ad: kayitAd, tur, bolum, gun });
                 eklenen++;
@@ -2050,7 +2146,7 @@
       XLSX.writeFile(wb, "ECE_TRAFO_ISG.xlsx");
     }
 
-    function cizimlerinHepsiniYenile() { mykListeleriniDoldur(); initSidebarState(); initGreeting(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); acilEkipCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
+    function cizimlerinHepsiniYenile() { kazaTurleriListesiniDoldur(); mykListeleriniDoldur(); initSidebarState(); initGreeting(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); acilEkipCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
     cizimlerinHepsiniYenile();
     buluttanYukle();
   </script>
