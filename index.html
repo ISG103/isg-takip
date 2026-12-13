@@ -22,20 +22,127 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: var(--bg-main); color: var(--slate-800); display: flex; min-height: 100vh; }
 
-    /* SIDEBAR */
-    .sidebar { width: 250px; background: var(--slate-900); color: #fff; display: flex; flex-direction: column; transition: width 0.25s ease; flex-shrink: 0; }
-    .sidebar.collapsed { width: 70px; }
-    .sidebar.collapsed .nav-text, .sidebar.collapsed .brand-text { display: none; }
-    .brand-box { padding: 18px 16px; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-title { font-weight: 800; font-size: 0.98rem; color: #5eead4; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 0.7rem; color: #94a3b8; }
-    .nav-list { padding: 10px 8px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
-    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #cbd5e1; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.18s; }
-    .nav-item:hover { background: #1e293b; color: #fff; }
-    .nav-item.active { background: var(--teal-primary); color: #fff; box-shadow: 0 2px 8px rgba(15,118,110,0.4); }
-    .nav-item i { width: 18px; text-align: center; font-size: 0.95rem; }
-    .sidebar-footer { padding: 12px; border-top: 1px solid #1e293b; }
-    .btn-toggle-side { width: 100%; background: #1e293b; color: #cbd5e1; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    /* SOL PANEL (ESKİ DÜZEN) */
+    .sidebar {
+      width: 256px;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.22s ease;
+      flex-shrink: 0;
+      border-right: 1px solid #1e293b;
+    }
+    .sidebar.collapsed {
+      width: 72px;
+    }
+    .brand-box {
+      height: 64px;
+      padding: 0 16px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .sidebar.collapsed .brand-box {
+      justify-content: center;
+      padding: 0 8px;
+    }
+    .sidebar.collapsed .brand-text,
+    .sidebar.collapsed .nav-text {
+      display: none;
+    }
+    .brand-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #5eead4;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .nav-list {
+      padding: 12px 10px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+    .sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding: 11px 0;
+      gap: 0;
+    }
+    .nav-item:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    .nav-item.active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .nav-item i {
+      width: 20px;
+      text-align: center;
+      font-size: 0.96rem;
+      flex-shrink: 0;
+    }
+    .sidebar-footer {
+      padding: 10px;
+      border-top: 1px solid #1e293b;
+      background: #0b1120;
+    }
+    .btn-toggle-side {
+      width: 100%;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 9px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .btn-toggle-side:hover {
+      background: #334155;
+    }
 
     /* MAIN AREA */
     .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -181,31 +288,32 @@
 </head>
 <body>
 
-  <!-- SIDEBAR -->
+  <!-- SOL PANEL -->
   <aside class="sidebar" id="mainSidebar">
     <div class="brand-box">
+      <div class="brand-logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
       <div class="brand-text">
-        <div class="brand-title"><i class="fa-solid fa-shield-halved"></i> ECE TRAFO İSG</div>
+        <div class="brand-title">ECE TRAFO İSG</div>
         <div class="brand-sub">ECE EGE YAPI A.Ş.</div>
       </div>
     </div>
     <nav class="nav-list">
-      <div class="nav-item active" onclick="switchNav('genel', this)"><i class="fa-solid fa-gauge-high"></i><span class="nav-text">Genel Bakış</span></div>
-      <div class="nav-item" onclick="switchNav('personel', this)"><i class="fa-solid fa-users"></i><span class="nav-text">Personel & Evraklar</span></div>
-      <div class="nav-item" onclick="switchNav('sertifika', this)"><i class="fa-solid fa-award"></i><span class="nav-text">İlk Yardım & MYK</span></div>
-      <div class="nav-item" onclick="switchNav('kkd', this)"><i class="fa-solid fa-vest"></i><span class="nav-text">KKD & Zimmet</span></div>
-      <div class="nav-item" onclick="switchNav('kurul', this)"><i class="fa-solid fa-people-group"></i><span class="nav-text">İSG Kurulu</span></div>
-      <div class="nav-item" onclick="switchNav('acil_ekip', this)"><i class="fa-solid fa-fire-extinguisher"></i><span class="nav-text">Acil Durum Ekipleri</span></div>
-      <div class="nav-item" onclick="switchNav('ekipman', this)"><i class="fa-solid fa-gears"></i><span class="nav-text">Periyodik Kontroller</span></div>
-      <div class="nav-item" onclick="switchNav('dof', this)"><i class="fa-solid fa-triangle-exclamation"></i><span class="nav-text">Saha Denetimi & DÖF</span></div>
-      <div class="nav-item" onclick="switchNav('izin', this)"><i class="fa-solid fa-file-signature"></i><span class="nav-text">İş İzinleri (PTW)</span></div>
-      <div class="nav-item" onclick="switchNav('kazalar', this)"><i class="fa-solid fa-kit-medical"></i><span class="nav-text">İş Kazası & Ramak Kala</span></div>
-      <div class="nav-item" onclick="switchNav('plan', this)"><i class="fa-solid fa-calendar-check"></i><span class="nav-text">Çalışma Planı</span></div>
-      <div class="nav-item" onclick="switchNav('istatistik', this)"><i class="fa-solid fa-chart-line"></i><span class="nav-text">İSG İstatistikleri</span></div>
-      <div class="nav-item" onclick="switchNav('siniflar', this)"><i class="fa-solid fa-layer-group"></i><span class="nav-text">İSG Sınıfları</span></div>
+      <div class="nav-item active" title="Genel Bakış" onclick="switchNav('genel', this)"><i class="fa-solid fa-gauge-high"></i><span class="nav-text">Genel Bakış</span></div>
+      <div class="nav-item" title="Personel & Evraklar" onclick="switchNav('personel', this)"><i class="fa-solid fa-users"></i><span class="nav-text">Personel & Evraklar</span></div>
+      <div class="nav-item" title="İlk Yardım & MYK" onclick="switchNav('sertifika', this)"><i class="fa-solid fa-award"></i><span class="nav-text">İlk Yardım & MYK</span></div>
+      <div class="nav-item" title="KKD & Zimmet" onclick="switchNav('kkd', this)"><i class="fa-solid fa-vest"></i><span class="nav-text">KKD & Zimmet</span></div>
+      <div class="nav-item" title="İSG Kurulu" onclick="switchNav('kurul', this)"><i class="fa-solid fa-people-group"></i><span class="nav-text">İSG Kurulu</span></div>
+      <div class="nav-item" title="Acil Durum Ekipleri" onclick="switchNav('acil_ekip', this)"><i class="fa-solid fa-fire-extinguisher"></i><span class="nav-text">Acil Durum Ekipleri</span></div>
+      <div class="nav-item" title="Periyodik Kontroller" onclick="switchNav('ekipman', this)"><i class="fa-solid fa-gears"></i><span class="nav-text">Periyodik Kontroller</span></div>
+      <div class="nav-item" title="Saha Denetimi & DÖF" onclick="switchNav('dof', this)"><i class="fa-solid fa-triangle-exclamation"></i><span class="nav-text">Saha Denetimi & DÖF</span></div>
+      <div class="nav-item" title="İş İzinleri (PTW)" onclick="switchNav('izin', this)"><i class="fa-solid fa-file-signature"></i><span class="nav-text">İş İzinleri (PTW)</span></div>
+      <div class="nav-item" title="İş Kazası & Ramak Kala" onclick="switchNav('kazalar', this)"><i class="fa-solid fa-kit-medical"></i><span class="nav-text">İş Kazası & Ramak Kala</span></div>
+      <div class="nav-item" title="Çalışma Planı" onclick="switchNav('plan', this)"><i class="fa-solid fa-calendar-check"></i><span class="nav-text">Çalışma Planı</span></div>
+      <div class="nav-item" title="İSG İstatistikleri" onclick="switchNav('istatistik', this)"><i class="fa-solid fa-chart-line"></i><span class="nav-text">İSG İstatistikleri</span></div>
+      <div class="nav-item" title="İSG Sınıfları" onclick="switchNav('siniflar', this)"><i class="fa-solid fa-layer-group"></i><span class="nav-text">İSG Sınıfları</span></div>
     </nav>
     <div class="sidebar-footer">
-      <button class="btn-toggle-side" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i><span class="nav-text" id="toggleBtnLabel">Menüyü Gizle</span></button>
+      <button class="btn-toggle-side" id="btnToggleSide" onclick="toggleSidebar()"><i class="fa-solid fa-angles-left" id="toggleSideIcon"></i><span class="nav-text" id="toggleBtnLabel">Menüyü Daralt</span></button>
     </div>
   </aside>
 
@@ -903,18 +1011,27 @@
     function openModal(id) { document.getElementById(id).classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-    function toggleSidebar() {
-      const aside = document.getElementById('mainSidebar'), lbl = document.getElementById('toggleBtnLabel');
-      aside.classList.toggle('collapsed');
+    function guncelleSidebarButon() {
+      const aside = document.getElementById('mainSidebar');
+      const lbl = document.getElementById('toggleBtnLabel');
+      const icn = document.getElementById('toggleSideIcon');
       const isClosed = aside.classList.contains('collapsed');
-      if (lbl) lbl.innerText = isClosed ? 'Menüyü Aç' : 'Menüyü Gizle';
-      localStorage.setItem('isg_sidebar_collapsed', isClosed ? '1' : '0');
+      if (lbl) lbl.innerText = isClosed ? 'Menüyü Aç' : 'Menüyü Daralt';
+      if (icn) icn.className = isClosed ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
+    }
+
+    function toggleSidebar() {
+      const aside = document.getElementById('mainSidebar');
+      aside.classList.toggle('collapsed');
+      localStorage.setItem('isg_sidebar_collapsed', aside.classList.contains('collapsed') ? '1' : '0');
+      guncelleSidebarButon();
     }
 
     function initSidebarState() {
-      const aside = document.getElementById('mainSidebar'), lbl = document.getElementById('toggleBtnLabel');
-      if (localStorage.getItem('isg_sidebar_collapsed') === '1') { aside.classList.add('collapsed'); if(lbl) lbl.innerText = 'Menüyü Aç'; }
-      else { aside.classList.remove('collapsed'); if(lbl) lbl.innerText = 'Menüyü Gizle'; }
+      const aside = document.getElementById('mainSidebar');
+      if (localStorage.getItem('isg_sidebar_collapsed') === '1') aside.classList.add('collapsed');
+      else aside.classList.remove('collapsed');
+      guncelleSidebarButon();
     }
 
     function initGreeting() {
@@ -1187,16 +1304,6 @@
       evrakTarihGuncelle();
     }
     function setPersonelFilter(f) { aktifPersonelFiltre = f; ['all','expired','valid'].forEach(k => document.getElementById('flt_p_'+k).classList.toggle('active', k===f)); personelCiz(); }
-    function filtrelenmisPersonelListesi() {
-      const q = normalizeTr(document.getElementById('p_ara')?.value);
-      return db.p.filter(p => {
-        if (!(normalizeTr(p.ad).includes(q) || normalizeTr(p.tc).includes(q) || normalizeTr(p.gorev).includes(q))) return false;
-        const e = getStatus(p.egitim), s = getStatus(p.saglik);
-        if (aktifPersonelFiltre==='expired' && (e.diff>30 && s.diff>30)) return false;
-        if (aktifPersonelFiltre==='valid' && (e.diff<=30 || s.diff<=30)) return false;
-        return true;
-      });
-    }
     function personelCiz() {
       const q = normalizeTr(document.getElementById('p_ara').value), tb = document.getElementById('personelTablo'); tb.innerHTML = '';
       db.p.forEach((p, idx) => {
@@ -1311,12 +1418,10 @@
       if(idx>=0&&idx<db.s.length) db.s[idx]=kayit; else db.s.push(kayit);
       sync(); sertifikaCiz(); personelCiz(); closeModal('modal-sertifika');
     }
-    function filtrelenmisSertifikaListesi() { const q=normalizeTr(document.getElementById('s_ara')?.value); return db.s.filter(s=>!q||normalizeTr(s.ad).includes(q)||normalizeTr(s.tur).includes(q)||normalizeTr(s.kurum).includes(q)); }
     function sertifikaCiz() {
       const q=normalizeTr(document.getElementById('s_ara')?.value), t=document.getElementById('sertifikaTablo'); t.innerHTML='';
       db.s.forEach((s,i)=>{ if(q&&!(normalizeTr(s.ad).includes(q)||normalizeTr(s.tur).includes(q)||normalizeTr(s.kurum).includes(q))) return; const d=getStatus(s.bitis); t.innerHTML+=`<tr><td><strong>${s.ad}</strong></td><td>${getCertBadgeHtml(s.tur)}</td><td>${s.kurum||'-'}</td><td><strong>${trTarih(s.bitis)}</strong></td><td><span class="badge ${d.cls}">${d.text}</span></td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('sertifika_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'s',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; });
     }
-    function filtrelenmisKkdListesi() { const q=normalizeTr(document.getElementById('kkd_ara')?.value); return db.kkd.filter(k=>!q||normalizeTr(k.personel).includes(q)||normalizeTr(k.tur).includes(q)||normalizeTr(k.aciklama).includes(q)); }
     function kkdCiz() { const q=normalizeTr(document.getElementById('kkd_ara')?.value), t=document.getElementById('kkdTablo'); t.innerHTML=''; db.kkd.forEach((k,i)=>{ if(normalizeTr(k.personel).includes(q)||normalizeTr(k.tur).includes(q)||normalizeTr(k.aciklama).includes(q)){ const d=getStatus(k.degisim); t.innerHTML+=`<tr><td><strong>${k.personel}</strong></td><td><span class="badge ${k.kategori==='kis'?'badge-season-kis':(k.kategori==='yaz'?'badge-season-yaz':'badge-season-ozel')}">${k.kategori==='kis'?'Kışlık':(k.kategori==='yaz'?'Yazlık':'Özel')}</span></td><td><strong>${k.tur}</strong></td><td>${k.beden||'-'} (${k.adet||1})</td><td>${trTarih(k.verilis)}</td><td><strong>${trTarih(k.degisim)}</strong></td><td><span class="badge ${d.cls}">${d.text}</span></td><td>${k.aciklama||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'kkd',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; } }); }
 
     function isAcilEkipGorevi(item) {
@@ -1348,7 +1453,6 @@
     }
 
     function ekipmanTarihHesapla() { const s=document.getElementById('eq_son').value; if(s){ let d=new Date(s); d.setFullYear(d.getFullYear()+1); document.getElementById('eq_gelecek').value=d.toISOString().slice(0,10); } }
-    function filtrelenmisEkipmanListesi() { const q=normalizeTr(document.getElementById('ekipman_ara')?.value); return db.ekipman.filter(eq=>normalizeTr(eq.ad).includes(q)||normalizeTr(eq.kat).includes(q)); }
     function ekipmanCiz() { const q=normalizeTr(document.getElementById('ekipman_ara')?.value), t=document.getElementById('ekipmanTablo'); t.innerHTML=''; db.ekipman.forEach((eq,i)=>{ if(normalizeTr(eq.ad).includes(q)||normalizeTr(eq.kat).includes(q)){ const st=getStatus(eq.gelecek); t.innerHTML+=`<tr><td><strong>${eq.ad}</strong></td><td>${eq.kat}</td><td>${eq.seri||'-'}</td><td>${trTarih(eq.son)}</td><td><strong>${trTarih(eq.gelecek)}</strong></td><td><span class="badge ${st.cls}">${st.text}</span></td><td>${eq.kurum||'-'}</td><td style="text-align:center;"><button class="btn-action-edit" onclick="guvenliGorev('ekipman_duzenle',${i})"><i class="fa-solid fa-pen"></i></button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'ekipman',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; } }); }
     function ekipmanDuzenleByIndex(idx) { const eq=db.ekipman[idx]; if(!eq) return; document.getElementById('modalEkipmanBaslik').innerText="Ekipman Düzenle"; document.getElementById('eq_edit_index').value=idx; document.getElementById('eq_ad').value=eq.ad||''; document.getElementById('eq_kat').value=eq.kat||''; document.getElementById('eq_seri').value=eq.seri||''; document.getElementById('eq_son').value=eq.son||''; document.getElementById('eq_gelecek').value=eq.gelecek||''; document.getElementById('eq_kurum').value=eq.kurum||''; openModal('modal-ekipman'); }
     function ekipmanEkle() { const idx=parseInt(document.getElementById('eq_edit_index').value), a=document.getElementById('eq_ad').value.trim(); if(!a) return alert("Ekipman adı girin."); const k={ad:a,kat:document.getElementById('eq_kat').value,seri:document.getElementById('eq_seri').value.trim(),son:document.getElementById('eq_son').value,gelecek:document.getElementById('eq_gelecek').value,kurum:document.getElementById('eq_kurum').value.trim()}; if(idx>=0&&idx<db.ekipman.length) db.ekipman[idx]=k; else db.ekipman.push(k); sync(); ekipmanCiz(); closeModal('modal-ekipman'); }
@@ -1376,16 +1480,6 @@
 
     /* İŞ KAZALARI / RAMAK KALA + GRAFİKLER */
     function setKazaFilter(f) { aktifKazaFiltre = f; ['all','is','ramak'].forEach(k => document.getElementById('flt_k_'+k)?.classList.toggle('active', k===f)); kazaCiz(); }
-    function filtrelenmisKazaListesi() {
-      const q = normalizeTr(document.getElementById('k_ara')?.value);
-      return db.k.filter(x => {
-        const isRamak = normalizeTr(x.tur).includes('ramak');
-        if (aktifKazaFiltre === 'is' && isRamak) return false;
-        if (aktifKazaFiltre === 'ramak' && !isRamak) return false;
-        if (q && !(normalizeTr(x.ad).includes(q) || normalizeTr(x.tur).includes(q) || normalizeTr(x.bolum).includes(q))) return false;
-        return true;
-      });
-    }
 
     function kazaOzetKartlariniGuncelle() {
       let toplamOlay = db.k.length, isKazasiSayisi = 0, ramakKalaSayisi = 0, toplamGun = 0;
