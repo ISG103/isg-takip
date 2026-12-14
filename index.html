@@ -38,19 +38,27 @@
     }
     .brand-box {
       height: 64px;
-      padding: 0 16px;
+      padding: 0 12px 0 14px;
       border-bottom: 1px solid #1e293b;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       overflow: hidden;
       white-space: nowrap;
     }
     .sidebar.collapsed .brand-box {
       justify-content: center;
       padding: 0 8px;
+      gap: 0;
     }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sidebar.collapsed .brand-left,
     .sidebar.collapsed .brand-text,
     .sidebar.collapsed .nav-text {
       display: none;
@@ -119,25 +127,20 @@
       font-size: 0.96rem;
       flex-shrink: 0;
     }
-    .sidebar-footer {
-      padding: 10px;
-      border-top: 1px solid #1e293b;
-      background: #0b1120;
-    }
     .btn-toggle-side {
-      width: 100%;
       background: #1e293b;
       color: #e2e8f0;
       border: 1px solid #334155;
-      padding: 9px 10px;
+      width: 34px;
+      height: 34px;
       border-radius: 7px;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      flex-shrink: 0;
       white-space: nowrap;
     }
     .btn-toggle-side:hover {
@@ -291,11 +294,14 @@
   <!-- SOL PANEL (AÇILIR KAPANIR) -->
   <aside class="sidebar" id="mainSidebar">
     <div class="brand-box">
-      <div class="brand-logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
-      <div class="brand-text">
-        <div class="brand-title">ECE TRAFO İSG</div>
-        <div class="brand-sub">ECE EGE YAPI A.Ş.</div>
+      <div class="brand-left">
+        <div class="brand-logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="brand-text">
+          <div class="brand-title">ECE TRAFO İSG</div>
+          <div class="brand-sub">ECE EGE YAPI A.Ş.</div>
+        </div>
       </div>
+      <button class="btn-toggle-side" id="btnToggleSide" title="Menüyü Daralt / Genişlet" onclick="toggleSidebar()"><i class="fa-solid fa-angles-left" id="toggleSideIcon"></i></button>
     </div>
     <nav class="nav-list">
       <div class="nav-item active" title="Genel Bakış" onclick="switchNav('genel', this)"><i class="fa-solid fa-gauge-high"></i><span class="nav-text">Genel Bakış</span></div>
@@ -312,9 +318,6 @@
       <div class="nav-item" title="İSG İstatistikleri" onclick="switchNav('istatistik', this)"><i class="fa-solid fa-chart-line"></i><span class="nav-text">İSG İstatistikleri</span></div>
       <div class="nav-item" title="İSG Sınıfları" onclick="switchNav('siniflar', this)"><i class="fa-solid fa-layer-group"></i><span class="nav-text">İSG Sınıfları</span></div>
     </nav>
-    <div class="sidebar-footer">
-      <button class="btn-toggle-side" id="btnToggleSide" onclick="toggleSidebar()"><i class="fa-solid fa-angles-left" id="toggleSideIcon"></i><span class="nav-text" id="toggleBtnLabel">Menüyü Daralt</span></button>
-    </div>
   </aside>
 
   <!-- MAIN WRAP -->
@@ -1128,11 +1131,11 @@
 
     function guncelleSidebarButon() {
       const aside = document.getElementById('mainSidebar');
-      const lbl = document.getElementById('toggleBtnLabel');
       const icn = document.getElementById('toggleSideIcon');
+      const btn = document.getElementById('btnToggleSide');
       const isClosed = aside.classList.contains('collapsed');
-      if (lbl) lbl.innerText = isClosed ? 'Menüyü Aç' : 'Menüyü Daralt';
       if (icn) icn.className = isClosed ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
+      if (btn) btn.title = isClosed ? 'Menüyü Genişlet' : 'Menüyü Daralt';
     }
 
     function toggleSidebar() {
