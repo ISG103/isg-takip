@@ -935,7 +935,7 @@
 
       <div class="modal-footer">
         <button type="button" class="btn-white" onclick="closeModal('modal-kaza')">Vazgeç</button>
-        <button type="button" class="btn-teal" onclick="kazaEkle()">Kaydet</button>
+        <button type="button" class="btn-teal" id="btnKazaKaydet" onclick="kazaEkle()">Kaydet</button>
       </div>
     </div>
   </div>
@@ -997,68 +997,83 @@
       return new Promise((resolve) => {
         if (idbInstance) return resolve(idbInstance);
         if (!('indexedDB' in window)) return resolve(null);
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const d = e.target.result;
-          if (!d.objectStoreNames.contains(IDB_STORE)) {
-            d.createObjectStore(IDB_STORE, { keyPath: 'id' });
-          }
-        };
-        req.onsuccess = (e) => { idbInstance = e.target.result; resolve(idbInstance); };
-        req.onerror = () => resolve(null);
-      });
-    }
-
-    async function medyaIdbKaydet(id, kayit) {
-      const d = await medyaIdbAc();
-      if (!d) return false;
-      return new Promise((resolve) => {
-        const tx = d.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).put({ id: String(id), name: kayit.name, type: kayit.type, blob: kayit.blob });
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => resolve(false);
-      });
-    }
-
-    async function medyaIdbSil(id) {
-      const d = await medyaIdbAc();
-      if (!d) return;
-      return new Promise((resolve) => {
-        const tx = d.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).delete(String(id));
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => resolve();
-      });
-    }
-
-    async function medyaIdbTemizle() {
-      const d = await medyaIdbAc();
-      if (!d) return;
-      return new Promise((resolve) => {
-        const tx = d.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).clear();
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => resolve();
-      });
-    }
-
-    async function medyaIdbYukleHepsi() {
-      const d = await medyaIdbAc();
-      if (!d) return;
-      return new Promise((resolve) => {
-        const tx = d.transaction(IDB_STORE, 'readonly');
-        const req = tx.objectStore(IDB_STORE).getAll();
-        req.onsuccess = () => {
-          const rows = req.result || [];
-          rows.forEach((r) => {
-            if (r && r.blob) {
-              const url = URL.createObjectURL(r.blob);
-              kazaMedyaBellek.set(String(r.id), { name: r.name, type: r.type, blob: r.blob, url });
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const d = e.target.result;
+            if (!d.objectStoreNames.contains(IDB_STORE)) {
+              d.createObjectStore(IDB_STORE, { keyPath: 'id' });
             }
-          });
-          resolve();
-        };
-        req.onerror = () => resolve();
+          };
+          req.onsuccess = (e) => { idbInstance = e.target.result; resolve(idbInstance); };
+          req.onerror = () => resolve(null);
+        } catch (_) { resolve(null); }
+      });
+    }
+
+    function medyaIdbKaydet(id, kayit) {
+      return new Promise(async (resolve) => {
+        const d = await medyaIdbAc();
+        if (!d) return resolve(false);
+        try {
+          const tx = d.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          store.put({ id: String(id), name: kayit.name, type: kayit.type, blob: kayit.blob });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+          tx.onabort = () => resolve(false);
+        } catch (_) { resolve(false); }
+      });
+    }
+
+    function medyaIdbSil(id) {
+      return new Promise(async (resolve) => {
+        const d = await medyaIdbAc();
+        if (!d) return resolve(false);
+        try {
+          const tx = d.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(String(id));
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) { resolve(false); }
+      });
+    }
+
+    function medyaIdbTemizle() {
+      return new Promise(async (resolve) => {
+        const d = await medyaIdbAc();
+        if (!d) return resolve(false);
+        try {
+          const tx = d.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) { resolve(false); }
+      });
+    }
+
+    function medyaIdbYukleHepsi() {
+      return new Promise(async (resolve) => {
+        const d = await medyaIdbAc();
+        if (!d) return resolve(false);
+        try {
+          const tx = d.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => {
+            const rows = req.result || [];
+            rows.forEach((r) => {
+              if (r && r.blob) {
+                const key = String(r.id);
+                const eski = kazaMedyaBellek.get(key);
+                if (eski?.url?.startsWith('blob:')) URL.revokeObjectURL(eski.url);
+                const url = URL.createObjectURL(r.blob);
+                kazaMedyaBellek.set(key, { name: r.name, type: r.type, blob: r.blob, url });
+              }
+            });
+            resolve(true);
+          };
+          req.onerror = () => resolve(false);
+        } catch (_) { resolve(false); }
       });
     }
 
@@ -1213,6 +1228,7 @@
             if (data.record.ayar) db.ayar = data.record.ayar;
             for(let k in db) localStorage.setItem('isg_'+k, JSON.stringify(db[k]));
             updateCloudStatus('success', 'Bulut Canlı');
+            await medyaIdbYukleHepsi();
             cizimlerinHepsiniYenile();
           }
         } else updateCloudStatus('error', 'Bulut Okunamadı');
@@ -1242,11 +1258,12 @@
     function kazaMedyaSecildi(ev) {
       const file = ev.target.files?.[0];
       if (!file) return;
-      const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|webm|avi|mkv)$/i.test(file.name);
-      const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp)$/i.test(file.name);
+      const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|webm|avi|mkv|m4v|3gp)$/i.test(file.name);
+      const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(file.name);
       if (!isVideo && !isImage) { ev.target.value = ''; return alert("Lütfen fotoğraf veya video dosyası seçin."); }
       if (geciciKazaMedya.url && geciciKazaMedya.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaMedya.url);
-      geciciKazaMedya = { name: file.name, type: isVideo ? 'video' : 'image', blob: file, url: URL.createObjectURL(file) };
+      const kaliciBlob = new Blob([file], { type: file.type || (isVideo ? 'video/mp4' : 'image/jpeg') });
+      geciciKazaMedya = { name: file.name, type: isVideo ? 'video' : 'image', blob: kaliciBlob, url: URL.createObjectURL(kaliciBlob) };
       kazaMedyaOnizlemeGuncelle();
       ev.target.value = '';
     }
@@ -1658,42 +1675,58 @@
     }
 
     async function kazaEkle() {
-      const idx = parseInt(document.getElementById('k_edit_index').value), ad = document.getElementById('k_ad').value.trim();
-      if (!ad) return alert("İlgili kişi veya saha adı girin.");
-      const seciliTur = document.getElementById('k_tur_sec')?.value || 'İş Kazası';
-      const tur = seciliTur === "Özel / Diğer Tür" ? (document.getElementById('k_ozel_tur')?.value.trim() || 'Diğer Olay') : seciliTur;
-      const mevcutKayit = (idx >= 0 && idx < db.k.length) ? db.k[idx] : null;
-      const medyaId = geciciKazaMedya.name ? (mevcutKayit?.medyaId || `kaza_${Date.now()}_${Math.random().toString(36).slice(2,7)}`) : '';
+      const btn = document.getElementById('btnKazaKaydet');
+      if (btn) btn.disabled = true;
+      try {
+        const idx = parseInt(document.getElementById('k_edit_index').value), ad = document.getElementById('k_ad').value.trim();
+        if (!ad) { alert("İlgili kişi veya saha adı girin."); return; }
+        const seciliTur = document.getElementById('k_tur_sec')?.value || 'İş Kazası';
+        const tur = seciliTur === "Özel / Diğer Tür" ? (document.getElementById('k_ozel_tur')?.value.trim() || 'Diğer Olay') : seciliTur;
+        const mevcutKayit = (idx >= 0 && idx < db.k.length) ? db.k[idx] : null;
+        const mevcutBellek = mevcutKayit?.medyaId ? kazaMedyaBellek.get(mevcutKayit.medyaId) : null;
+        const hasMedia = Boolean(geciciKazaMedya.name || geciciKazaMedya.blob || mevcutBellek?.blob);
+        const medyaId = hasMedia ? (mevcutKayit?.medyaId || `kaza_${Date.now()}_${Math.random().toString(36).slice(2,7)}`) : '';
+        const finalAd = geciciKazaMedya.name || mevcutBellek?.name || '';
+        const finalTip = geciciKazaMedya.name ? geciciKazaMedya.type : (mevcutBellek?.type || 'image');
 
-      const kayit = {
-        tarih: document.getElementById('k_tarih').value || new Date().toISOString().slice(0,10),
-        ad, tur, bolum: document.getElementById('k_bolum').value.trim(),
-        gun: parseInt(document.getElementById('k_gun').value, 10) || 0,
-        medyaId,
-        medyaAd: geciciKazaMedya.name || '',
-        medyaTip: geciciKazaMedya.name ? geciciKazaMedya.type : ''
-      };
-
-      if (idx >= 0 && idx < db.k.length) db.k[idx] = kayit; else db.k.push(kayit);
-
-      if (geciciKazaMedya.name && medyaId) {
-        const mevcutBellek = kazaMedyaBellek.get(medyaId);
-        const blobToSave = geciciKazaMedya.blob || mevcutBellek?.blob || null;
-        if (blobToSave) {
-          await medyaIdbKaydet(medyaId, { name: geciciKazaMedya.name, type: geciciKazaMedya.type, blob: blobToSave });
-          const objUrl = geciciKazaMedya.url || URL.createObjectURL(blobToSave);
-          kazaMedyaBellek.set(medyaId, { name: geciciKazaMedya.name, type: geciciKazaMedya.type, blob: blobToSave, url: objUrl });
+        if (hasMedia && medyaId) {
+          const blobToSave = geciciKazaMedya.blob || mevcutBellek?.blob || null;
+          if (blobToSave) {
+            const kaydedildi = await medyaIdbKaydet(medyaId, { name: finalAd, type: finalTip, blob: blobToSave });
+            if (!kaydedildi) {
+              alert("Tarayıcı disk depolamasına medya yazılamadı. Gizli sekme veya depolama kotasını kontrol edin.");
+              return;
+            }
+            const objUrl = URL.createObjectURL(blobToSave);
+            if (geciciKazaMedya.url?.startsWith('blob:')) URL.revokeObjectURL(geciciKazaMedya.url);
+            kazaMedyaBellek.set(medyaId, { name: finalAd, type: finalTip, blob: blobToSave, url: objUrl });
+          }
+        } else if (mevcutKayit?.medyaId) {
+          await medyaIdbSil(mevcutKayit.medyaId);
+          const silBellek = kazaMedyaBellek.get(mevcutKayit.medyaId);
+          if (silBellek?.url?.startsWith('blob:')) URL.revokeObjectURL(silBellek.url);
+          kazaMedyaBellek.delete(mevcutKayit.medyaId);
         }
-      } else if (mevcutKayit?.medyaId) {
-        await medyaIdbSil(mevcutKayit.medyaId);
-        kazaMedyaBellek.delete(mevcutKayit.medyaId);
-      }
 
-      geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
-      document.getElementById('k_edit_index').value = "-1";
-      await sync();
-      kazaCiz();
-      closeModal('modal-kaza');
+        const kayit = {
+          tarih: document.getElementById('k_tarih').value || new Date().toISOString().slice(0,10),
+          ad, tur, bolum: document.getElementById('k_bolum').value.trim(),
+          gun: parseInt(document.getElementById('k_gun').value, 10) || 0,
+          medyaId,
+          medyaAd: hasMedia ? finalAd : '',
+          medyaTip: hasMedia ? finalTip : ''
+        };
+
+        if (idx >= 0 && idx < db.k.length) db.k[idx] = kayit; else db.k.push(kayit);
+
+        geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
+        document.getElementById('k_edit_index').value = "-1";
+        await sync();
+        kazaCiz();
+        closeModal('modal-kaza');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     function kazaSablonuIndir() {
