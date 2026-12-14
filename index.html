@@ -506,7 +506,7 @@
         </div>
       </section>
 
-      <!-- 7. PERİYODİK EKİPMAN KONTROLLERİ -->
+      <!-- 7. PERİYODİK EKİPMAN KONTROLLERİ (TARANMIŞ EVRAK DESTEKLİ) -->
       <section id="sec-ekipman" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -514,11 +514,11 @@
             <button class="btn-teal" onclick="guvenliGorev('yeni_ekipman')"><i class="fa-solid fa-plus"></i> Ekipman Ekle</button>
           </div>
           <div class="filter-bar">
-            <input type="text" class="filter-input" id="ekipman_ara" placeholder="Ekipman veya kategori ara..." onkeyup="ekipmanCiz()">
+            <input type="text" class="filter-input" id="ekipman_ara" placeholder="Ekipman, kategori veya kuruluş ara..." onkeyup="ekipmanCiz()">
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Ekipman</th><th>Kategori</th><th>Seri No</th><th>Son Kontrol</th><th>Gelecek Kontrol</th><th>Durum</th><th>Kuruluş</th><th style="text-align:center;">İşlem</th></tr></thead>
+              <thead><tr><th>Ekipman</th><th>Kategori</th><th>Seri No</th><th>Son Kontrol</th><th>Gelecek Kontrol</th><th>Durum</th><th>Kuruluş</th><th>Taranmış Evrak</th><th style="text-align:center;">İşlem</th></tr></thead>
               <tbody id="ekipmanTablo"></tbody>
             </table>
           </div>
@@ -659,16 +659,17 @@
     </main>
   </div>
 
-  <!-- MODAL: MEDYA İZLEME (FOTOĞRAF & VİDEO ÖNİZLEME) -->
+  <!-- MODAL: MEDYA & PERİYODİK EVRAK İZLEME -->
   <div class="modal" id="modal-medya-izle">
-    <div class="modal-content" style="max-width:640px;">
+    <div class="modal-content" style="max-width:740px;">
       <div class="modal-header">
-        <h3 id="medyaIzleBaslik">Olay Kanıtı</h3>
+        <h3 id="medyaIzleBaslik">Olay / Evrak Kanıtı</h3>
         <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-medya-izle')"></i>
       </div>
       <div id="medyaIzleBilgi" style="font-size:0.8rem; color:#475569; margin-bottom:10px; font-weight:600;"></div>
       <div id="medyaIzleKapsayici" style="background:#0f172a; border-radius:8px; padding:12px; text-align:center;"></div>
       <div class="modal-footer">
+        <a id="medyaIndirLink" class="btn-white hidden" download style="text-decoration:none;"><i class="fa-solid fa-download"></i> Dosyayı İndir</a>
         <button type="button" class="btn-teal" onclick="closeModal('modal-medya-izle')">Kapat</button>
       </div>
     </div>
@@ -889,20 +890,34 @@
     </div>
   </div>
 
-  <!-- MODAL: EKİPMAN -->
+  <!-- MODAL: EKİPMAN (TARANMIŞ EVRAK DOSYASI DESTEKLİ) -->
   <div class="modal" id="modal-ekipman">
-    <div class="modal-content" style="max-width:480px;">
+    <div class="modal-content" style="max-width:520px;">
       <div class="modal-header"><h3 id="modalEkipmanBaslik">Periyodik Ekipman Kontrolü</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-ekipman')"></i></div>
       <input type="hidden" id="eq_edit_index" value="-1">
-      <div class="form-group"><label>Ekipman Adı *</label><input type="text" id="eq_ad"></div>
+      <div class="form-group"><label>Ekipman Adı *</label><input type="text" id="eq_ad" placeholder="Örn: Tavan Vinci"></div>
       <div class="form-group"><label>Kategori</label><select id="eq_kat"><option>Kaldırma & İletme (Vinç / Forklift)</option><option>Basınçlı Kaplar (Kompresör / Tank)</option><option>Elektrik Topraklama & Paratoner</option><option>Yangın Söndürme Tesisatı</option></select></div>
-      <div class="form-group"><label>Seri No</label><input type="text" id="eq_seri"></div>
+      <div class="form-group"><label>Seri No / Kapasite</label><input type="text" id="eq_seri" placeholder="Örn: 5 Ton / Seri No"></div>
       <div class="form-grid-2">
         <div class="form-group"><label>Son Kontrol</label><input type="date" id="eq_son" onchange="ekipmanTarihHesapla()"></div>
         <div class="form-group"><label>Gelecek Kontrol</label><input type="date" id="eq_gelecek"></div>
       </div>
-      <div class="form-group"><label>Kuruluş</label><input type="text" id="eq_kurum"></div>
-      <div class="modal-footer"><button class="btn-teal" onclick="ekipmanEkle()">Kaydet</button></div>
+      <div class="form-group"><label>Kontrol Kuruluşu</label><input type="text" id="eq_kurum" placeholder="Örn: Oğuzmak"></div>
+      <div class="form-group">
+        <label>Taranmış Periyodik Kontrol Evrakı (PDF / Fotoğraf)</label>
+        <div class="media-upload-box">
+          <input type="file" id="eq_evrak_input" accept="application/pdf,image/*" style="display:none;" onchange="ekipmanEvrakSecildi(event)">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn-white" onclick="document.getElementById('eq_evrak_input').click()"><i class="fa-solid fa-file-pdf" style="color:#dc2626;"></i> Taranmış Evrak Seç</button>
+            <button type="button" class="btn-danger-soft" onclick="ekipmanEvrakTemizle()"><i class="fa-solid fa-trash"></i> Kaldır</button>
+            <span id="eq_evrak_adi" style="font-size:0.75rem; font-weight:700; color:#047857;">Dosya seçilmedi</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-white" onclick="closeModal('modal-ekipman')">Vazgeç</button>
+        <button type="button" class="btn-teal" id="btnEkipmanKaydet" onclick="ekipmanEkle()">Kaydet</button>
+      </div>
     </div>
   </div>
 
@@ -986,12 +1001,13 @@
       ayar: JSON.parse(localStorage.getItem('isg_ayar')) || { sinif:'tehlikeli', egitimYil:2, saglikYil:3, baslik:'Tehlikeli' }
     };
 
-    /* KALICI MEDYA DEPOSU (IndexedDB) */
+    /* KALICI MEDYA & PERİYODİK EVRAK DEPOSU (IndexedDB) */
     const IDB_NAME = 'ECE_TRAFO_ISG_MEDYA_DB';
     const IDB_STORE = 'kaza_medya';
     let idbInstance = null;
     const kazaMedyaBellek = new Map();
     let geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
+    let geciciEkipmanEvrak = { name: '', type: '', blob: null, url: '' };
 
     function medyaIdbAc() {
       return new Promise((resolve) => {
@@ -1080,6 +1096,11 @@
     function getKazaMedyaKey(item, fallbackIdx) {
       if (item && item.medyaId) return String(item.medyaId);
       return `idx_${fallbackIdx}`;
+    }
+
+    function getEkipmanEvrakKey(item, fallbackIdx) {
+      if (item && item.evrakId) return String(item.evrakId);
+      return `eq_idx_${fallbackIdx}`;
     }
 
     let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', aktifKazaFiltre = 'all', yuklenecekGeciciExcelRows = [];
@@ -1173,7 +1194,19 @@
       else if (islem === 'kurul_duzenle') kurulDuzenleByIndex(p);
       else if (islem === 'yeni_acil_ekip') { document.getElementById('modalAcilEkipBaslik').innerText = "Acil Durum Ekibi Üyesi"; document.getElementById('ae_edit_index').value = "-1"; acilEkipGrubuSec('Söndürme Ekibi'); document.getElementById('ae_ad').value = ''; acilEkipGoreviSec('EKİP ÜYESİ'); document.getElementById('ae_isyeri_gorevi').value = ''; document.getElementById('ae_tel').value = ''; openModal('modal-acil-ekip'); }
       else if (islem === 'acil_ekip_duzenle') acilEkipDuzenleByIndex(p);
-      else if (islem === 'yeni_ekipman') { document.getElementById('modalEkipmanBaslik').innerText = "Periyodik Ekipman Kontrolü"; document.getElementById('eq_edit_index').value = "-1"; document.getElementById('eq_ad').value = ''; document.getElementById('eq_seri').value = ''; document.getElementById('eq_son').value = ''; document.getElementById('eq_gelecek').value = ''; document.getElementById('eq_kurum').value = ''; openModal('modal-ekipman'); }
+      else if (islem === 'yeni_ekipman') {
+        document.getElementById('modalEkipmanBaslik').innerText = "Periyodik Ekipman Kontrolü";
+        document.getElementById('eq_edit_index').value = "-1";
+        document.getElementById('eq_ad').value = 'Tavan Vinci';
+        document.getElementById('eq_kat').value = 'Kaldırma & İletme (Vinç / Forklift)';
+        document.getElementById('eq_seri').value = '';
+        document.getElementById('eq_son').value = '2026-11-11';
+        document.getElementById('eq_gelecek').value = '2027-11-11';
+        document.getElementById('eq_kurum').value = 'Oğuzmak';
+        geciciEkipmanEvrak = { name: '', type: '', blob: null, url: '' };
+        ekipmanEvrakEtiketGuncelle();
+        openModal('modal-ekipman');
+      }
       else if (islem === 'ekipman_duzenle') ekipmanDuzenleByIndex(p);
       else if (islem === 'yeni_plan') { document.getElementById('pl_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-plan'); }
       else if (islem === 'dof_ac') openModal('modal-dof');
@@ -1245,7 +1278,29 @@
       } catch (e) { updateCloudStatus('error', 'İnternet Yok'); }
     }
 
-    /* MEDYA (FOTOĞRAF & VİDEO - KALICI INDEXEDDB) */
+    /* MEDYA & PERİYODİK EVRAK İZLEME */
+    function medyaIzlePencereyiAc({ baslik, bilgi, url, tip, ad }) {
+      document.getElementById('medyaIzleBaslik').innerHTML = `<i class="fa-solid ${tip === 'video' ? 'fa-video' : (tip === 'pdf' ? 'fa-file-pdf' : 'fa-image')}"></i> ${baslik}`;
+      document.getElementById('medyaIzleBilgi').innerText = bilgi;
+      const kap = document.getElementById('medyaIzleKapsayici');
+      const indLink = document.getElementById('medyaIndirLink');
+      if (!url) {
+        kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;">Bu tarayıcıda <strong>"${ad || 'Evrak'}"</strong> dosyası bulunamadı. Düzenle butonundan dosyayı seçerek kalıcı kaydedebilirsiniz.</div>`;
+        indLink.classList.add('hidden');
+      } else if (tip === 'pdf') {
+        kap.innerHTML = `<iframe src="${url}" style="width:100%;height:460px;border:none;border-radius:6px;background:#fff;"></iframe>`;
+        indLink.href = url; indLink.download = ad || 'periyodik_evrak.pdf'; indLink.classList.remove('hidden');
+      } else if (tip === 'video') {
+        kap.innerHTML = `<video src="${url}" controls autoplay playsinline style="max-width:100%;max-height:420px;border-radius:6px;"></video>`;
+        indLink.href = url; indLink.download = ad || 'olay_video.mp4'; indLink.classList.remove('hidden');
+      } else {
+        kap.innerHTML = `<img src="${url}" alt="${ad}" style="max-width:100%;max-height:420px;border-radius:6px;">`;
+        indLink.href = url; indLink.download = ad || 'evrak_gorsel.jpg'; indLink.classList.remove('hidden');
+      }
+      openModal('modal-medya-izle');
+    }
+
+    /* KAZA MEDYA */
     function kazaMedyaOnizlemeGuncelle() {
       const kutu = document.getElementById('k_medya_onizleme'), adiEl = document.getElementById('k_medya_adi');
       if (!kutu || !adiEl) return;
@@ -1279,13 +1334,50 @@
       const mKey = getKazaMedyaKey(item, idx);
       const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${idx}`);
       const url = bellek?.url || item.medyaUrl || '', tip = bellek?.type || item.medyaTip || 'image', ad = bellek?.name || item.medyaAd || 'Kanıt';
-      document.getElementById('medyaIzleBaslik').innerHTML = `<i class="fa-solid ${tip === 'video' ? 'fa-video' : 'fa-image'}"></i> ${item.tur || 'Olay'} — ${item.ad || ''}`;
-      document.getElementById('medyaIzleBilgi').innerText = `Tarih: ${trTarih(item.tarih)} • Bölüm: ${item.bolum || '-'} • Dosya: ${ad}`;
-      const kap = document.getElementById('medyaIzleKapsayici');
-      if (!url) kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;">Bu tarayıcıda <strong>"${ad}"</strong> dosyası bulunamadı. Düzenle butonundan dosyayı seçerek kalıcı kaydedebilirsiniz.</div>`;
-      else if (tip === 'video') kap.innerHTML = `<video src="${url}" controls autoplay playsinline style="max-width:100%;max-height:420px;border-radius:6px;"></video>`;
-      else kap.innerHTML = `<img src="${url}" alt="${ad}" style="max-width:100%;max-height:420px;border-radius:6px;">`;
-      openModal('modal-medya-izle');
+      medyaIzlePencereyiAc({
+        baslik: `${item.tur || 'Olay'} — ${item.ad || ''}`,
+        bilgi: `Tarih: ${trTarih(item.tarih)} • Bölüm: ${item.bolum || '-'} • Dosya: ${ad}`,
+        url, tip, ad
+      });
+    }
+
+    /* EKİPMAN TARANMIŞ EVRAK */
+    function ekipmanEvrakEtiketGuncelle() {
+      const el = document.getElementById('eq_evrak_adi');
+      if (!el) return;
+      if (!geciciEkipmanEvrak.name) { el.innerText = 'Dosya seçilmedi'; return; }
+      el.innerHTML = `<i class="fa-solid ${geciciEkipmanEvrak.type === 'pdf' ? 'fa-file-pdf' : 'fa-image'}"></i> ${geciciEkipmanEvrak.name}`;
+    }
+
+    function ekipmanEvrakSecildi(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(file.name);
+      if (!isPdf && !isImage) { ev.target.value = ''; return alert("Lütfen taranmış PDF veya fotoğraf dosyası seçin."); }
+      if (geciciEkipmanEvrak.url && geciciEkipmanEvrak.url.startsWith('blob:')) URL.revokeObjectURL(geciciEkipmanEvrak.url);
+      const kaliciBlob = new Blob([file], { type: file.type || (isPdf ? 'application/pdf' : 'image/jpeg') });
+      geciciEkipmanEvrak = { name: file.name, type: isPdf ? 'pdf' : 'image', blob: kaliciBlob, url: URL.createObjectURL(kaliciBlob) };
+      ekipmanEvrakEtiketGuncelle();
+      ev.target.value = '';
+    }
+
+    function ekipmanEvrakTemizle() {
+      if (geciciEkipmanEvrak.url && geciciEkipmanEvrak.url.startsWith('blob:')) URL.revokeObjectURL(geciciEkipmanEvrak.url);
+      geciciEkipmanEvrak = { name: '', type: '', blob: null, url: '' };
+      ekipmanEvrakEtiketGuncelle();
+    }
+
+    function ekipmanEvrakIzle(idx) {
+      const eq = db.ekipman[idx]; if (!eq) return;
+      const eKey = getEkipmanEvrakKey(eq, idx);
+      const bellek = kazaMedyaBellek.get(eKey) || kazaMedyaBellek.get(`eq_idx_${idx}`);
+      const url = bellek?.url || '', tip = bellek?.type || eq.evrakTip || 'pdf', ad = bellek?.name || eq.evrakAd || 'Periyodik Evrak';
+      medyaIzlePencereyiAc({
+        baslik: `${eq.ad || 'Ekipman'} — Periyodik Kontrol Evrakı`,
+        bilgi: `Kuruluş: ${eq.kurum || '-'} • Son Kontrol: ${trTarih(eq.son)} • Dosya: ${ad}`,
+        url, tip, ad
+      });
     }
 
     /* KAZA & MYK LİSTELERİ */
@@ -1558,9 +1650,86 @@
     }
 
     function ekipmanTarihHesapla() { const s=document.getElementById('eq_son').value; if(s){ let d=new Date(s); d.setFullYear(d.getFullYear()+1); document.getElementById('eq_gelecek').value=d.toISOString().slice(0,10); } }
-    function ekipmanCiz() { const q=normalizeTr(document.getElementById('ekipman_ara')?.value), t=document.getElementById('ekipmanTablo'); t.innerHTML=''; db.ekipman.forEach((eq,i)=>{ if(normalizeTr(eq.ad).includes(q)||normalizeTr(eq.kat).includes(q)){ const st=getStatus(eq.gelecek); t.innerHTML+=`<tr><td><strong>${eq.ad}</strong></td><td>${eq.kat}</td><td>${eq.seri||'-'}</td><td>${trTarih(eq.son)}</td><td><strong>${trTarih(eq.gelecek)}</strong></td><td><span class="badge ${st.cls}">${st.text}</span></td><td>${eq.kurum||'-'}</td><td style="text-align:center;"><button class="btn-action-edit" onclick="guvenliGorev('ekipman_duzenle',${i})"><i class="fa-solid fa-pen"></i></button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'ekipman',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; } }); }
-    function ekipmanDuzenleByIndex(idx) { const eq=db.ekipman[idx]; if(!eq) return; document.getElementById('modalEkipmanBaslik').innerText="Ekipman Düzenle"; document.getElementById('eq_edit_index').value=idx; document.getElementById('eq_ad').value=eq.ad||''; document.getElementById('eq_kat').value=eq.kat||''; document.getElementById('eq_seri').value=eq.seri||''; document.getElementById('eq_son').value=eq.son||''; document.getElementById('eq_gelecek').value=eq.gelecek||''; document.getElementById('eq_kurum').value=eq.kurum||''; openModal('modal-ekipman'); }
-    function ekipmanEkle() { const idx=parseInt(document.getElementById('eq_edit_index').value), a=document.getElementById('eq_ad').value.trim(); if(!a) return alert("Ekipman adı girin."); const k={ad:a,kat:document.getElementById('eq_kat').value,seri:document.getElementById('eq_seri').value.trim(),son:document.getElementById('eq_son').value,gelecek:document.getElementById('eq_gelecek').value,kurum:document.getElementById('eq_kurum').value.trim()}; if(idx>=0&&idx<db.ekipman.length) db.ekipman[idx]=k; else db.ekipman.push(k); sync(); ekipmanCiz(); closeModal('modal-ekipman'); }
+    function ekipmanCiz() {
+      const q=normalizeTr(document.getElementById('ekipman_ara')?.value), t=document.getElementById('ekipmanTablo');
+      if(!t) return; t.innerHTML='';
+      db.ekipman.forEach((eq,i)=>{
+        if(q && !(normalizeTr(eq.ad).includes(q)||normalizeTr(eq.kat).includes(q)||normalizeTr(eq.kurum).includes(q))) return;
+        const st=getStatus(eq.gelecek);
+        const eKey=getEkipmanEvrakKey(eq,i);
+        const bellek=kazaMedyaBellek.get(eKey)||kazaMedyaBellek.get(`eq_idx_${i}`);
+        const evrakAd=bellek?.name||eq.evrakAd||'';
+        const evrakTip=bellek?.type||eq.evrakTip||'pdf';
+        const evrakHtml=evrakAd ? `<button type="button" class="btn-media-view" onclick="ekipmanEvrakIzle(${i})" title="${evrakAd}"><i class="fa-solid ${evrakTip==='pdf'?'fa-file-pdf':'fa-image'}"></i> Evrak</button>` : `<span style="color:#94a3b8;">-</span>`;
+        t.innerHTML+=`<tr><td><strong>${eq.ad}</strong></td><td>${eq.kat}</td><td>${eq.seri||'-'}</td><td>${trTarih(eq.son)}</td><td><strong>${trTarih(eq.gelecek)}</strong></td><td><span class="badge ${st.cls}">${st.text}</span></td><td>${eq.kurum||'-'}</td><td>${evrakHtml}</td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('ekipman_duzenle',${i})"><i class="fa-solid fa-pen"></i></button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'ekipman',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+      });
+    }
+    function ekipmanDuzenleByIndex(idx) {
+      const eq=db.ekipman[idx]; if(!eq) return;
+      document.getElementById('modalEkipmanBaslik').innerText="Ekipman Düzenle";
+      document.getElementById('eq_edit_index').value=idx;
+      document.getElementById('eq_ad').value=eq.ad||'';
+      document.getElementById('eq_kat').value=eq.kat||'';
+      document.getElementById('eq_seri').value=eq.seri||'';
+      document.getElementById('eq_son').value=eq.son||'';
+      document.getElementById('eq_gelecek').value=eq.gelecek||'';
+      document.getElementById('eq_kurum').value=eq.kurum||'';
+      const eKey=getEkipmanEvrakKey(eq,idx);
+      const bellek=kazaMedyaBellek.get(eKey)||kazaMedyaBellek.get(`eq_idx_${idx}`);
+      geciciEkipmanEvrak = bellek ? { ...bellek } : { name: eq.evrakAd||'', type: eq.evrakTip||'pdf', blob: null, url: '' };
+      ekipmanEvrakEtiketGuncelle();
+      openModal('modal-ekipman');
+    }
+    async function ekipmanEkle() {
+      const btn=document.getElementById('btnEkipmanKaydet');
+      if(btn) btn.disabled=true;
+      try {
+        const idx=parseInt(document.getElementById('eq_edit_index').value), a=document.getElementById('eq_ad').value.trim();
+        if(!a){ alert("Ekipman adı girin."); return; }
+        const mevcutKayit=(idx>=0&&idx<db.ekipman.length)?db.ekipman[idx]:null;
+        const mevcutBellek=mevcutKayit?.evrakId?kazaMedyaBellek.get(mevcutKayit.evrakId):null;
+        const hasEvrak=Boolean(geciciEkipmanEvrak.name||geciciEkipmanEvrak.blob||mevcutBellek?.blob);
+        const evrakId=hasEvrak?(mevcutKayit?.evrakId||`eq_${Date.now()}_${Math.random().toString(36).slice(2,7)}`):'';
+        const finalAd=geciciEkipmanEvrak.name||mevcutBellek?.name||'';
+        const finalTip=geciciEkipmanEvrak.name?geciciEkipmanEvrak.type:(mevcutBellek?.type||'pdf');
+
+        if (hasEvrak && evrakId) {
+          const blobToSave = geciciEkipmanEvrak.blob || mevcutBellek?.blob || null;
+          if (blobToSave) {
+            const kaydedildi = await medyaIdbKaydet(evrakId, { name: finalAd, type: finalTip, blob: blobToSave });
+            if (!kaydedildi) { alert("Tarayıcı disk depolamasına evrak yazılamadı."); return; }
+            const objUrl = URL.createObjectURL(blobToSave);
+            if (geciciEkipmanEvrak.url?.startsWith('blob:')) URL.revokeObjectURL(geciciEkipmanEvrak.url);
+            kazaMedyaBellek.set(evrakId, { name: finalAd, type: finalTip, blob: blobToSave, url: objUrl });
+          }
+        } else if (mevcutKayit?.evrakId) {
+          await medyaIdbSil(mevcutKayit.evrakId);
+          const silBellek = kazaMedyaBellek.get(mevcutKayit.evrakId);
+          if (silBellek?.url?.startsWith('blob:')) URL.revokeObjectURL(silBellek.url);
+          kazaMedyaBellek.delete(mevcutKayit.evrakId);
+        }
+
+        const k={
+          ad:a,
+          kat:document.getElementById('eq_kat').value,
+          seri:document.getElementById('eq_seri').value.trim(),
+          son:document.getElementById('eq_son').value,
+          gelecek:document.getElementById('eq_gelecek').value,
+          kurum:document.getElementById('eq_kurum').value.trim(),
+          evrakId: hasEvrak ? evrakId : '',
+          evrakAd: hasEvrak ? finalAd : '',
+          evrakTip: hasEvrak ? finalTip : ''
+        };
+        if(idx>=0&&idx<db.ekipman.length) db.ekipman[idx]=k; else db.ekipman.push(k);
+        geciciEkipmanEvrak = { name:'', type:'', blob:null, url:'' };
+        document.getElementById('eq_edit_index').value="-1";
+        await sync();
+        ekipmanCiz();
+        closeModal('modal-ekipman');
+      } finally {
+        if(btn) btn.disabled=false;
+      }
+    }
 
     function planCiz() { const t=document.getElementById('planTablo'); t.innerHTML=''; db.plan.forEach((p,i)=>{ t.innerHTML+=`<tr><td><strong>${trTarih(p.tarih)}</strong></td><td>${p.konu}</td><td>${p.not||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'plan',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; }); }
     function planEkle() { const k=document.getElementById('pl_konu').value.trim(); if(!k) return; db.plan.push({tarih:document.getElementById('pl_tarih').value,konu:k,not:document.getElementById('pl_not').value.trim()}); sync(); planCiz(); closeModal('modal-plan'); }
@@ -1769,6 +1938,14 @@
           kazaMedyaBellek.delete(mKey);
           kazaMedyaBellek.delete(`idx_${idx}`);
           if (silinen?.medyaId) await medyaIdbSil(silinen.medyaId);
+        } else if (kat==='ekipman') {
+          const silinenEq = db.ekipman[idx];
+          const eKey = getEkipmanEvrakKey(silinenEq, idx);
+          const bellek = kazaMedyaBellek.get(eKey) || kazaMedyaBellek.get(`eq_idx_${idx}`);
+          if (bellek?.url?.startsWith('blob:')) URL.revokeObjectURL(bellek.url);
+          kazaMedyaBellek.delete(eKey);
+          kazaMedyaBellek.delete(`eq_idx_${idx}`);
+          if (silinenEq?.evrakId) await medyaIdbSil(silinenEq.evrakId);
         }
         db[kat].splice(idx,1);
         sync();
@@ -1809,7 +1986,7 @@
       if (anahtar === 'kkd') return { sayfaAdi: 'KKD', dosyaAdi: 'ECE_TRAFO_KKD.xlsx', satirlar: (ozelListe||db.kkd).map(x => ({ "Personel": x.personel||'', "Donanım": x.tur||'', "Beden": x.beden||'-', "Adet": x.adet||1, "Teslim": trTarih(x.verilis), "Yenileme": trTarih(x.degisim) })) };
       if (anahtar === 'kurul') return { sayfaAdi: 'ISG_Kurulu', dosyaAdi: 'ECE_TRAFO_ISG_Kurulu.xlsx', satirlar: (ozelListe||getKurulKayitlari().map(x=>x.item)).map(x => ({ "Ad Soyad": x.ad||'', "Görev": x.gorev||'', "Tarih": trTarih(x.tarih), "Tel": x.tel||'' })) };
       if (anahtar === 'acil_ekip') return { sayfaAdi: 'Acil_Ekipler', dosyaAdi: 'ECE_TRAFO_Acil_Ekipler.xlsx', satirlar: (ozelListe||getAcilEkipKayitlari().map(x=>x.item)).map(x => ({ "Ad Soyad": x.ad||'', "Ekip": x.ekip||'', "Görev": x.gorev||'', "Tel": x.tel||'' })) };
-      if (anahtar === 'ekipman') return { sayfaAdi: 'Ekipman', dosyaAdi: 'ECE_TRAFO_Ekipman.xlsx', satirlar: (ozelListe||db.ekipman).map(x => ({ "Ekipman": x.ad||'', "Kategori": x.kat||'', "Son Kontrol": trTarih(x.son), "Gelecek Kontrol": trTarih(x.gelecek) })) };
+      if (anahtar === 'ekipman') return { sayfaAdi: 'Ekipman', dosyaAdi: 'ECE_TRAFO_Ekipman.xlsx', satirlar: (ozelListe||db.ekipman).map(x => ({ "Ekipman": x.ad||'', "Kategori": x.kat||'', "Kuruluş": x.kurum||'', "Son Kontrol": trTarih(x.son), "Gelecek Kontrol": trTarih(x.gelecek), "Taranmış Evrak": x.evrakAd||'-' })) };
       if (anahtar === 'dof') return { sayfaAdi: 'DOF', dosyaAdi: 'ECE_TRAFO_DOF.xlsx', satirlar: (ozelListe||db.dof).map(x => ({ "Tarih": trTarih(x.tarih), "Bölüm": x.bolum||'', "Tespit": x.tespit||'', "Statü": x.statu||'' })) };
       if (anahtar === 'izin') return { sayfaAdi: 'Is_Izinleri', dosyaAdi: 'ECE_TRAFO_Is_Izinleri.xlsx', satirlar: (ozelListe||db.izin).map(x => ({ "İzin No": x.no||'', "Tür": x.tur||'', "Alan": x.alan||'', "Personel": x.personel||'' })) };
       if (anahtar === 'plan') return { sayfaAdi: 'Plan', dosyaAdi: 'ECE_TRAFO_Plan.xlsx', satirlar: (ozelListe||db.plan).map(x => ({ "Tarih": trTarih(x.tarih), "Konu": x.konu||'', "Not": x.not||'' })) };
@@ -1829,7 +2006,7 @@
 
     function cizimlerinHepsiniYenile() { kazaTurleriListesiniDoldur(); mykListeleriniDoldur(); initSidebarState(); initGreeting(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); acilEkipCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
     cizimlerinHepsiniYenile();
-    medyaIdbYukleHepsi().then(() => kazaCiz());
+    medyaIdbYukleHepsi().then(() => { ekipmanCiz(); kazaCiz(); });
     buluttanYukle();
   </script>
 </body>
