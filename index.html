@@ -33,9 +33,7 @@
       flex-shrink: 0;
       border-right: 1px solid #1e293b;
     }
-    .sidebar.collapsed {
-      width: 72px;
-    }
+    .sidebar.collapsed { width: 72px; }
     .brand-box {
       height: 64px;
       padding: 0 12px 0 14px;
@@ -47,105 +45,36 @@
       overflow: hidden;
       white-space: nowrap;
     }
-    .sidebar.collapsed .brand-box {
-      justify-content: center;
-      padding: 0 8px;
-      gap: 0;
-    }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .sidebar.collapsed .brand-box { justify-content: center; padding: 0 8px; gap: 0; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .sidebar.collapsed .brand-left,
     .sidebar.collapsed .brand-text,
-    .sidebar.collapsed .nav-text {
-      display: none;
-    }
+    .sidebar.collapsed .nav-text { display: none; }
     .brand-logo-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: rgba(20, 184, 166, 0.16);
-      color: #5eead4;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(20, 184, 166, 0.16); color: #5eead4;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; flex-shrink: 0;
     }
-    .brand-title {
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: #5eead4;
-      letter-spacing: 0.3px;
-      line-height: 1.15;
-    }
-    .brand-sub {
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
-    .nav-list {
-      padding: 12px 10px;
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .brand-title { font-weight: 800; font-size: 0.96rem; color: #5eead4; letter-spacing: 0.3px; line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
+    .nav-list { padding: 12px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
     .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: #cbd5e1;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: background 0.16s ease, color 0.16s ease;
-      white-space: nowrap;
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border-radius: 8px; color: #cbd5e1; cursor: pointer; font-size: 0.85rem;
+      font-weight: 600; transition: background 0.16s ease, color 0.16s ease; white-space: nowrap;
     }
-    .sidebar.collapsed .nav-item {
-      justify-content: center;
-      padding: 11px 0;
-      gap: 0;
-    }
-    .nav-item:hover {
-      background: #1e293b;
-      color: #ffffff;
-    }
-    .nav-item.active {
-      background: #0f766e;
-      color: #ffffff;
-    }
-    .nav-item i {
-      width: 20px;
-      text-align: center;
-      font-size: 0.96rem;
-      flex-shrink: 0;
-    }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 11px 0; gap: 0; }
+    .nav-item:hover { background: #1e293b; color: #ffffff; }
+    .nav-item.active { background: #0f766e; color: #ffffff; }
+    .nav-item i { width: 20px; text-align: center; font-size: 0.96rem; flex-shrink: 0; }
     .btn-toggle-side {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      white-space: nowrap;
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      width: 34px; height: 34px; border-radius: 7px; cursor: pointer;
+      font-size: 0.82rem; font-weight: 700; display: inline-flex;
+      align-items: center; justify-content: center; flex-shrink: 0; white-space: nowrap;
     }
-    .btn-toggle-side:hover {
-      background: #334155;
-    }
+    .btn-toggle-side:hover { background: #334155; }
 
     /* MAIN AREA */
     .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -162,15 +91,81 @@
     .hidden { display: none !important; }
 
     /* BANNER & CARDS */
-    .welcome-banner { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; padding: 18px 22px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .class-tag { background: rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .kpi-card { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 15px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
-    .kpi-label { font-size: 0.76rem; color: var(--slate-600); font-weight: 700; text-transform: uppercase; }
-    .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--slate-900); margin-top: 4px; }
-    .card { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .welcome-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #115e59 55%, #0f766e 100%);
+      color: #fff; padding: 20px 24px; border-radius: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+      box-shadow: 0 8px 24px -10px rgba(15, 118, 110, 0.45);
+      position: relative; overflow: hidden;
+    }
+    .welcome-banner::after {
+      content: ""; position: absolute; right: -40px; top: -40px;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); pointer-events: none;
+    }
+    .banner-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; z-index: 1; }
+    .class-tag {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .banner-quick-btn {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+    }
+    .banner-quick-btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+
+    /* GELİŞMİŞ KPI GRID */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .kpi-card {
+      background: #fff; border: 1px solid var(--border-color); border-left: 4px solid var(--teal-primary);
+      border-radius: 12px; padding: 15px 16px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.06); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .kpi-label { font-size: 0.73rem; color: var(--slate-600); font-weight: 800; text-transform: uppercase; letter-spacing: 0.35px; }
+    .kpi-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.92rem; flex-shrink: 0;
+    }
+    .kpi-val { font-size: 1.7rem; font-weight: 800; color: var(--slate-900); margin-top: 4px; line-height: 1.1; }
+    .kpi-sub { font-size: 0.72rem; color: #64748b; margin-top: 6px; font-weight: 600; }
+
+    /* UYUM ÇUBUĞU KARTI */
+    .health-strip {
+      background: #fff; border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 13px 18px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.03);
+    }
+    .health-bar-track {
+      flex: 1; min-width: 220px; height: 10px; background: #e2e8f0;
+      border-radius: 999px; overflow: hidden; display: flex;
+    }
+    .health-bar-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #16a34a); transition: width 0.35s ease; }
+
+    .card {
+      background: #fff; border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+    }
     .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .card-title { font-size: 1rem; font-weight: 800; color: var(--slate-900); display: flex; align-items: center; gap: 8px; }
+    .card-title { font-size: 0.98rem; font-weight: 800; color: var(--slate-900); display: flex; align-items: center; gap: 8px; }
+
+    /* PRIORITY ROW ITEMS */
+    .prio-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 12px; border-bottom: 1px solid #f1f5f9; border-radius: 8px;
+      font-size: 0.82rem; transition: background 0.14s ease;
+    }
+    .prio-row:hover { background: #f8fafc; }
+    .prio-row:last-child { border-bottom: none; }
+    .prio-person-name { font-weight: 700; color: var(--slate-900); }
+    .prio-person-role { color: #64748b; font-size: 0.76rem; }
+    .prio-badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
 
     /* BUTTONS */
     .btn-teal { background: var(--teal-primary); color: #fff; border: none; padding: 8px 14px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
@@ -211,17 +206,22 @@
 
     /* FILTERS & TABS */
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    .filter-chip { background: #f1f5f9; border: 1px solid #e2e8f0; color: #475569; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .filter-chip { background: #f1f5f9; border: 1px solid #e2e8f0; color: #475569; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: 0.14s; }
+    .filter-chip:hover { background: #e2e8f0; }
     .filter-chip.active { background: var(--teal-primary); color: #fff; border-color: var(--teal-primary); }
     .filter-input { padding: 6px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.82rem; min-width: 210px; }
 
     /* DASHBOARD WIDGETS */
-    .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    .dash-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: start; }
     @media (max-width: 960px) { .dash-grid { grid-template-columns: 1fr; } }
     .cert-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    .cert-mini-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: 0.15s; background: #fff; }
-    .cert-mini-card:hover { border-color: var(--teal-primary); background: var(--teal-light); }
-    .empty-plan { padding: 14px; text-align: center; color: #94a3b8; font-size: 0.82rem; background: #f8fafc; border-radius: 8px; }
+    .cert-mini-card {
+      border: 1px solid var(--border-color); border-radius: 10px; padding: 11px 12px;
+      cursor: pointer; transition: 0.15s; background: #f8fafc;
+    }
+    .cert-mini-card:hover { border-color: var(--teal-primary); background: var(--teal-light); transform: translateY(-1px); }
+    .empty-plan { padding: 14px; text-align: center; color: #64748b; font-size: 0.8rem; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1; }
+    .section-divider { height: 1px; background: #f1f5f9; margin: 14px 0; }
 
     /* MODALS & FORMS */
     .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
@@ -335,31 +335,89 @@
     </header>
 
     <main class="content">
-      <!-- 1. GENEL BAKIŞ -->
+      <!-- 1. GENEL BAKIŞ (GÖRSEL OLARAK GELİŞTİRİLMİŞ) -->
       <section id="sec-genel">
         <div class="welcome-banner">
-          <div>
-            <div id="greetingText" style="font-size:1.15rem;">Merhaba, <strong>Adil</strong> 👋</div>
-            <div style="font-size:0.8rem; opacity:0.9; margin-top:2px;">ECE EGE YAPI A.Ş. • Trafo Kazanı İmalatı İSG Yönetim Paneli (<span id="todayDateLabel"></span>)</div>
+          <div style="z-index:1;">
+            <div id="greetingText" style="font-size:1.22rem; letter-spacing:-0.2px;">Merhaba, <strong>Adil</strong> 👋</div>
+            <div style="font-size:0.81rem; opacity:0.9; margin-top:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span><i class="fa-solid fa-industry"></i> ECE EGE YAPI A.Ş. • Trafo Kazanı İmalatı İSG Kontrol Paneli</span>
+              <span>•</span>
+              <span><i class="fa-regular fa-calendar"></i> <strong id="todayDateLabel"></strong></span>
+            </div>
           </div>
-          <div class="class-tag" id="bannerClassTag"><i class="fa-solid fa-triangle-exclamation"></i> Tehlikeli</div>
+          <div class="banner-right">
+            <div class="class-tag" id="bannerClassTag"><i class="fa-solid fa-shield-halved"></i> Tehlikeli</div>
+            <button type="button" class="banner-quick-btn" onclick="guvenliGorev('yeni_personel')"><i class="fa-solid fa-user-plus"></i> Personel</button>
+            <button type="button" class="banner-quick-btn" onclick="guvenliGorev('dof_ac')"><i class="fa-solid fa-plus-circle"></i> DÖF Aç</button>
+            <button type="button" class="banner-quick-btn" onclick="switchNavByName('kkd')"><i class="fa-solid fa-vest"></i> KKD</button>
+          </div>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">Aktif Personel</div><div class="kpi-val" id="kpi_personel">0</div></div>
-          <div class="kpi-card"><div class="kpi-label">Evrak / Süre Uyarısı</div><div class="kpi-val" id="kpi_evrak" style="color:#d97706;">0</div></div>
-          <div class="kpi-card"><div class="kpi-label">Açık DÖF</div><div class="kpi-val" id="kpi_dof" style="color:#dc2626;">0</div></div>
-          <div class="kpi-card"><div class="kpi-label">Periyodik Ekipman</div><div class="kpi-val" id="kpi_kontrol">0</div></div>
-          <div class="kpi-card"><div class="kpi-label">İSG Uyum Puanı</div><div class="kpi-val" id="kpi_puan" style="color:#0f766e;">100</div></div>
+          <div class="kpi-card" style="border-left-color:#0f766e;">
+            <div class="kpi-top">
+              <div><div class="kpi-label">Aktif Personel</div><div class="kpi-val" id="kpi_personel">0</div></div>
+              <div class="kpi-icon" style="background:#f0fdfa; color:#0f766e;"><i class="fa-solid fa-users"></i></div>
+            </div>
+            <div class="kpi-sub" id="kpi_personel_sub">Kayıtlı saha kadrosu</div>
+          </div>
+
+          <div class="kpi-card" style="border-left-color:#d97706;">
+            <div class="kpi-top">
+              <div><div class="kpi-label">Evrak / Süre Uyarısı</div><div class="kpi-val" id="kpi_evrak" style="color:#d97706;">0</div></div>
+              <div class="kpi-icon" style="background:#fffbeb; color:#d97706;"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            </div>
+            <div class="kpi-sub" id="kpi_evrak_sub">30 gün içi veya süresi dolan</div>
+          </div>
+
+          <div class="kpi-card" style="border-left-color:#dc2626;">
+            <div class="kpi-top">
+              <div><div class="kpi-label">Açık DÖF</div><div class="kpi-val" id="kpi_dof" style="color:#dc2626;">0</div></div>
+              <div class="kpi-icon" style="background:#fef2f2; color:#dc2626;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            </div>
+            <div class="kpi-sub" id="kpi_dof_sub">Takip bekleyen aksiyon</div>
+          </div>
+
+          <div class="kpi-card" style="border-left-color:#0284c7;">
+            <div class="kpi-top">
+              <div><div class="kpi-label">Periyodik Ekipman</div><div class="kpi-val" id="kpi_kontrol" style="color:#0284c7;">0</div></div>
+              <div class="kpi-icon" style="background:#f0f9ff; color:#0284c7;"><i class="fa-solid fa-gears"></i></div>
+            </div>
+            <div class="kpi-sub" id="kpi_kontrol_sub">Kayıtlı iş ekipmanı</div>
+          </div>
+
+          <div class="kpi-card" style="border-left-color:#16a34a;">
+            <div class="kpi-top">
+              <div><div class="kpi-label">İSG Uyum Puanı</div><div class="kpi-val" id="kpi_puan" style="color:#16a34a;">100</div></div>
+              <div class="kpi-icon" style="background:#f0fdf4; color:#16a34a;"><i class="fa-solid fa-check-double"></i></div>
+            </div>
+            <div class="kpi-sub" id="kpi_puan_sub">Denetim hazır durum endeksi</div>
+          </div>
+        </div>
+
+        <!-- GÖRSEL EVRAK UYUM ÇUBUĞU -->
+        <div class="health-strip">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="kpi-icon" style="background:#f0fdfa; color:#0f766e;"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div>
+              <div style="font-size:0.83rem; font-weight:800; color:#0f172a;">Personel Evrak & Süre Uyum Oranı</div>
+              <div style="font-size:0.74rem; color:#64748b;" id="evrakUyumDetay">Sağlık (EK-2) ve Temel İSG Eğitimi güncel olan personel oranı</div>
+            </div>
+          </div>
+          <div class="health-bar-track">
+            <div class="health-bar-fill" id="evrakUyumBar" style="width:100%;"></div>
+          </div>
+          <div style="font-size:0.95rem; font-weight:800; color:#0f766e;" id="evrakUyumYuzde">%100</div>
         </div>
 
         <div class="dash-grid">
           <div class="card">
             <div class="card-header">
               <div class="filter-bar" style="margin-bottom:0;">
-                <button class="filter-chip active" id="tab_btn_genel" onclick="switchDashTab('genel')">Öncelikli Takip</button>
-                <button class="filter-chip" id="tab_btn_eksik" onclick="switchDashTab('eksik')">Eksik Evraklar</button>
-                <button class="filter-chip" id="tab_btn_kayit" onclick="switchDashTab('kayit')">Son KKD Teslimleri</button>
+                <button class="filter-chip active" id="tab_btn_genel" onclick="switchDashTab('genel')"><i class="fa-solid fa-bell"></i> Öncelikli Takip</button>
+                <button class="filter-chip" id="tab_btn_eksik" onclick="switchDashTab('eksik')"><i class="fa-solid fa-file-circle-exclamation"></i> Eksik Evraklar</button>
+                <button class="filter-chip" id="tab_btn_kayit" onclick="switchDashTab('kayit')"><i class="fa-solid fa-vest"></i> Son KKD Teslimleri</button>
               </div>
               <div class="filter-bar" style="margin-bottom:0;">
                 <button class="filter-chip active" id="flt_prio_all" onclick="setPriorityFilter('all')">Tümü</button>
@@ -374,32 +432,39 @@
 
           <div>
             <div class="card">
-              <div class="card-header"><div class="card-title"><i class="fa-solid fa-award" style="color:#0f766e;"></i> Yetkinlik & MYK Özeti</div></div>
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-award" style="color:#0f766e;"></i> Yetkinlik & MYK Özeti</div>
+                <span class="badge badge-success" style="cursor:pointer;" onclick="switchNavByName('sertifika')">Tümünü Gör</span>
+              </div>
               <div class="cert-mini-grid">
                 <div class="cert-mini-card" onclick="belgeListeAc('ilkyardim')">
-                  <div style="font-size:0.74rem; color:#64748b; font-weight:700;">İlk Yardımcı</div>
-                  <div style="font-size:1.3rem; font-weight:800; color:#b91c1c;" id="stat_ilkyardim">0</div>
-                  <div style="font-size:0.7rem; color:#0f766e; font-weight:700;" id="req_ilkyardim">Zorunlu: 1</div>
+                  <div style="font-size:0.73rem; color:#64748b; font-weight:700;"><i class="fa-solid fa-heart-pulse" style="color:#b91c1c;"></i> İlk Yardımcı</div>
+                  <div style="font-size:1.35rem; font-weight:800; color:#b91c1c; margin-top:2px;" id="stat_ilkyardim">0</div>
+                  <div style="font-size:0.7rem; color:#0f766e; font-weight:700; margin-top:2px;" id="req_ilkyardim">Zorunlu: 1</div>
                 </div>
                 <div class="cert-mini-card" onclick="belgeListeAc('vinc')">
-                  <div style="font-size:0.74rem; color:#64748b; font-weight:700;">Vinç Operatörü</div>
-                  <div style="font-size:1.3rem; font-weight:800; color:#0369a1;" id="stat_vinc">0</div>
-                  <div style="font-size:0.7rem; color:#64748b;">MYK / Belge</div>
+                  <div style="font-size:0.73rem; color:#64748b; font-weight:700;"><i class="fa-solid fa-dolly" style="color:#0369a1;"></i> Vinç Operatörü</div>
+                  <div style="font-size:1.35rem; font-weight:800; color:#0369a1; margin-top:2px;" id="stat_vinc">0</div>
+                  <div style="font-size:0.7rem; color:#64748b; margin-top:2px;">MYK / Belge</div>
                 </div>
                 <div class="cert-mini-card" onclick="belgeListeAc('kaynak')">
-                  <div style="font-size:0.74rem; color:#64748b; font-weight:700;">Çelik Kaynakçısı</div>
-                  <div style="font-size:1.3rem; font-weight:800; color:#c2410c;" id="stat_kaynak">0</div>
-                  <div style="font-size:0.7rem; color:#64748b;">MYK / Belge</div>
+                  <div style="font-size:0.73rem; color:#64748b; font-weight:700;"><i class="fa-solid fa-fire-burner" style="color:#c2410c;"></i> Çelik Kaynakçısı</div>
+                  <div style="font-size:1.35rem; font-weight:800; color:#c2410c; margin-top:2px;" id="stat_kaynak">0</div>
+                  <div style="font-size:0.7rem; color:#64748b; margin-top:2px;">MYK / Belge</div>
                 </div>
                 <div class="cert-mini-card" onclick="belgeListeAc('diger')">
-                  <div style="font-size:0.74rem; color:#64748b; font-weight:700;">Diğer MYK</div>
-                  <div style="font-size:1.3rem; font-weight:800; color:#334155;" id="stat_diger_myk">0</div>
-                  <div style="font-size:0.7rem; color:#64748b;">Listeyi Gör</div>
+                  <div style="font-size:0.73rem; color:#64748b; font-weight:700;"><i class="fa-solid fa-id-card" style="color:#334155;"></i> Diğer MYK</div>
+                  <div style="font-size:1.35rem; font-weight:800; color:#334155; margin-top:2px;" id="stat_diger_myk">0</div>
+                  <div style="font-size:0.7rem; color:#64748b; margin-top:2px;">Listeyi Gör</div>
                 </div>
               </div>
+
+              <div class="section-divider"></div>
               <div class="card-title" style="font-size:0.88rem; margin-bottom:8px;"><i class="fa-solid fa-calendar-day" style="color:#0f766e;"></i> Bugünün Planı</div>
               <div id="todayPlanList"></div>
-              <div class="card-title" style="font-size:0.88rem; margin:12px 0 6px;"><i class="fa-solid fa-clipboard-check" style="color:#dc2626;"></i> Son DÖF Kaydı</div>
+
+              <div class="section-divider"></div>
+              <div class="card-title" style="font-size:0.88rem; margin-bottom:8px;"><i class="fa-solid fa-clipboard-check" style="color:#dc2626;"></i> Son DÖF Kaydı</div>
               <div id="lastDofPreview" class="empty-plan">Henüz DÖF kaydı yok</div>
             </div>
           </div>
@@ -509,7 +574,7 @@
         </div>
       </section>
 
-      <!-- 7. PERİYODİK EKİPMAN KONTROLLERİ (TARANMIŞ EVRAK DESTEKLİ) -->
+      <!-- 7. PERİYODİK EKİPMAN KONTROLLERİ -->
       <section id="sec-ekipman" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -560,7 +625,7 @@
         </div>
       </section>
 
-      <!-- 10. İŞ KAZASI & RAMAK KALA (FOTOĞRAF & VİDEO KALICI DESTEKLİ) -->
+      <!-- 10. İŞ KAZASI & RAMAK KALA -->
       <section id="sec-kazalar" class="hidden">
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Toplam Olay</div><div class="kpi-val" id="kaza_kpi_toplam">0</div></div>
@@ -893,7 +958,7 @@
     </div>
   </div>
 
-  <!-- MODAL: EKİPMAN (TARANMIŞ EVRAK DOSYASI DESTEKLİ) -->
+  <!-- MODAL: EKİPMAN -->
   <div class="modal" id="modal-ekipman">
     <div class="modal-content" style="max-width:520px;">
       <div class="modal-header"><h3 id="modalEkipmanBaslik">Periyodik Ekipman Kontrolü</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-ekipman')"></i></div>
@@ -924,7 +989,7 @@
     </div>
   </div>
 
-  <!-- MODAL: İŞ KAZASI / RAMAK KALA (FOTOĞRAF & VİDEO KALICI DESTEKLİ) -->
+  <!-- MODAL: İŞ KAZASI / RAMAK KALA -->
   <div class="modal" id="modal-kaza">
     <div class="modal-content" style="max-width:540px;">
       <div class="modal-header"><h3 id="modalKazaBaslik">İş Kazası / Ramak Kala Kaydı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kaza')"></i></div>
@@ -1020,9 +1085,7 @@
           const req = indexedDB.open(IDB_NAME, 1);
           req.onupgradeneeded = (e) => {
             const d = e.target.result;
-            if (!d.objectStoreNames.contains(IDB_STORE)) {
-              d.createObjectStore(IDB_STORE, { keyPath: 'id' });
-            }
+            if (!d.objectStoreNames.contains(IDB_STORE)) d.createObjectStore(IDB_STORE, { keyPath: 'id' });
           };
           req.onsuccess = (e) => { idbInstance = e.target.result; resolve(idbInstance); };
           req.onerror = () => resolve(null);
@@ -1036,8 +1099,7 @@
         if (!d) return resolve(false);
         try {
           const tx = d.transaction(IDB_STORE, 'readwrite');
-          const store = tx.objectStore(IDB_STORE);
-          store.put({ id: String(id), name: kayit.name, type: kayit.type, blob: kayit.blob });
+          tx.objectStore(IDB_STORE).put({ id: String(id), name: kayit.name, type: kayit.type, blob: kayit.blob });
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => resolve(false);
           tx.onabort = () => resolve(false);
@@ -1079,14 +1141,12 @@
           const tx = d.transaction(IDB_STORE, 'readonly');
           const req = tx.objectStore(IDB_STORE).getAll();
           req.onsuccess = () => {
-            const rows = req.result || [];
-            rows.forEach((r) => {
+            (req.result || []).forEach((r) => {
               if (r && r.blob) {
                 const key = String(r.id);
                 const eski = kazaMedyaBellek.get(key);
                 if (eski?.url?.startsWith('blob:')) URL.revokeObjectURL(eski.url);
-                const url = URL.createObjectURL(r.blob);
-                kazaMedyaBellek.set(key, { name: r.name, type: r.type, blob: r.blob, url });
+                kazaMedyaBellek.set(key, { name: r.name, type: r.type, blob: r.blob, url: URL.createObjectURL(r.blob) });
               }
             });
             resolve(true);
@@ -1096,15 +1156,8 @@
       });
     }
 
-    function getKazaMedyaKey(item, fallbackIdx) {
-      if (item && item.medyaId) return String(item.medyaId);
-      return `idx_${fallbackIdx}`;
-    }
-
-    function getEkipmanEvrakKey(item, fallbackIdx) {
-      if (item && item.evrakId) return String(item.evrakId);
-      return `eq_idx_${fallbackIdx}`;
-    }
+    function getKazaMedyaKey(item, fallbackIdx) { return (item && item.medyaId) ? String(item.medyaId) : `idx_${fallbackIdx}`; }
+    function getEkipmanEvrakKey(item, fallbackIdx) { return (item && item.evrakId) ? String(item.evrakId) : `eq_idx_${fallbackIdx}`; }
 
     let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', aktifKazaFiltre = 'all', yuklenecekGeciciExcelRows = [];
     let secilenDosyaAdlari = { ek2:'', egitim:'', kkd:'', talimat:'', myk:'', ilkyardim:'' };
@@ -1130,9 +1183,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
     function guncelleSidebarButon() {
-      const aside = document.getElementById('mainSidebar');
-      const icn = document.getElementById('toggleSideIcon');
-      const btn = document.getElementById('btnToggleSide');
+      const aside = document.getElementById('mainSidebar'), icn = document.getElementById('toggleSideIcon'), btn = document.getElementById('btnToggleSide');
       const isClosed = aside.classList.contains('collapsed');
       if (icn) icn.className = isClosed ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left';
       if (btn) btn.title = isClosed ? 'Menüyü Genişlet' : 'Menüyü Daralt';
@@ -1285,13 +1336,11 @@
     function medyaIzlePencereyiAc({ baslik, bilgi, url, tip, ad }) {
       document.getElementById('medyaIzleBaslik').innerHTML = `<i class="fa-solid ${tip === 'video' ? 'fa-video' : (tip === 'pdf' ? 'fa-file-pdf' : 'fa-image')}"></i> ${baslik}`;
       document.getElementById('medyaIzleBilgi').innerText = bilgi;
-      const kap = document.getElementById('medyaIzleKapsayici');
-      const indLink = document.getElementById('medyaIndirLink');
+      const kap = document.getElementById('medyaIzleKapsayici'), indLink = document.getElementById('medyaIndirLink');
       if (!url) {
         kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;line-height:1.5;">
           <strong>Dosya Kaydı:</strong> "${ad || 'Evrak'}"<br>
-          Bu dosya yalnızca yüklendiği bilgisayardaki tarayıcı belleğinde (IndexedDB) tutulur; başka bir PC'de otomatik açılmaz.<br>
-          Başka bilgisayarlardan erişmek için dosyayı <strong>ortak ağ klasörüne</strong> veya <strong>bulut sürücüne</strong> koyup ilgili kayıt açıklamasına/notuna yolunu veya bağlantısını yazabilirsiniz.
+          Bu dosya yalnızca yüklendiği bilgisayardaki tarayıcı belleğinde (IndexedDB) tutulur; başka bir PC'de otomatik açılmaz.
         </div>`;
         indLink.classList.add('hidden');
       } else if (tip === 'pdf') {
@@ -1318,72 +1367,61 @@
     }
 
     function kazaMedyaSecildi(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
+      const file = ev.target.files?.[0]; if (!file) return;
       const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|webm|avi|mkv|m4v|3gp)$/i.test(file.name);
       const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(file.name);
       if (!isVideo && !isImage) { ev.target.value = ''; return alert("Lütfen fotoğraf veya video dosyası seçin."); }
       if (geciciKazaMedya.url && geciciKazaMedya.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaMedya.url);
       const kaliciBlob = new Blob([file], { type: file.type || (isVideo ? 'video/mp4' : 'image/jpeg') });
       geciciKazaMedya = { name: file.name, type: isVideo ? 'video' : 'image', blob: kaliciBlob, url: URL.createObjectURL(kaliciBlob) };
-      kazaMedyaOnizlemeGuncelle();
-      ev.target.value = '';
+      kazaMedyaOnizlemeGuncelle(); ev.target.value = '';
     }
 
     function kazaMedyaTemizle() {
       if (geciciKazaMedya.url && geciciKazaMedya.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaMedya.url);
-      geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
-      kazaMedyaOnizlemeGuncelle();
+      geciciKazaMedya = { name: '', type: '', blob: null, url: '' }; kazaMedyaOnizlemeGuncelle();
     }
 
     function kazaMedyaIzle(idx) {
       const item = db.k[idx]; if (!item) return;
-      const mKey = getKazaMedyaKey(item, idx);
-      const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${idx}`);
-      const url = bellek?.url || item.medyaUrl || '', tip = bellek?.type || item.medyaTip || 'image', ad = bellek?.name || item.medyaAd || 'Kanıt';
+      const bellek = kazaMedyaBellek.get(getKazaMedyaKey(item, idx)) || kazaMedyaBellek.get(`idx_${idx}`);
       medyaIzlePencereyiAc({
         baslik: `${item.tur || 'Olay'} — ${item.ad || ''}`,
-        bilgi: `Tarih: ${trTarih(item.tarih)} • Bölüm: ${item.bolum || '-'} • Dosya: ${ad}`,
-        url, tip, ad
+        bilgi: `Tarih: ${trTarih(item.tarih)} • Bölüm: ${item.bolum || '-'} • Dosya: ${bellek?.name || item.medyaAd || 'Kanıt'}`,
+        url: bellek?.url || item.medyaUrl || '', tip: bellek?.type || item.medyaTip || 'image', ad: bellek?.name || item.medyaAd || 'Kanıt'
       });
     }
 
     /* EKİPMAN TARANMIŞ EVRAK */
     function ekipmanEvrakEtiketGuncelle() {
-      const el = document.getElementById('eq_evrak_adi');
-      if (!el) return;
+      const el = document.getElementById('eq_evrak_adi'); if (!el) return;
       if (!geciciEkipmanEvrak.name) { el.innerText = 'Dosya seçilmedi'; return; }
       el.innerHTML = `<i class="fa-solid ${geciciEkipmanEvrak.type === 'pdf' ? 'fa-file-pdf' : 'fa-image'}"></i> ${geciciEkipmanEvrak.name}`;
     }
 
     function ekipmanEvrakSecildi(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
+      const file = ev.target.files?.[0]; if (!file) return;
       const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
       const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(file.name);
       if (!isPdf && !isImage) { ev.target.value = ''; return alert("Lütfen taranmış PDF veya fotoğraf dosyası seçin."); }
       if (geciciEkipmanEvrak.url && geciciEkipmanEvrak.url.startsWith('blob:')) URL.revokeObjectURL(geciciEkipmanEvrak.url);
       const kaliciBlob = new Blob([file], { type: file.type || (isPdf ? 'application/pdf' : 'image/jpeg') });
       geciciEkipmanEvrak = { name: file.name, type: isPdf ? 'pdf' : 'image', blob: kaliciBlob, url: URL.createObjectURL(kaliciBlob) };
-      ekipmanEvrakEtiketGuncelle();
-      ev.target.value = '';
+      ekipmanEvrakEtiketGuncelle(); ev.target.value = '';
     }
 
     function ekipmanEvrakTemizle() {
       if (geciciEkipmanEvrak.url && geciciEkipmanEvrak.url.startsWith('blob:')) URL.revokeObjectURL(geciciEkipmanEvrak.url);
-      geciciEkipmanEvrak = { name: '', type: '', blob: null, url: '' };
-      ekipmanEvrakEtiketGuncelle();
+      geciciEkipmanEvrak = { name: '', type: '', blob: null, url: '' }; ekipmanEvrakEtiketGuncelle();
     }
 
     function ekipmanEvrakIzle(idx) {
       const eq = db.ekipman[idx]; if (!eq) return;
-      const eKey = getEkipmanEvrakKey(eq, idx);
-      const bellek = kazaMedyaBellek.get(eKey) || kazaMedyaBellek.get(`eq_idx_${idx}`);
-      const url = bellek?.url || '', tip = bellek?.type || eq.evrakTip || 'pdf', ad = bellek?.name || eq.evrakAd || 'Periyodik Evrak';
+      const bellek = kazaMedyaBellek.get(getEkipmanEvrakKey(eq, idx)) || kazaMedyaBellek.get(`eq_idx_${idx}`);
       medyaIzlePencereyiAc({
         baslik: `${eq.ad || 'Ekipman'} — Periyodik Kontrol Evrakı`,
-        bilgi: `Kuruluş: ${eq.kurum || '-'} • Son Kontrol: ${trTarih(eq.son)} • Dosya: ${ad}`,
-        url, tip, ad
+        bilgi: `Kuruluş: ${eq.kurum || '-'} • Son Kontrol: ${trTarih(eq.son)} • Dosya: ${bellek?.name || eq.evrakAd || 'Periyodik Evrak'}`,
+        url: bellek?.url || '', tip: bellek?.type || eq.evrakTip || 'pdf', ad: bellek?.name || eq.evrakAd || 'Periyodik Evrak'
       });
     }
 
@@ -1396,8 +1434,7 @@
       const sel = document.getElementById('k_tur_sec'), kutu = document.getElementById('k_ozel_tur_kutusu'), inp = document.getElementById('k_ozel_tur');
       if (!sel || !kutu || !inp) return;
       const isOzel = sel.value === "Özel / Diğer Tür";
-      kutu.classList.toggle('hidden', !isOzel);
-      inp.value = isOzel ? (ozelDeger || inp.value) : "";
+      kutu.classList.toggle('hidden', !isOzel); inp.value = isOzel ? (ozelDeger || inp.value) : "";
     }
     function kazaTurunuFormaYukle(turDegeri) {
       kazaTurleriListesiniDoldur();
@@ -1428,8 +1465,7 @@
       const sel = document.getElementById('s_tur'), kutu = document.getElementById('s_ozel_tur_kutusu'), inp = document.getElementById('s_ozel_tur');
       if (!sel || !kutu || !inp) return;
       const isOzel = sel.value === "Özel / Diğer MYK Belgesi";
-      kutu.classList.toggle('hidden', !isOzel);
-      inp.value = isOzel ? (zorla || inp.value) : "";
+      kutu.classList.toggle('hidden', !isOzel); inp.value = isOzel ? (zorla || inp.value) : "";
     }
     function getCertBadgeHtml(tur) {
       if (isIlkYardimci(tur)) return `<span class="cert-badge cert-ilkyardim"><i class="fa-solid fa-heart-pulse"></i> İlk Yardımcı</span>`;
@@ -1449,30 +1485,75 @@
       openModal('modal-belge-liste');
     }
 
-    /* DASHBOARD */
+    /* DASHBOARD (GÖRSEL OLARAK GELİŞTİRİLMİŞ) */
     function switchDashTab(tab) { ['genel','eksik','kayit'].forEach(t => { document.getElementById('tab_btn_'+t).classList.toggle('active', t===tab); document.getElementById('dash_tab_'+t).classList.toggle('hidden', t!==tab); }); }
     function setPriorityFilter(f) { aktifPriorityFiltre = f; ['all','overdue','soon'].forEach(x => document.getElementById('flt_prio_'+x).classList.toggle('active', x===f)); updateSmartDashboard(); }
+
     function updateSmartDashboard() {
-      const tp = db.p.length, adof = db.dof.filter(x => x.statu !== 'Kapatıldı').length;
-      document.getElementById('kpi_personel').innerText = tp; document.getElementById('kpi_dof').innerText = adof; document.getElementById('kpi_kontrol').innerText = db.ekipman.length;
-      let eks = 0, gec = 0, onc = [], det = [];
+      const tp = db.p.length;
+      const aktifP = db.p.filter(x => (x.durum || 'Aktif') === 'Aktif').length;
+      const adof = db.dof.filter(x => x.statu !== 'Kapatıldı').length;
+
+      document.getElementById('kpi_personel').innerText = tp;
+      document.getElementById('kpi_personel_sub').innerText = `${aktifP} aktif • ${Math.max(0, tp - aktifP)} pasif kayıt`;
+      document.getElementById('kpi_dof').innerText = adof;
+      document.getElementById('kpi_dof_sub').innerText = adof > 0 ? `${adof} aksiyon kapatma bekliyor` : `Tüm uygunsuzluklar kapalı`;
+      document.getElementById('kpi_kontrol').innerText = db.ekipman.length;
+      document.getElementById('kpi_kontrol_sub').innerText = `${db.ekipman.filter(e => getStatus(e.gelecek).diff <= 30).length} ekipman kontrol uyarısında`;
+
+      let eks = 0, gec = 0, tamEvrakli = 0, onc = [], det = [];
       db.p.forEach(p => {
         const e = getStatus(p.egitim), s = getStatus(p.saglik);
+        const isTam = e.diff > 30 && s.diff > 30;
+        if (isTam) tamEvrakli++;
         if (e.diff <= 30 || s.diff <= 30) {
           eks++; if (e.diff < 0 || s.diff < 0) gec++;
           const m = Math.min(e.diff, s.diff);
           if (aktifPriorityFiltre==='all' || (aktifPriorityFiltre==='overdue'&&m<0) || (aktifPriorityFiltre==='soon'&&m>=0&&m<=30)) {
-            onc.push(`<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${p.ad}</strong> <span style="color:#64748b;">(${p.gorev||'-'})</span></div><div>${e.diff<=30?`<span class="badge ${e.cls}">Eğt: ${e.text}</span> `:''}${s.diff<=30?`<span class="badge ${s.cls}">Mua: ${s.text}</span>`:''}</div></div>`);
+            onc.push(`<div class="prio-row">
+              <div>
+                <div class="prio-person-name"><i class="fa-solid fa-user" style="color:#0f766e;margin-right:5px;font-size:0.75rem;"></i>${p.ad}</div>
+                <div class="prio-person-role">${p.gorev||'Görev belirtilmedi'}${p.tc ? ' • '+p.tc : ''}</div>
+              </div>
+              <div class="prio-badges">
+                ${e.diff<=30?`<span class="badge ${e.cls}">Eğt: ${e.text}</span>`:''}
+                ${s.diff<=30?`<span class="badge ${s.cls}">Mua: ${s.text}</span>`:''}
+              </div>
+            </div>`);
           }
-          det.push(`<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${p.ad}</strong> • ${p.tc||'-'}</div><div>${!p.egitim?'<span class="badge badge-danger">Eğitim Yok</span> ':''}${!p.saglik?'<span class="badge badge-danger">Muayene Yok</span>':''}</div></div>`);
+          det.push(`<div class="prio-row">
+            <div>
+              <div class="prio-person-name">${p.ad}</div>
+              <div class="prio-person-role">${p.gorev||'-'} • ${p.tc||'-'}</div>
+            </div>
+            <div class="prio-badges">
+              ${!p.egitim?'<span class="badge badge-danger">Eğitim Yok</span>':''}
+              ${!p.saglik?'<span class="badge badge-danger">Muayene Yok</span>':''}
+              ${p.egitim && e.diff<=30?`<span class="badge ${e.cls}">Eğt: ${trTarih(p.egitim)}</span>`:''}
+              ${p.saglik && s.diff<=30?`<span class="badge ${s.cls}">Mua: ${trTarih(p.saglik)}</span>`:''}
+            </div>
+          </div>`);
         }
       });
+
       document.getElementById('kpi_evrak').innerText = eks;
+      document.getElementById('kpi_evrak_sub').innerText = gec > 0 ? `${gec} süresi dolmuş kritik kayıt` : `Süresi dolan kritik kayıt yok`;
+
+      const uyumOrani = tp > 0 ? Math.round((tamEvrakli / tp) * 100) : 100;
+      document.getElementById('evrakUyumBar').style.width = `${uyumOrani}%`;
+      document.getElementById('evrakUyumYuzde').innerText = `%${uyumOrani}`;
+      document.getElementById('evrakUyumDetay').innerText = `${tamEvrakli} / ${tp} personelin sağlık (EK-2) ve İSG eğitimi güncel`;
+
       let puan = 100 - (adof * 5) - Math.min(30, Math.round((gec / (tp || 1)) * 30));
-      document.getElementById('kpi_puan').innerText = puan < 0 ? 0 : puan;
-      document.getElementById('priorityListContainer').innerHTML = onc.length ? onc.slice(0,30).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;">Takip gerektiren kayıt bulunmuyor.</div>`;
-      document.getElementById('missingDetailsContainer').innerHTML = det.length ? det.slice(0,40).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;">Tüm evraklar eksiksiz.</div>`;
-      document.getElementById('recentKkdContainer').innerHTML = db.kkd.length ? db.kkd.slice(-15).reverse().map(k => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${k.personel}</strong> — ${k.tur} (${k.beden||'-'})</div><span>${trTarih(k.verilis)}</span></div>`).join('') : `<div style="padding:16px;color:#64748b;font-size:0.84rem;">KKD kaydı yok.</div>`;
+      puan = puan < 0 ? 0 : puan;
+      const puanEl = document.getElementById('kpi_puan');
+      puanEl.innerText = puan;
+      puanEl.style.color = puan >= 85 ? '#16a34a' : (puan >= 65 ? '#d97706' : '#dc2626');
+      document.getElementById('kpi_puan_sub').innerText = puan >= 85 ? 'Denetim seviyesi yüksek' : (puan >= 65 ? 'Orta seviye — aksiyon önerilir' : 'Kritik seviye — acil takip');
+
+      document.getElementById('priorityListContainer').innerHTML = onc.length ? onc.slice(0,30).join('') : `<div class="empty-plan" style="color:#15803d;background:#f0fdf4;border-color:#bbf7d0;"><i class="fa-solid fa-circle-check"></i> Seçilen filtrede takip gerektiren kayıt bulunmuyor.</div>`;
+      document.getElementById('missingDetailsContainer').innerHTML = det.length ? det.slice(0,40).join('') : `<div class="empty-plan" style="color:#15803d;background:#f0fdf4;border-color:#bbf7d0;"><i class="fa-solid fa-circle-check"></i> Tüm personelin temel İSG evrakları güncel.</div>`;
+      document.getElementById('recentKkdContainer').innerHTML = db.kkd.length ? db.kkd.slice(-15).reverse().map(k => `<div class="prio-row"><div><div class="prio-person-name">${k.personel}</div><div class="prio-person-role">${k.tur} • Beden: ${k.beden||'-'} (${k.adet||1})</div></div><span class="badge badge-success">${trTarih(k.verilis)}</span></div>`).join('') : `<div class="empty-plan">Henüz KKD zimmet kaydı yok.</div>`;
 
       const iyS = new Set(), vS = new Set(), kS = new Set(), dS = new Set();
       db.s.forEach(s => { const a = normalizeTr(s.ad); if (!a) return; if (isIlkYardimci(s.tur)) iyS.add(a); else if (isVinc(s.tur)) vS.add(a); else if (isKaynak(s.tur)) kS.add(a); else dS.add(a); });
@@ -1481,8 +1562,11 @@
       document.getElementById('req_ilkyardim').innerText = iyS.size >= zIy ? `Yeterli (Zorunlu: ${zIy})` : `Zorunlu: ${zIy} (${zIy - iyS.size} Eksik)`;
 
       const bugun = new Date().toISOString().slice(0,10), bp = db.plan.filter(x => x.tarih === bugun);
-      document.getElementById('todayPlanList').innerHTML = bp.length ? bp.map(pl => `<div style="background:#f0fdfa;border-left:3px solid var(--teal-primary);padding:8px;border-radius:6px;margin-bottom:6px;font-size:0.82rem;"><strong>${pl.konu}</strong><div style="color:#64748b;font-size:0.74rem;">${pl.not||''}</div></div>`).join('') : `<div class="empty-plan">Bugün için plan kaydı yok</div>`;
-      if (db.dof.length) { const son = db.dof[db.dof.length-1]; document.getElementById('lastDofPreview').innerHTML = `<div style="text-align:left;font-size:0.82rem;"><span class="badge ${son.statu==='Kapatıldı'?'badge-success':'badge-danger'}">${son.statu}</span><div style="font-weight:700;margin-top:4px;">${son.bolum} (${trTarih(son.tarih)})</div><div>${son.tespit}</div></div>`; }
+      document.getElementById('todayPlanList').innerHTML = bp.length ? bp.map(pl => `<div style="background:#f0fdfa;border-left:3px solid var(--teal-primary);padding:8px 10px;border-radius:7px;margin-bottom:6px;font-size:0.81rem;"><strong>${pl.konu}</strong><div style="color:#64748b;font-size:0.73rem;">${pl.not||''}</div></div>`).join('') : `<div class="empty-plan">Bugün için plan kaydı yok</div>`;
+      if (db.dof.length) {
+        const son = db.dof[db.dof.length-1];
+        document.getElementById('lastDofPreview').innerHTML = `<div style="text-align:left;font-size:0.81rem;"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge ${son.statu==='Kapatıldı'?'badge-success':'badge-danger'}">${son.statu}</span><span style="font-size:0.72rem;color:#64748b;">${trTarih(son.tarih)}</span></div><div style="font-weight:700;margin-top:5px;color:#0f172a;">${son.bolum||'-'}</div><div style="color:#475569;margin-top:2px;">${son.tespit||'-'}</div></div>`;
+      }
     }
 
     /* PERSONEL İŞLEMLERİ */
@@ -1663,10 +1747,8 @@
       db.ekipman.forEach((eq,i)=>{
         if(q && !(normalizeTr(eq.ad).includes(q)||normalizeTr(eq.kat).includes(q)||normalizeTr(eq.kurum).includes(q))) return;
         const st=getStatus(eq.gelecek);
-        const eKey=getEkipmanEvrakKey(eq,i);
-        const bellek=kazaMedyaBellek.get(eKey)||kazaMedyaBellek.get(`eq_idx_${i}`);
-        const evrakAd=bellek?.name||eq.evrakAd||'';
-        const evrakTip=bellek?.type||eq.evrakTip||'pdf';
+        const bellek=kazaMedyaBellek.get(getEkipmanEvrakKey(eq,i))||kazaMedyaBellek.get(`eq_idx_${i}`);
+        const evrakAd=bellek?.name||eq.evrakAd||'', evrakTip=bellek?.type||eq.evrakTip||'pdf';
         const evrakHtml=evrakAd ? `<button type="button" class="btn-media-view" onclick="ekipmanEvrakIzle(${i})" title="${evrakAd}"><i class="fa-solid ${evrakTip==='pdf'?'fa-file-pdf':'fa-image'}"></i> Evrak</button>` : `<span style="color:#94a3b8;">-</span>`;
         t.innerHTML+=`<tr><td><strong>${eq.ad}</strong></td><td>${eq.kat}</td><td>${eq.seri||'-'}</td><td>${trTarih(eq.son)}</td><td><strong>${trTarih(eq.gelecek)}</strong></td><td><span class="badge ${st.cls}">${st.text}</span></td><td>${eq.kurum||'-'}</td><td>${evrakHtml}</td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('ekipman_duzenle',${i})"><i class="fa-solid fa-pen"></i></button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'ekipman',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       });
@@ -1675,21 +1757,15 @@
       const eq=db.ekipman[idx]; if(!eq) return;
       document.getElementById('modalEkipmanBaslik').innerText="Ekipman Düzenle";
       document.getElementById('eq_edit_index').value=idx;
-      document.getElementById('eq_ad').value=eq.ad||'';
-      document.getElementById('eq_kat').value=eq.kat||'';
-      document.getElementById('eq_seri').value=eq.seri||'';
-      document.getElementById('eq_son').value=eq.son||'';
-      document.getElementById('eq_gelecek').value=eq.gelecek||'';
-      document.getElementById('eq_kurum').value=eq.kurum||'';
-      const eKey=getEkipmanEvrakKey(eq,idx);
-      const bellek=kazaMedyaBellek.get(eKey)||kazaMedyaBellek.get(`eq_idx_${idx}`);
+      document.getElementById('eq_ad').value=eq.ad||''; document.getElementById('eq_kat').value=eq.kat||'';
+      document.getElementById('eq_seri').value=eq.seri||''; document.getElementById('eq_son').value=eq.son||'';
+      document.getElementById('eq_gelecek').value=eq.gelecek||''; document.getElementById('eq_kurum').value=eq.kurum||'';
+      const bellek=kazaMedyaBellek.get(getEkipmanEvrakKey(eq,idx))||kazaMedyaBellek.get(`eq_idx_${idx}`);
       geciciEkipmanEvrak = bellek ? { ...bellek } : { name: eq.evrakAd||'', type: eq.evrakTip||'pdf', blob: null, url: '' };
-      ekipmanEvrakEtiketGuncelle();
-      openModal('modal-ekipman');
+      ekipmanEvrakEtiketGuncelle(); openModal('modal-ekipman');
     }
     async function ekipmanEkle() {
-      const btn=document.getElementById('btnEkipmanKaydet');
-      if(btn) btn.disabled=true;
+      const btn=document.getElementById('btnEkipmanKaydet'); if(btn) btn.disabled=true;
       try {
         const idx=parseInt(document.getElementById('eq_edit_index').value), a=document.getElementById('eq_ad').value.trim();
         if(!a){ alert("Ekipman adı girin."); return; }
@@ -1699,15 +1775,13 @@
         const evrakId=hasEvrak?(mevcutKayit?.evrakId||`eq_${Date.now()}_${Math.random().toString(36).slice(2,7)}`):'';
         const finalAd=geciciEkipmanEvrak.name||mevcutBellek?.name||'';
         const finalTip=geciciEkipmanEvrak.name?geciciEkipmanEvrak.type:(mevcutBellek?.type||'pdf');
-
         if (hasEvrak && evrakId) {
           const blobToSave = geciciEkipmanEvrak.blob || mevcutBellek?.blob || null;
           if (blobToSave) {
             const kaydedildi = await medyaIdbKaydet(evrakId, { name: finalAd, type: finalTip, blob: blobToSave });
             if (!kaydedildi) { alert("Tarayıcı disk depolamasına evrak yazılamadı."); return; }
-            const objUrl = URL.createObjectURL(blobToSave);
             if (geciciEkipmanEvrak.url?.startsWith('blob:')) URL.revokeObjectURL(geciciEkipmanEvrak.url);
-            kazaMedyaBellek.set(evrakId, { name: finalAd, type: finalTip, blob: blobToSave, url: objUrl });
+            kazaMedyaBellek.set(evrakId, { name: finalAd, type: finalTip, blob: blobToSave, url: URL.createObjectURL(blobToSave) });
           }
         } else if (mevcutKayit?.evrakId) {
           await medyaIdbSil(mevcutKayit.evrakId);
@@ -1715,27 +1789,11 @@
           if (silBellek?.url?.startsWith('blob:')) URL.revokeObjectURL(silBellek.url);
           kazaMedyaBellek.delete(mevcutKayit.evrakId);
         }
-
-        const k={
-          ad:a,
-          kat:document.getElementById('eq_kat').value,
-          seri:document.getElementById('eq_seri').value.trim(),
-          son:document.getElementById('eq_son').value,
-          gelecek:document.getElementById('eq_gelecek').value,
-          kurum:document.getElementById('eq_kurum').value.trim(),
-          evrakId: hasEvrak ? evrakId : '',
-          evrakAd: hasEvrak ? finalAd : '',
-          evrakTip: hasEvrak ? finalTip : ''
-        };
+        const k={ ad:a, kat:document.getElementById('eq_kat').value, seri:document.getElementById('eq_seri').value.trim(), son:document.getElementById('eq_son').value, gelecek:document.getElementById('eq_gelecek').value, kurum:document.getElementById('eq_kurum').value.trim(), evrakId:hasEvrak?evrakId:'', evrakAd:hasEvrak?finalAd:'', evrakTip:hasEvrak?finalTip:'' };
         if(idx>=0&&idx<db.ekipman.length) db.ekipman[idx]=k; else db.ekipman.push(k);
-        geciciEkipmanEvrak = { name:'', type:'', blob:null, url:'' };
-        document.getElementById('eq_edit_index').value="-1";
-        await sync();
-        ekipmanCiz();
-        closeModal('modal-ekipman');
-      } finally {
-        if(btn) btn.disabled=false;
-      }
+        geciciEkipmanEvrak = { name:'', type:'', blob:null, url:'' }; document.getElementById('eq_edit_index').value="-1";
+        await sync(); ekipmanCiz(); closeModal('modal-ekipman');
+      } finally { if(btn) btn.disabled=false; }
     }
 
     function planCiz() { const t=document.getElementById('planTablo'); t.innerHTML=''; db.plan.forEach((p,i)=>{ t.innerHTML+=`<tr><td><strong>${trTarih(p.tarih)}</strong></td><td>${p.konu}</td><td>${p.not||'-'}</td><td style="text-align:center;"><button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'plan',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`; }); }
@@ -1749,28 +1807,23 @@
       const p = db.p[idx]; if(!p) return;
       const mList = db.kkd.filter(k => normalizeTr(k.personel) === normalizeTr(p.ad));
       if(!mList.length) return alert("Bu personele ait KKD kaydı yok.");
-      const tt = trTarih(mList[0].verilis || new Date().toISOString().slice(0,10));
-      const pa = document.getElementById('print-area');
+      const tt = trTarih(mList[0].verilis || new Date().toISOString().slice(0,10)), pa = document.getElementById('print-area');
       pa.innerHTML = `<div style="border-bottom:2px solid #000;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;"><div><h2 style="margin:0;">ECE EGE YAPI A.Ş.</h2><div style="font-size:0.9rem;font-weight:700;">KKD VE İŞ KIYAFETİ TESLİM - ZİMMET TUTANAĞI</div></div><div style="text-align:right;font-size:0.85rem;"><div>Form No: İSG-FRM-08</div><div>Teslim Tarihi: ${tt}</div></div></div><table style="width:100%;border-collapse:collapse;margin-bottom:18px;"><tr><td style="border:1px solid #000;padding:8px;font-weight:bold;background:#f2f2f2;">Ad Soyad</td><td style="border:1px solid #000;padding:8px;">${p.ad}</td><td style="border:1px solid #000;padding:8px;font-weight:bold;background:#f2f2f2;">T.C. No</td><td style="border:1px solid #000;padding:8px;">${p.tc||'-'}</td></tr><tr><td style="border:1px solid #000;padding:8px;font-weight:bold;background:#f2f2f2;">Görev</td><td style="border:1px solid #000;padding:8px;">${p.gorev||'-'}</td><td style="border:1px solid #000;padding:8px;font-weight:bold;background:#f2f2f2;">Dönem</td><td style="border:1px solid #000;padding:8px;">${p.sonSezon==='kis'?'KIŞLIK (6 AY)':(p.sonSezon==='yaz'?'YAZLIK (6 AY)':'GENEL')}</td></tr></table><table style="width:100%;border-collapse:collapse;margin-bottom:18px;"><thead><tr style="background:#f2f2f2;"><th style="border:1px solid #000;padding:8px;">No</th><th style="border:1px solid #000;padding:8px;">Malzeme</th><th style="border:1px solid #000;padding:8px;">Beden</th><th style="border:1px solid #000;padding:8px;">Miktar</th><th style="border:1px solid #000;padding:8px;">Açıklama</th></tr></thead><tbody>${mList.map((m,i)=>`<tr><td style="border:1px solid #000;padding:6px;text-align:center;">${i+1}</td><td style="border:1px solid #000;padding:6px;font-weight:bold;">${m.tur}</td><td style="border:1px solid #000;padding:6px;">${m.beden||'-'}</td><td style="border:1px solid #000;padding:6px;text-align:center;">${m.adet||1} ${m.tur.includes('Ayakkabı')?'Çift':'Adet'}</td><td style="border:1px solid #000;padding:6px;">${m.aciklama||'Sıfır'}</td></tr>`).join('')}</tbody></table><div style="font-size:0.78rem;border:1px solid #666;padding:10px;margin-bottom:30px;"><strong>TAAHHÜTNAME:</strong> 6331 sayılı İş Sağlığı ve Güvenliği Kanunu gereğince tarafıma teslim edilen yukarıdaki KKD ve iş kıyafetlerini eksiksiz kullanacağımı ve işten ayrılmam halinde iade edeceğimi taahhüt ederim.</div><table style="width:100%;margin-top:30px;"><tr><td style="width:50%;text-align:center;"><strong>TESLİM EDEN (İSG)</strong><div style="margin-top:45px;">İmza / Kaşe</div></td><td style="width:50%;text-align:center;"><strong>TESLİM ALAN</strong><div>${p.ad}</div><div style="margin-top:30px;">İmza</div></td></tr></table>`;
       pa.style.display='block'; window.print(); pa.style.display='none';
     }
 
     let geciciSinifSecim = db.ayar.sinif;
     function sinifSec(k) { geciciSinifSecim=k; ['tehlikeli','cok_tehlikeli','az_tehlikeli'].forEach(x=>{ document.getElementById('card_'+x).classList.toggle('selected',x===k); document.getElementById('check_'+x).className=x===k?'fa-solid fa-circle-check':'fa-regular fa-circle'; document.getElementById('check_'+x).style.color=x===k?'var(--teal-primary)':'#cbd5e1'; }); }
-    function sinifAyariKaydet() { db.ayar = geciciSinifSecim==='tehlikeli'?{sinif:'tehlikeli',egitimYil:2,saglikYil:3,baslik:'Tehlikeli'}:(geciciSinifSecim==='cok_tehlikeli'?{sinif:'cok_tehlikeli',egitimYil:1,saglikYil:1,baslik:'Çok Tehlikeli'}:{sinif:'az_tehlikeli',egitimYil:3,saglikYil:5,baslik:'Az Tehlikeli'}); sync(); document.getElementById('bannerClassTag').innerHTML=`<i class="fa-solid fa-triangle-exclamation"></i> ${db.ayar.baslik}`; alert("Sınıf güncellendi."); }
+    function sinifAyariKaydet() { db.ayar = geciciSinifSecim==='tehlikeli'?{sinif:'tehlikeli',egitimYil:2,saglikYil:3,baslik:'Tehlikeli'}:(geciciSinifSecim==='cok_tehlikeli'?{sinif:'cok_tehlikeli',egitimYil:1,saglikYil:1,baslik:'Çok Tehlikeli'}:{sinif:'az_tehlikeli',egitimYil:3,saglikYil:5,baslik:'Az Tehlikeli'}); sync(); document.getElementById('bannerClassTag').innerHTML=`<i class="fa-solid fa-shield-halved"></i> ${db.ayar.baslik}`; alert("Sınıf güncellendi."); }
 
     /* İŞ KAZALARI / RAMAK KALA + GRAFİKLER */
     function setKazaFilter(f) { aktifKazaFiltre = f; ['all','is','ramak'].forEach(k => document.getElementById('flt_k_'+k)?.classList.toggle('active', k===f)); kazaCiz(); }
-
     function kazaOzetKartlariniGuncelle() {
       let toplamOlay = db.k.length, isKazasiSayisi = 0, ramakKalaSayisi = 0, toplamGun = 0;
       db.k.forEach(x => { toplamGun += Number(x.gun) || 0; if (normalizeTr(x.tur).includes('ramak')) ramakKalaSayisi++; else isKazasiSayisi++; });
-      document.getElementById('kaza_kpi_toplam').innerText = toplamOlay;
-      document.getElementById('kaza_kpi_is').innerText = isKazasiSayisi;
-      document.getElementById('kaza_kpi_ramak').innerText = ramakKalaSayisi;
-      document.getElementById('kaza_kpi_gun').innerText = toplamGun;
+      document.getElementById('kaza_kpi_toplam').innerText = toplamOlay; document.getElementById('kaza_kpi_is').innerText = isKazasiSayisi;
+      document.getElementById('kaza_kpi_ramak').innerText = ramakKalaSayisi; document.getElementById('kaza_kpi_gun').innerText = toplamGun;
     }
-
     function kazaGrafikleriniCiz() {
       const cAylik = document.getElementById('kazaAylikChart'), cTur = document.getElementById('kazaTurChart'), cBolum = document.getElementById('kazaBolumChart');
       if (!cAylik || !cTur || typeof Chart === 'undefined') return;
@@ -1782,36 +1835,19 @@
         turSay[etiket] = (turSay[etiket] || 0) + 1;
         if (item.tarih) { const ay = parseInt(String(item.tarih).split('-')[1], 10) - 1; if (ay >= 0 && ay < 12) { if (isRamak) aylikRamak[ay]++; else aylikIs[ay]++; } }
         const bAd = (item.bolum || 'Genel Saha').split('/')[0].trim() || 'Genel Saha';
-        bolumOlay[bAd] = (bolumOlay[bAd] || 0) + 1;
-        bolumGun[bAd] = (bolumGun[bAd] || 0) + (Number(item.gun) || 0);
+        bolumOlay[bAd] = (bolumOlay[bAd] || 0) + 1; bolumGun[bAd] = (bolumGun[bAd] || 0) + (Number(item.gun) || 0);
       });
-
       if (kazaAylikChartInstance) kazaAylikChartInstance.destroy();
-      kazaAylikChartInstance = new Chart(cAylik.getContext('2d'), {
-        type: 'bar',
-        data: { labels: aylar, datasets: [{ label: 'İş Kazası', data: aylikIs, backgroundColor: '#dc2626', borderRadius: 5 }, { label: 'Ramak Kala', data: aylikRamak, backgroundColor: '#f59e0b', borderRadius: 5 }] },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
-      });
-
+      kazaAylikChartInstance = new Chart(cAylik.getContext('2d'), { type: 'bar', data: { labels: aylar, datasets: [{ label: 'İş Kazası', data: aylikIs, backgroundColor: '#dc2626', borderRadius: 5 }, { label: 'Ramak Kala', data: aylikRamak, backgroundColor: '#f59e0b', borderRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } } });
       const tLabels = Object.keys(turSay), tVals = Object.values(turSay);
       if (kazaTurChartInstance) kazaTurChartInstance.destroy();
-      kazaTurChartInstance = new Chart(cTur.getContext('2d'), {
-        type: 'doughnut',
-        data: { labels: tLabels.length ? tLabels : ['Kayıt Yok'], datasets: [{ data: tVals.length ? tVals : [1], backgroundColor: tLabels.length ? ['#dc2626','#f59e0b','#0f766e','#2563eb','#7c3aed','#ea580c','#16a34a'] : ['#e2e8f0'] }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '62%' }
-      });
-
+      kazaTurChartInstance = new Chart(cTur.getContext('2d'), { type: 'doughnut', data: { labels: tLabels.length ? tLabels : ['Kayıt Yok'], datasets: [{ data: tVals.length ? tVals : [1], backgroundColor: tLabels.length ? ['#dc2626','#f59e0b','#0f766e','#2563eb','#7c3aed','#ea580c','#16a34a'] : ['#e2e8f0'] }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%' } });
       if (cBolum) {
         const bSirali = Object.keys(bolumOlay).sort((a,b) => bolumOlay[b] - bolumOlay[a]).slice(0,8);
         if (kazaBolumChartInstance) kazaBolumChartInstance.destroy();
-        kazaBolumChartInstance = new Chart(cBolum.getContext('2d'), {
-          type: 'bar',
-          data: { labels: bSirali.length ? bSirali : ['Kayıt Yok'], datasets: [{ label: 'Olay Sayısı', data: bSirali.map(b => bolumOlay[b]), backgroundColor: '#0f766e', borderRadius: 5 }, { label: 'Kayıp Gün', data: bSirali.map(b => bolumGun[b]), backgroundColor: '#6366f1', borderRadius: 5 }] },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
-        });
+        kazaBolumChartInstance = new Chart(cBolum.getContext('2d'), { type: 'bar', data: { labels: bSirali.length ? bSirali : ['Kayıt Yok'], datasets: [{ label: 'Olay Sayısı', data: bSirali.map(b => bolumOlay[b]), backgroundColor: '#0f766e', borderRadius: 5 }, { label: 'Kayıp Gün', data: bSirali.map(b => bolumGun[b]), backgroundColor: '#6366f1', borderRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } } });
       }
     }
-
     function kazaCiz() {
       kazaOzetKartlariniGuncelle();
       const q = normalizeTr(document.getElementById('k_ara')?.value), t = document.getElementById('kazaTablo'), ozet = document.getElementById('kazaOzetBadge');
@@ -1824,8 +1860,7 @@
         toplamKayipGun += gun;
         if (q && !(normalizeTr(x.ad).includes(q) || normalizeTr(x.tur).includes(q) || normalizeTr(x.bolum).includes(q))) return;
         gosterilen++;
-        const mKey = getKazaMedyaKey(x, i);
-        const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${i}`);
+        const bellek = kazaMedyaBellek.get(getKazaMedyaKey(x, i)) || kazaMedyaBellek.get(`idx_${i}`);
         const medyaAd = bellek?.name || x.medyaAd || '', medyaTip = bellek?.type || x.medyaTip || 'image';
         const medyaHtml = medyaAd ? `<button type="button" class="btn-media-view" onclick="kazaMedyaIzle(${i})" title="${medyaAd}"><i class="fa-solid ${medyaTip==='video'?'fa-video':'fa-image'}"></i> ${medyaTip==='video'?'Video':'Foto'}</button>` : `<span style="color:#94a3b8;">-</span>`;
         t.innerHTML += `<tr><td><strong>${trTarih(x.tarih)}</strong></td><td><strong>${x.ad||'-'}</strong></td><td><span class="badge ${getKazaRozetSinifi(x.tur)}">${x.tur||'İş Kazası'}</span></td><td>${x.bolum||'-'}</td><td><strong>${gun} Gün</strong></td><td>${medyaHtml}</td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('kaza_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'k',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
@@ -1833,26 +1868,18 @@
       if (ozet) ozet.innerText = `Kayıt: ${gosterilen}/${db.k.length} • Kayıp: ${toplamKayipGun} Gün`;
       kazaGrafikleriniCiz();
     }
-
     function kazaDuzenleByIndex(idx) {
       const x = db.k[idx]; if (!x) return;
       document.getElementById('modalKazaBaslik').innerText = "Kaydı Düzenle: " + (x.ad || '');
-      document.getElementById('k_edit_index').value = idx;
-      document.getElementById('k_tarih').value = x.tarih || '';
-      document.getElementById('k_ad').value = x.ad || '';
-      kazaTurunuFormaYukle(x.tur || 'İş Kazası');
-      document.getElementById('k_bolum').value = x.bolum || '';
-      document.getElementById('k_gun').value = Number(x.gun) || 0;
-      const mKey = getKazaMedyaKey(x, idx);
-      const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${idx}`);
+      document.getElementById('k_edit_index').value = idx; document.getElementById('k_tarih').value = x.tarih || '';
+      document.getElementById('k_ad').value = x.ad || ''; kazaTurunuFormaYukle(x.tur || 'İş Kazası');
+      document.getElementById('k_bolum').value = x.bolum || ''; document.getElementById('k_gun').value = Number(x.gun) || 0;
+      const bellek = kazaMedyaBellek.get(getKazaMedyaKey(x, idx)) || kazaMedyaBellek.get(`idx_${idx}`);
       geciciKazaMedya = bellek ? { ...bellek } : { name: x.medyaAd || '', type: x.medyaTip || 'image', blob: null, url: x.medyaUrl || '' };
-      kazaMedyaOnizlemeGuncelle();
-      openModal('modal-kaza');
+      kazaMedyaOnizlemeGuncelle(); openModal('modal-kaza');
     }
-
     async function kazaEkle() {
-      const btn = document.getElementById('btnKazaKaydet');
-      if (btn) btn.disabled = true;
+      const btn = document.getElementById('btnKazaKaydet'); if (btn) btn.disabled = true;
       try {
         const idx = parseInt(document.getElementById('k_edit_index').value), ad = document.getElementById('k_ad').value.trim();
         if (!ad) { alert("İlgili kişi veya saha adı girin."); return; }
@@ -1862,20 +1889,14 @@
         const mevcutBellek = mevcutKayit?.medyaId ? kazaMedyaBellek.get(mevcutKayit.medyaId) : null;
         const hasMedia = Boolean(geciciKazaMedya.name || geciciKazaMedya.blob || mevcutBellek?.blob);
         const medyaId = hasMedia ? (mevcutKayit?.medyaId || `kaza_${Date.now()}_${Math.random().toString(36).slice(2,7)}`) : '';
-        const finalAd = geciciKazaMedya.name || mevcutBellek?.name || '';
-        const finalTip = geciciKazaMedya.name ? geciciKazaMedya.type : (mevcutBellek?.type || 'image');
-
+        const finalAd = geciciKazaMedya.name || mevcutBellek?.name || '', finalTip = geciciKazaMedya.name ? geciciKazaMedya.type : (mevcutBellek?.type || 'image');
         if (hasMedia && medyaId) {
           const blobToSave = geciciKazaMedya.blob || mevcutBellek?.blob || null;
           if (blobToSave) {
             const kaydedildi = await medyaIdbKaydet(medyaId, { name: finalAd, type: finalTip, blob: blobToSave });
-            if (!kaydedildi) {
-              alert("Tarayıcı disk depolamasına medya yazılamadı. Gizli sekme veya depolama kotasını kontrol edin.");
-              return;
-            }
-            const objUrl = URL.createObjectURL(blobToSave);
+            if (!kaydedildi) { alert("Tarayıcı disk depolamasına medya yazılamadı."); return; }
             if (geciciKazaMedya.url?.startsWith('blob:')) URL.revokeObjectURL(geciciKazaMedya.url);
-            kazaMedyaBellek.set(medyaId, { name: finalAd, type: finalTip, blob: blobToSave, url: objUrl });
+            kazaMedyaBellek.set(medyaId, { name: finalAd, type: finalTip, blob: blobToSave, url: URL.createObjectURL(blobToSave) });
           }
         } else if (mevcutKayit?.medyaId) {
           await medyaIdbSil(mevcutKayit.medyaId);
@@ -1883,34 +1904,17 @@
           if (silBellek?.url?.startsWith('blob:')) URL.revokeObjectURL(silBellek.url);
           kazaMedyaBellek.delete(mevcutKayit.medyaId);
         }
-
-        const kayit = {
-          tarih: document.getElementById('k_tarih').value || new Date().toISOString().slice(0,10),
-          ad, tur, bolum: document.getElementById('k_bolum').value.trim(),
-          gun: parseInt(document.getElementById('k_gun').value, 10) || 0,
-          medyaId,
-          medyaAd: hasMedia ? finalAd : '',
-          medyaTip: hasMedia ? finalTip : ''
-        };
-
+        const kayit = { tarih: document.getElementById('k_tarih').value || new Date().toISOString().slice(0,10), ad, tur, bolum: document.getElementById('k_bolum').value.trim(), gun: parseInt(document.getElementById('k_gun').value, 10) || 0, medyaId, medyaAd: hasMedia ? finalAd : '', medyaTip: hasMedia ? finalTip : '' };
         if (idx >= 0 && idx < db.k.length) db.k[idx] = kayit; else db.k.push(kayit);
-
-        geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
-        document.getElementById('k_edit_index').value = "-1";
-        await sync();
-        kazaCiz();
-        closeModal('modal-kaza');
-      } finally {
-        if (btn) btn.disabled = false;
-      }
+        geciciKazaMedya = { name: '', type: '', blob: null, url: '' }; document.getElementById('k_edit_index').value = "-1";
+        await sync(); kazaCiz(); closeModal('modal-kaza');
+      } finally { if (btn) btn.disabled = false; }
     }
-
     function kazaSablonuIndir() {
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{ "Tarih (GG.AA.YYYY)": "15.11.2026", "Kazazede": "Örnek Personel", "Tür": "Ramak Kala", "Bölüm / Açıklama": "Trafo Kazanı İmalatı", "Kayıp Gün": 0 }]), "Is_Kazalari");
       XLSX.writeFile(wb, "Is_Kazalari_Sablonu.xlsx");
     }
-
     function kazaExcelYukle(ev) {
       const f = ev.target.files[0]; if (!f) return;
       const r = new FileReader();
@@ -1938,25 +1942,17 @@
     async function silByIndex(kat, idx) {
       if(confirm("Silinsin mi?")){
         if(kat==='k'){
-          const silinen = db.k[idx];
-          const mKey = getKazaMedyaKey(silinen, idx);
-          const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${idx}`);
+          const silinen = db.k[idx], mKey = getKazaMedyaKey(silinen, idx), bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${idx}`);
           if (bellek?.url?.startsWith('blob:')) URL.revokeObjectURL(bellek.url);
-          kazaMedyaBellek.delete(mKey);
-          kazaMedyaBellek.delete(`idx_${idx}`);
+          kazaMedyaBellek.delete(mKey); kazaMedyaBellek.delete(`idx_${idx}`);
           if (silinen?.medyaId) await medyaIdbSil(silinen.medyaId);
         } else if (kat==='ekipman') {
-          const silinenEq = db.ekipman[idx];
-          const eKey = getEkipmanEvrakKey(silinenEq, idx);
-          const bellek = kazaMedyaBellek.get(eKey) || kazaMedyaBellek.get(`eq_idx_${idx}`);
+          const silinenEq = db.ekipman[idx], eKey = getEkipmanEvrakKey(silinenEq, idx), bellek = kazaMedyaBellek.get(eKey) || kazaMedyaBellek.get(`eq_idx_${idx}`);
           if (bellek?.url?.startsWith('blob:')) URL.revokeObjectURL(bellek.url);
-          kazaMedyaBellek.delete(eKey);
-          kazaMedyaBellek.delete(`eq_idx_${idx}`);
+          kazaMedyaBellek.delete(eKey); kazaMedyaBellek.delete(`eq_idx_${idx}`);
           if (silinenEq?.evrakId) await medyaIdbSil(silinenEq.evrakId);
         }
-        db[kat].splice(idx,1);
-        sync();
-        cizimlerinHepsiniYenile();
+        db[kat].splice(idx,1); sync(); cizimlerinHepsiniYenile();
       }
     }
 
