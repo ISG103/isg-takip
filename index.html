@@ -557,7 +557,7 @@
         </div>
       </section>
 
-      <!-- 10. İŞ KAZASI & RAMAK KALA (FOTOĞRAF & VİDEO DESTEKLİ) -->
+      <!-- 10. İŞ KAZASI & RAMAK KALA (FOTOĞRAF & VİDEO KALICI DESTEKLİ) -->
       <section id="sec-kazalar" class="hidden">
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Toplam Olay</div><div class="kpi-val" id="kaza_kpi_toplam">0</div></div>
@@ -906,7 +906,7 @@
     </div>
   </div>
 
-  <!-- MODAL: İŞ KAZASI / RAMAK KALA (FOTOĞRAF & VİDEO DESTEKLİ) -->
+  <!-- MODAL: İŞ KAZASI / RAMAK KALA (FOTOĞRAF & VİDEO KALICI DESTEKLİ) -->
   <div class="modal" id="modal-kaza">
     <div class="modal-content" style="max-width:540px;">
       <div class="modal-header"><h3 id="modalKazaBaslik">İş Kazası / Ramak Kala Kaydı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kaza')"></i></div>
@@ -921,7 +921,7 @@
       <div class="form-group"><label>Bölüm / Açıklama</label><input type="text" id="k_bolum" placeholder="Örn: Trafo Kazanı İmalatı / Kaynak Hattı"></div>
 
       <div class="form-group">
-        <label>Fotoğraf veya Video Kanıtı (Ramak Kala / Saha)</label>
+        <label>Fotoğraf veya Video Kanıtı (Ramak Kala / Saha — Tarayıcıda Kalıcı Kaydedilir)</label>
         <div class="media-upload-box">
           <input type="file" id="k_medya_input" accept="image/*,video/*" style="display:none;" onchange="kazaMedyaSecildi(event)">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -986,8 +986,87 @@
       ayar: JSON.parse(localStorage.getItem('isg_ayar')) || { sinif:'tehlikeli', egitimYil:2, saglikYil:3, baslik:'Tehlikeli' }
     };
 
+    /* KALICI MEDYA DEPOSU (IndexedDB) */
+    const IDB_NAME = 'ECE_TRAFO_ISG_MEDYA_DB';
+    const IDB_STORE = 'kaza_medya';
+    let idbInstance = null;
     const kazaMedyaBellek = new Map();
-    let geciciKazaMedya = { name: '', type: '', url: '' };
+    let geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
+
+    function medyaIdbAc() {
+      return new Promise((resolve) => {
+        if (idbInstance) return resolve(idbInstance);
+        if (!('indexedDB' in window)) return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(IDB_STORE)) {
+            d.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => { idbInstance = e.target.result; resolve(idbInstance); };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function medyaIdbKaydet(id, kayit) {
+      const d = await medyaIdbAc();
+      if (!d) return false;
+      return new Promise((resolve) => {
+        const tx = d.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put({ id: String(id), name: kayit.name, type: kayit.type, blob: kayit.blob });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    async function medyaIdbSil(id) {
+      const d = await medyaIdbAc();
+      if (!d) return;
+      return new Promise((resolve) => {
+        const tx = d.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(String(id));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    async function medyaIdbTemizle() {
+      const d = await medyaIdbAc();
+      if (!d) return;
+      return new Promise((resolve) => {
+        const tx = d.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    async function medyaIdbYukleHepsi() {
+      const d = await medyaIdbAc();
+      if (!d) return;
+      return new Promise((resolve) => {
+        const tx = d.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).getAll();
+        req.onsuccess = () => {
+          const rows = req.result || [];
+          rows.forEach((r) => {
+            if (r && r.blob) {
+              const url = URL.createObjectURL(r.blob);
+              kazaMedyaBellek.set(String(r.id), { name: r.name, type: r.type, blob: r.blob, url });
+            }
+          });
+          resolve();
+        };
+        req.onerror = () => resolve();
+      });
+    }
+
+    function getKazaMedyaKey(item, fallbackIdx) {
+      if (item && item.medyaId) return String(item.medyaId);
+      return `idx_${fallbackIdx}`;
+    }
+
     let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', aktifKazaFiltre = 'all', yuklenecekGeciciExcelRows = [];
     let secilenDosyaAdlari = { ek2:'', egitim:'', kkd:'', talimat:'', myk:'', ilkyardim:'' };
     let kazaAylikChartInstance = null, kazaTurChartInstance = null, kazaBolumChartInstance = null;
@@ -1063,7 +1142,15 @@
       else if (islem === 'sil') silByIndex(p.kat, p.idx);
       else if (islem === 'excel_yukle') document.getElementById('excelYukleInput').click();
       else if (islem === 'kaza_excel_yukle') document.getElementById('kazaExcelInput').click();
-      else if (islem === 'kazalari_temizle') { if (confirm(`Mevcut ${db.k.length} kayıt silinsin mi?`)) { db.k = []; kazaMedyaBellek.clear(); sync(); kazaCiz(); } }
+      else if (islem === 'kazalari_temizle') {
+        if (confirm(`Mevcut ${db.k.length} kayıt silinsin mi?`)) {
+          db.k = [];
+          kazaMedyaBellek.forEach(v => { if(v?.url?.startsWith('blob:')) URL.revokeObjectURL(v.url); });
+          kazaMedyaBellek.clear();
+          medyaIdbTemizle();
+          sync(); kazaCiz();
+        }
+      }
       else if (islem === 'sinif_kaydet') sinifAyariKaydet();
       else if (islem === 'yeni_sertifika') openSertifikaModal();
       else if (islem === 'sertifika_duzenle') sertifikaDuzenleByIndex(p);
@@ -1084,7 +1171,7 @@
         kazaTurunuFormaYukle('Ramak Kala');
         document.getElementById('k_bolum').value = '';
         document.getElementById('k_gun').value = '0';
-        geciciKazaMedya = { name: '', type: '', url: '' };
+        geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
         kazaMedyaOnizlemeGuncelle();
         openModal('modal-kaza');
       }
@@ -1142,7 +1229,7 @@
       } catch (e) { updateCloudStatus('error', 'İnternet Yok'); }
     }
 
-    /* MEDYA (FOTOĞRAF & VİDEO) */
+    /* MEDYA (FOTOĞRAF & VİDEO - KALICI INDEXEDDB) */
     function kazaMedyaOnizlemeGuncelle() {
       const kutu = document.getElementById('k_medya_onizleme'), adiEl = document.getElementById('k_medya_adi');
       if (!kutu || !adiEl) return;
@@ -1159,25 +1246,26 @@
       const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp)$/i.test(file.name);
       if (!isVideo && !isImage) { ev.target.value = ''; return alert("Lütfen fotoğraf veya video dosyası seçin."); }
       if (geciciKazaMedya.url && geciciKazaMedya.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaMedya.url);
-      geciciKazaMedya = { name: file.name, type: isVideo ? 'video' : 'image', url: URL.createObjectURL(file) };
+      geciciKazaMedya = { name: file.name, type: isVideo ? 'video' : 'image', blob: file, url: URL.createObjectURL(file) };
       kazaMedyaOnizlemeGuncelle();
       ev.target.value = '';
     }
 
     function kazaMedyaTemizle() {
       if (geciciKazaMedya.url && geciciKazaMedya.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaMedya.url);
-      geciciKazaMedya = { name: '', type: '', url: '' };
+      geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
       kazaMedyaOnizlemeGuncelle();
     }
 
     function kazaMedyaIzle(idx) {
       const item = db.k[idx]; if (!item) return;
-      const bellek = kazaMedyaBellek.get(idx);
+      const mKey = getKazaMedyaKey(item, idx);
+      const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${idx}`);
       const url = bellek?.url || item.medyaUrl || '', tip = bellek?.type || item.medyaTip || 'image', ad = bellek?.name || item.medyaAd || 'Kanıt';
       document.getElementById('medyaIzleBaslik').innerHTML = `<i class="fa-solid ${tip === 'video' ? 'fa-video' : 'fa-image'}"></i> ${item.tur || 'Olay'} — ${item.ad || ''}`;
       document.getElementById('medyaIzleBilgi').innerText = `Tarih: ${trTarih(item.tarih)} • Bölüm: ${item.bolum || '-'} • Dosya: ${ad}`;
       const kap = document.getElementById('medyaIzleKapsayici');
-      if (!url) kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;">Sayfa yenilendiği için <strong>"${ad}"</strong> önizlemesi oturum belleğinden düşmüş. Düzenle butonundan dosyayı tekrar seçebilirsiniz.</div>`;
+      if (!url) kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;">Bu tarayıcıda <strong>"${ad}"</strong> dosyası bulunamadı. Düzenle butonundan dosyayı seçerek kalıcı kaydedebilirsiniz.</div>`;
       else if (tip === 'video') kap.innerHTML = `<video src="${url}" controls autoplay playsinline style="max-width:100%;max-height:420px;border-radius:6px;"></video>`;
       else kap.innerHTML = `<img src="${url}" alt="${ad}" style="max-width:100%;max-height:420px;border-radius:6px;">`;
       openModal('modal-medya-izle');
@@ -1543,7 +1631,8 @@
         toplamKayipGun += gun;
         if (q && !(normalizeTr(x.ad).includes(q) || normalizeTr(x.tur).includes(q) || normalizeTr(x.bolum).includes(q))) return;
         gosterilen++;
-        const bellek = kazaMedyaBellek.get(i);
+        const mKey = getKazaMedyaKey(x, i);
+        const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${i}`);
         const medyaAd = bellek?.name || x.medyaAd || '', medyaTip = bellek?.type || x.medyaTip || 'image';
         const medyaHtml = medyaAd ? `<button type="button" class="btn-media-view" onclick="kazaMedyaIzle(${i})" title="${medyaAd}"><i class="fa-solid ${medyaTip==='video'?'fa-video':'fa-image'}"></i> ${medyaTip==='video'?'Video':'Foto'}</button>` : `<span style="color:#94a3b8;">-</span>`;
         t.innerHTML += `<tr><td><strong>${trTarih(x.tarih)}</strong></td><td><strong>${x.ad||'-'}</strong></td><td><span class="badge ${getKazaRozetSinifi(x.tur)}">${x.tur||'İş Kazası'}</span></td><td>${x.bolum||'-'}</td><td><strong>${gun} Gün</strong></td><td>${medyaHtml}</td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('kaza_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'k',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
@@ -1561,30 +1650,50 @@
       kazaTurunuFormaYukle(x.tur || 'İş Kazası');
       document.getElementById('k_bolum').value = x.bolum || '';
       document.getElementById('k_gun').value = Number(x.gun) || 0;
-      const bellek = kazaMedyaBellek.get(idx);
-      geciciKazaMedya = bellek ? { ...bellek } : { name: x.medyaAd || '', type: x.medyaTip || 'image', url: x.medyaUrl || '' };
+      const mKey = getKazaMedyaKey(x, idx);
+      const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${idx}`);
+      geciciKazaMedya = bellek ? { ...bellek } : { name: x.medyaAd || '', type: x.medyaTip || 'image', blob: null, url: x.medyaUrl || '' };
       kazaMedyaOnizlemeGuncelle();
       openModal('modal-kaza');
     }
 
-    function kazaEkle() {
+    async function kazaEkle() {
       const idx = parseInt(document.getElementById('k_edit_index').value), ad = document.getElementById('k_ad').value.trim();
       if (!ad) return alert("İlgili kişi veya saha adı girin.");
       const seciliTur = document.getElementById('k_tur_sec')?.value || 'İş Kazası';
       const tur = seciliTur === "Özel / Diğer Tür" ? (document.getElementById('k_ozel_tur')?.value.trim() || 'Diğer Olay') : seciliTur;
+      const mevcutKayit = (idx >= 0 && idx < db.k.length) ? db.k[idx] : null;
+      const medyaId = geciciKazaMedya.name ? (mevcutKayit?.medyaId || `kaza_${Date.now()}_${Math.random().toString(36).slice(2,7)}`) : '';
+
       const kayit = {
         tarih: document.getElementById('k_tarih').value || new Date().toISOString().slice(0,10),
         ad, tur, bolum: document.getElementById('k_bolum').value.trim(),
         gun: parseInt(document.getElementById('k_gun').value, 10) || 0,
+        medyaId,
         medyaAd: geciciKazaMedya.name || '',
         medyaTip: geciciKazaMedya.name ? geciciKazaMedya.type : ''
       };
-      let hedefIdx = db.k.length;
-      if (idx >= 0 && idx < db.k.length) { db.k[idx] = kayit; hedefIdx = idx; } else db.k.push(kayit);
-      if (geciciKazaMedya.name && geciciKazaMedya.url) kazaMedyaBellek.set(hedefIdx, { ...geciciKazaMedya }); else kazaMedyaBellek.delete(hedefIdx);
-      geciciKazaMedya = { name: '', type: '', url: '' };
+
+      if (idx >= 0 && idx < db.k.length) db.k[idx] = kayit; else db.k.push(kayit);
+
+      if (geciciKazaMedya.name && medyaId) {
+        const mevcutBellek = kazaMedyaBellek.get(medyaId);
+        const blobToSave = geciciKazaMedya.blob || mevcutBellek?.blob || null;
+        if (blobToSave) {
+          await medyaIdbKaydet(medyaId, { name: geciciKazaMedya.name, type: geciciKazaMedya.type, blob: blobToSave });
+          const objUrl = geciciKazaMedya.url || URL.createObjectURL(blobToSave);
+          kazaMedyaBellek.set(medyaId, { name: geciciKazaMedya.name, type: geciciKazaMedya.type, blob: blobToSave, url: objUrl });
+        }
+      } else if (mevcutKayit?.medyaId) {
+        await medyaIdbSil(mevcutKayit.medyaId);
+        kazaMedyaBellek.delete(mevcutKayit.medyaId);
+      }
+
+      geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
       document.getElementById('k_edit_index').value = "-1";
-      sync(); kazaCiz(); closeModal('modal-kaza');
+      await sync();
+      kazaCiz();
+      closeModal('modal-kaza');
     }
 
     function kazaSablonuIndir() {
@@ -1617,7 +1726,22 @@
     }
 
     function hesaplaIstatistik() { const f=parseFloat(document.getElementById('stat_fiili_saat').value)||1, ks=db.k.filter(x=>normalizeTr(x.tur)!=='ramak kala').length; let tk=0; db.k.forEach(x=>{if(normalizeTr(x.tur)!=='ramak kala')tk+=Number(x.gun)||0;}); document.getElementById('res_kso').innerText=((ks*1e6)/f).toFixed(2); document.getElementById('res_kao').innerText=((tk*1e3)/f).toFixed(2); }
-    function silByIndex(kat, idx) { if(confirm("Silinsin mi?")){ if(kat==='k') kazaMedyaBellek.delete(idx); db[kat].splice(idx,1); sync(); cizimlerinHepsiniYenile(); } }
+    async function silByIndex(kat, idx) {
+      if(confirm("Silinsin mi?")){
+        if(kat==='k'){
+          const silinen = db.k[idx];
+          const mKey = getKazaMedyaKey(silinen, idx);
+          const bellek = kazaMedyaBellek.get(mKey) || kazaMedyaBellek.get(`idx_${idx}`);
+          if (bellek?.url?.startsWith('blob:')) URL.revokeObjectURL(bellek.url);
+          kazaMedyaBellek.delete(mKey);
+          kazaMedyaBellek.delete(`idx_${idx}`);
+          if (silinen?.medyaId) await medyaIdbSil(silinen.medyaId);
+        }
+        db[kat].splice(idx,1);
+        sync();
+        cizimlerinHepsiniYenile();
+      }
+    }
 
     /* EXCEL İÇE & DIŞA AKTARIM */
     function ornekSablonIndir() { const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet([{"T.C. Kimlik No":"12345678901","Ad Soyad":"Ahmet Yılmaz","Görevi":"Kaynakçı","İşe Başlama Tarihi (YYYY-AA-GG)":"2024-01-15","Son İSG Eğitimi Tarihi (YYYY-AA-GG)":"2025-05-10","Son Sağlık Muayenesi Tarihi (YYYY-AA-GG)":"2025-05-10","Ortak Ağ Evrak Yolu":"\\\\SUNUCU\\ISG\\Ahmet"}]),"Sablon"); XLSX.writeFile(wb,"Personel_Sablonu.xlsx"); }
@@ -1672,6 +1796,7 @@
 
     function cizimlerinHepsiniYenile() { kazaTurleriListesiniDoldur(); mykListeleriniDoldur(); initSidebarState(); initGreeting(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); acilEkipCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
     cizimlerinHepsiniYenile();
+    medyaIdbYukleHepsi().then(() => kazaCiz());
     buluttanYukle();
   </script>
 </body>
