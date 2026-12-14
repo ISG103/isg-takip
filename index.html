@@ -1285,7 +1285,11 @@
       const kap = document.getElementById('medyaIzleKapsayici');
       const indLink = document.getElementById('medyaIndirLink');
       if (!url) {
-        kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;">Bu tarayıcıda <strong>"${ad || 'Evrak'}"</strong> dosyası bulunamadı. Düzenle butonundan dosyayı seçerek kalıcı kaydedebilirsiniz.</div>`;
+        kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;line-height:1.5;">
+          <strong>Dosya Kaydı:</strong> "${ad || 'Evrak'}"<br>
+          Bu dosya yalnızca yüklendiği bilgisayardaki tarayıcı belleğinde (IndexedDB) tutulur; başka bir PC'de otomatik açılmaz.<br>
+          Başka bilgisayarlardan erişmek için dosyayı <strong>ortak ağ klasörüne</strong> veya <strong>bulut sürücüne</strong> koyup ilgili kayıt açıklamasına/notuna yolunu veya bağlantısını yazabilirsiniz.
+        </div>`;
         indLink.classList.add('hidden');
       } else if (tip === 'pdf') {
         kap.innerHTML = `<iframe src="${url}" style="width:100%;height:460px;border:none;border-radius:6px;background:#fff;"></iframe>`;
