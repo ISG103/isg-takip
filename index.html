@@ -192,6 +192,7 @@
     th { background: #f1f5f9; color: var(--slate-600); font-weight: 700; text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
     td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
     tr:hover td { background: #f8fafc; }
+    .tutanak-not-hucre { max-width: 340px; white-space: pre-line; line-height: 1.42; color: #334155; font-size: 0.8rem; }
     .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
     .badge-success { background: #dcfce7; color: #15803d; }
     .badge-warning { background: #fef3c7; color: #b45309; }
@@ -416,7 +417,7 @@
           <div style="font-size:0.95rem; font-weight:800; color:#0f766e;" id="evrakUyumYuzde">%100</div>
         </div>
 
-        <!-- YETKİNLİK & MYK ÖZETİ (BİR ÜSTE ALINDI) -->
+        <!-- YETKİNLİK & MYK ÖZETİ (ÜST BANT) -->
         <div class="card">
           <div class="card-header">
             <div class="card-title"><i class="fa-solid fa-award" style="color:#0f766e;"></i> Yetkinlik & MYK Özeti</div>
@@ -553,7 +554,7 @@
         </div>
       </section>
 
-      <!-- 5. İSG KURULU -->
+      <!-- 5. İSG KURULU & TOPLANTI TUTANAKLARI -->
       <section id="sec-kurul" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -567,6 +568,23 @@
             <table>
               <thead><tr><th>Ad Soyad</th><th>Kurul Görevi</th><th>Atama Tarihi</th><th>Telefon</th><th style="text-align:center;">İşlem</th></tr></thead>
               <tbody id="kurulTablo"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i class="fa-solid fa-file-lines" style="color:#0f766e;"></i> Yapılan Toplantı Tutanakları & Notlar</div>
+            <button class="btn-teal" onclick="guvenliGorev('yeni_tutanak')"><i class="fa-solid fa-file-circle-plus"></i> Toplantı Tutanağı / Not Ekle</button>
+          </div>
+          <div class="filter-bar">
+            <input type="text" class="filter-input" id="tutanak_ara" placeholder="Toplantı no, gündem, karar veya katılımcı ara..." onkeyup="tutanakCiz()">
+            <span class="badge badge-success" id="tutanakSayacBadge" style="margin-left:auto;">0 Tutanak</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tarih</th><th>Toplantı No / Konu</th><th>Toplantı Notları & Kararlar</th><th>Katılımcılar</th><th>Tutanak Dosyası</th><th style="text-align:center;">İşlem</th></tr></thead>
+              <tbody id="tutanakTablo"></tbody>
             </table>
           </div>
         </div>
@@ -744,7 +762,42 @@
     </main>
   </div>
 
-  <!-- MODAL: MEDYA & PERİYODİK EVRAK İZLEME -->
+  <!-- MODAL: KURUL TOPLANTI TUTANAĞI & NOT EKLE / DÜZENLE -->
+  <div class="modal" id="modal-tutanak">
+    <div class="modal-content" style="max-width:560px;">
+      <div class="modal-header">
+        <h3 id="modalTutanakBaslik">Kurul Toplantı Tutanağı / Not Ekle</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-tutanak')"></i>
+      </div>
+      <input type="hidden" id="tt_edit_index" value="-1">
+      <div class="form-grid-2">
+        <div class="form-group"><label>Toplantı Tarihi *</label><input type="date" id="tt_tarih"></div>
+        <div class="form-group"><label>Toplantı No / Başlık *</label><input type="text" id="tt_baslik" placeholder="Örn: 2026/12 Olağan Kurul Toplantısı"></div>
+      </div>
+      <div class="form-group"><label>Katılımcılar</label><input type="text" id="tt_katilimcilar" placeholder="Örn: Kurul Başkanı, İSG Teknikeri, İşyeri Hekimi, Çalışan Temsilcisi"></div>
+      <div class="form-group">
+        <label>Toplantı Notları, Gündem & Alınan Kararlar *</label>
+        <textarea id="tt_notlar" rows="5" placeholder="Görüşülen konular, saha bulguları, alınan kararlar ve termin notlarını yazın..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Taranmış Tutanak Dosyası (PDF / Fotoğraf — Tarayıcıda Kalıcı Kaydedilir)</label>
+        <div class="media-upload-box">
+          <input type="file" id="tt_dosya_input" accept="application/pdf,image/*" style="display:none;" onchange="tutanakDosyaSecildi(event)">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn-white" onclick="document.getElementById('tt_dosya_input').click()"><i class="fa-solid fa-file-arrow-up" style="color:#0f766e;"></i> Tutanak Dosyası Seç</button>
+            <button type="button" class="btn-danger-soft" onclick="tutanakDosyaTemizle()"><i class="fa-solid fa-trash"></i> Kaldır</button>
+            <span id="tt_dosya_adi" style="font-size:0.75rem; font-weight:700; color:#047857;">Dosya seçilmedi</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-white" onclick="closeModal('modal-tutanak')">Vazgeç</button>
+        <button type="button" class="btn-teal" id="btnTutanakKaydet" onclick="tutanakKaydet()">Tutanağı & Notu Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MEDYA & PERİYODİK / KURUL EVRAK İZLEME -->
   <div class="modal" id="modal-medya-izle">
     <div class="modal-content" style="max-width:740px;">
       <div class="modal-header">
@@ -1081,18 +1134,20 @@
       k: JSON.parse(localStorage.getItem('isg_k')) || [],
       kkd: JSON.parse(localStorage.getItem('isg_kkd')) || [],
       kurul: JSON.parse(localStorage.getItem('isg_kurul')) || [],
+      tutanaklar: JSON.parse(localStorage.getItem('isg_tutanaklar')) || [],
       ekipman: JSON.parse(localStorage.getItem('isg_ekipman')) || [],
       plan: JSON.parse(localStorage.getItem('isg_plan')) || [],
       ayar: JSON.parse(localStorage.getItem('isg_ayar')) || { sinif:'tehlikeli', egitimYil:2, saglikYil:3, baslik:'Tehlikeli' }
     };
 
-    /* KALICI MEDYA & PERİYODİK EVRAK DEPOSU (IndexedDB) */
+    /* KALICI MEDYA, PERİYODİK EVRAK & KURUL TUTANAK DEPOSU (IndexedDB) */
     const IDB_NAME = 'ECE_TRAFO_ISG_MEDYA_DB';
     const IDB_STORE = 'kaza_medya';
     let idbInstance = null;
     const kazaMedyaBellek = new Map();
     let geciciKazaMedya = { name: '', type: '', blob: null, url: '' };
     let geciciEkipmanEvrak = { name: '', type: '', blob: null, url: '' };
+    let geciciTutanakDosya = { name: '', type: '', blob: null, url: '' };
 
     function medyaIdbAc() {
       return new Promise((resolve) => {
@@ -1175,6 +1230,7 @@
 
     function getKazaMedyaKey(item, fallbackIdx) { return (item && item.medyaId) ? String(item.medyaId) : `idx_${fallbackIdx}`; }
     function getEkipmanEvrakKey(item, fallbackIdx) { return (item && item.evrakId) ? String(item.evrakId) : `eq_idx_${fallbackIdx}`; }
+    function getTutanakDosyaKey(item, fallbackIdx) { return (item && item.dosyaId) ? String(item.dosyaId) : `tt_idx_${fallbackIdx}`; }
 
     let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', aktifKazaFiltre = 'all', yuklenecekGeciciExcelRows = [];
     let secilenDosyaAdlari = { ek2:'', egitim:'', kkd:'', talimat:'', myk:'', ilkyardim:'' };
@@ -1262,6 +1318,18 @@
       else if (islem === 'sertifika_duzenle') sertifikaDuzenleByIndex(p);
       else if (islem === 'yeni_kurul') { document.getElementById('modalKurulBaslik').innerText = "İSG Kurulu Üyesi Ekle"; document.getElementById('kr_edit_index').value = "-1"; document.getElementById('kr_ad').value = ''; document.getElementById('kr_gorev').value = ''; document.getElementById('kr_tel').value = ''; document.getElementById('kr_tarih').value = new Date().toISOString().slice(0,10); openModal('modal-kurul'); }
       else if (islem === 'kurul_duzenle') kurulDuzenleByIndex(p);
+      else if (islem === 'yeni_tutanak') {
+        document.getElementById('modalTutanakBaslik').innerText = "Kurul Toplantı Tutanağı / Not Ekle";
+        document.getElementById('tt_edit_index').value = "-1";
+        document.getElementById('tt_tarih').value = new Date().toISOString().slice(0,10);
+        document.getElementById('tt_baslik').value = '';
+        document.getElementById('tt_katilimcilar').value = '';
+        document.getElementById('tt_notlar').value = '';
+        geciciTutanakDosya = { name: '', type: '', blob: null, url: '' };
+        tutanakDosyaEtiketGuncelle();
+        openModal('modal-tutanak');
+      }
+      else if (islem === 'tutanak_duzenle') tutanakDuzenleByIndex(p);
       else if (islem === 'yeni_acil_ekip') { document.getElementById('modalAcilEkipBaslik').innerText = "Acil Durum Ekibi Üyesi"; document.getElementById('ae_edit_index').value = "-1"; acilEkipGrubuSec('Söndürme Ekibi'); document.getElementById('ae_ad').value = ''; acilEkipGoreviSec('EKİP ÜYESİ'); document.getElementById('ae_isyeri_gorevi').value = ''; document.getElementById('ae_tel').value = ''; openModal('modal-acil-ekip'); }
       else if (islem === 'acil_ekip_duzenle') acilEkipDuzenleByIndex(p);
       else if (islem === 'yeni_ekipman') {
@@ -1304,7 +1372,7 @@
       if (target==='genel') updateSmartDashboard();
       if (target==='kkd') kkdCiz();
       if (target==='sertifika') sertifikaCiz();
-      if (target==='kurul') kurulCiz();
+      if (target==='kurul') { kurulCiz(); tutanakCiz(); }
       if (target==='acil_ekip') acilEkipCiz();
       if (target==='ekipman') ekipmanCiz();
       if (target==='plan') planCiz();
@@ -1327,7 +1395,7 @@
         if (res.ok) {
           const data = await res.json();
           if (data.record && typeof data.record === 'object') {
-            ['p','s','dof','izin','k','kkd','kurul','ekipman','plan'].forEach(k => { if(data.record[k]) db[k] = data.record[k]; });
+            ['p','s','dof','izin','k','kkd','kurul','tutanaklar','ekipman','plan'].forEach(k => { if(data.record[k]) db[k] = data.record[k]; });
             if (data.record.ayar) db.ayar = data.record.ayar;
             for(let k in db) localStorage.setItem('isg_'+k, JSON.stringify(db[k]));
             updateCloudStatus('success', 'Bulut Canlı');
@@ -1348,7 +1416,7 @@
       } catch (e) { updateCloudStatus('error', 'İnternet Yok'); }
     }
 
-    /* MEDYA & PERİYODİK EVRAK İZLEME */
+    /* MEDYA & PERİYODİK / KURUL EVRAK İZLEME */
     function medyaIzlePencereyiAc({ baslik, bilgi, url, tip, ad }) {
       document.getElementById('medyaIzleBaslik').innerHTML = `<i class="fa-solid ${tip === 'video' ? 'fa-video' : (tip === 'pdf' ? 'fa-file-pdf' : 'fa-image')}"></i> ${baslik}`;
       document.getElementById('medyaIzleBilgi').innerText = bilgi;
@@ -1361,7 +1429,7 @@
         indLink.classList.add('hidden');
       } else if (tip === 'pdf') {
         kap.innerHTML = `<iframe src="${url}" style="width:100%;height:460px;border:none;border-radius:6px;background:#fff;"></iframe>`;
-        indLink.href = url; indLink.download = ad || 'periyodik_evrak.pdf'; indLink.classList.remove('hidden');
+        indLink.href = url; indLink.download = ad || 'tutanak_evrak.pdf'; indLink.classList.remove('hidden');
       } else if (tip === 'video') {
         kap.innerHTML = `<video src="${url}" controls autoplay playsinline style="max-width:100%;max-height:420px;border-radius:6px;"></video>`;
         indLink.href = url; indLink.download = ad || 'olay_video.mp4'; indLink.classList.remove('hidden');
@@ -1439,6 +1507,123 @@
         bilgi: `Kuruluş: ${eq.kurum || '-'} • Son Kontrol: ${trTarih(eq.son)} • Dosya: ${bellek?.name || eq.evrakAd || 'Periyodik Evrak'}`,
         url: bellek?.url || '', tip: bellek?.type || eq.evrakTip || 'pdf', ad: bellek?.name || eq.evrakAd || 'Periyodik Evrak'
       });
+    }
+
+    /* KURUL TOPLANTI TUTANAKLARI & NOTLARI */
+    function tutanakDosyaEtiketGuncelle() {
+      const el = document.getElementById('tt_dosya_adi'); if (!el) return;
+      if (!geciciTutanakDosya.name) { el.innerText = 'Dosya seçilmedi'; return; }
+      el.innerHTML = `<i class="fa-solid ${geciciTutanakDosya.type === 'pdf' ? 'fa-file-pdf' : 'fa-image'}"></i> ${geciciTutanakDosya.name}`;
+    }
+
+    function tutanakDosyaSecildi(ev) {
+      const file = ev.target.files?.[0]; if (!file) return;
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(file.name);
+      if (!isPdf && !isImage) { ev.target.value = ''; return alert("Lütfen PDF veya fotoğraf dosyası seçin."); }
+      if (geciciTutanakDosya.url && geciciTutanakDosya.url.startsWith('blob:')) URL.revokeObjectURL(geciciTutanakDosya.url);
+      const kaliciBlob = new Blob([file], { type: file.type || (isPdf ? 'application/pdf' : 'image/jpeg') });
+      geciciTutanakDosya = { name: file.name, type: isPdf ? 'pdf' : 'image', blob: kaliciBlob, url: URL.createObjectURL(kaliciBlob) };
+      tutanakDosyaEtiketGuncelle(); ev.target.value = '';
+    }
+
+    function tutanakDosyaTemizle() {
+      if (geciciTutanakDosya.url && geciciTutanakDosya.url.startsWith('blob:')) URL.revokeObjectURL(geciciTutanakDosya.url);
+      geciciTutanakDosya = { name: '', type: '', blob: null, url: '' }; tutanakDosyaEtiketGuncelle();
+    }
+
+    function tutanakDosyaIzle(idx) {
+      const tt = db.tutanaklar[idx]; if (!tt) return;
+      const bellek = kazaMedyaBellek.get(getTutanakDosyaKey(tt, idx)) || kazaMedyaBellek.get(`tt_idx_${idx}`);
+      medyaIzlePencereyiAc({
+        baslik: `${tt.baslik || 'Kurul Toplantı Tutanağı'}`,
+        bilgi: `Tarih: ${trTarih(tt.tarih)} • Katılımcılar: ${tt.katilimcilar || '-'} • Dosya: ${bellek?.name || tt.dosyaAd || 'Tutanak'}`,
+        url: bellek?.url || '', tip: bellek?.type || tt.dosyaTip || 'pdf', ad: bellek?.name || tt.dosyaAd || 'Tutanak'
+      });
+    }
+
+    function tutanakDuzenleByIndex(idx) {
+      const tt = db.tutanaklar[idx]; if (!tt) return;
+      document.getElementById('modalTutanakBaslik').innerText = "Tutanağı & Notu Düzenle";
+      document.getElementById('tt_edit_index').value = idx;
+      document.getElementById('tt_tarih').value = tt.tarih || '';
+      document.getElementById('tt_baslik').value = tt.baslik || '';
+      document.getElementById('tt_katilimcilar').value = tt.katilimcilar || '';
+      document.getElementById('tt_notlar').value = tt.notlar || '';
+      const bellek = kazaMedyaBellek.get(getTutanakDosyaKey(tt, idx)) || kazaMedyaBellek.get(`tt_idx_${idx}`);
+      geciciTutanakDosya = bellek ? { ...bellek } : { name: tt.dosyaAd || '', type: tt.dosyaTip || 'pdf', blob: null, url: '' };
+      tutanakDosyaEtiketGuncelle(); openModal('modal-tutanak');
+    }
+
+    async function tutanakKaydet() {
+      const btn = document.getElementById('btnTutanakKaydet'); if (btn) btn.disabled = true;
+      try {
+        const idx = parseInt(document.getElementById('tt_edit_index').value, 10);
+        const baslik = document.getElementById('tt_baslik').value.trim();
+        const notlar = document.getElementById('tt_notlar').value.trim();
+        if (!baslik && !notlar) { alert("Toplantı başlığı veya not girin."); return; }
+        const mevcutKayit = (idx >= 0 && idx < db.tutanaklar.length) ? db.tutanaklar[idx] : null;
+        const mevcutBellek = mevcutKayit?.dosyaId ? kazaMedyaBellek.get(mevcutKayit.dosyaId) : null;
+        const hasDosya = Boolean(geciciTutanakDosya.name || geciciTutanakDosya.blob || mevcutBellek?.blob);
+        const dosyaId = hasDosya ? (mevcutKayit?.dosyaId || `tt_${Date.now()}_${Math.random().toString(36).slice(2,7)}`) : '';
+        const finalAd = geciciTutanakDosya.name || mevcutBellek?.name || '';
+        const finalTip = geciciTutanakDosya.name ? geciciTutanakDosya.type : (mevcutBellek?.type || 'pdf');
+        if (hasDosya && dosyaId) {
+          const blobToSave = geciciTutanakDosya.blob || mevcutBellek?.blob || null;
+          if (blobToSave) {
+            const kaydedildi = await medyaIdbKaydet(dosyaId, { name: finalAd, type: finalTip, blob: blobToSave });
+            if (!kaydedildi) { alert("Tarayıcı disk depolamasına tutanak dosyası yazılamadı."); return; }
+            if (geciciTutanakDosya.url?.startsWith('blob:')) URL.revokeObjectURL(geciciTutanakDosya.url);
+            kazaMedyaBellek.set(dosyaId, { name: finalAd, type: finalTip, blob: blobToSave, url: URL.createObjectURL(blobToSave) });
+          }
+        } else if (mevcutKayit?.dosyaId) {
+          await medyaIdbSil(mevcutKayit.dosyaId);
+          const silBellek = kazaMedyaBellek.get(mevcutKayit.dosyaId);
+          if (silBellek?.url?.startsWith('blob:')) URL.revokeObjectURL(silBellek.url);
+          kazaMedyaBellek.delete(mevcutKayit.dosyaId);
+        }
+        const kayit = {
+          tarih: document.getElementById('tt_tarih').value || new Date().toISOString().slice(0,10),
+          baslik: baslik || 'Kurul Toplantısı',
+          katilimcilar: document.getElementById('tt_katilimcilar').value.trim(),
+          notlar,
+          dosyaId: hasDosya ? dosyaId : '',
+          dosyaAd: hasDosya ? finalAd : '',
+          dosyaTip: hasDosya ? finalTip : ''
+        };
+        if (idx >= 0 && idx < db.tutanaklar.length) db.tutanaklar[idx] = kayit; else db.tutanaklar.push(kayit);
+        geciciTutanakDosya = { name: '', type: '', blob: null, url: '' };
+        document.getElementById('tt_edit_index').value = "-1";
+        await sync(); tutanakCiz(); closeModal('modal-tutanak');
+      } finally { if (btn) btn.disabled = false; }
+    }
+
+    function tutanakYazdirByIndex(idx) {
+      const tt = db.tutanaklar[idx]; if (!tt) return;
+      const pa = document.getElementById('print-area');
+      pa.innerHTML = `<div style="border-bottom:2px solid #000;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;"><div><h2 style="margin:0;">ECE EGE YAPI A.Ş.</h2><div style="font-size:0.9rem;font-weight:700;">İSG KURULU TOPLANTI TUTANAĞI & KARAR NOTLARI</div></div><div style="text-align:right;font-size:0.85rem;"><div>Tarih: ${trTarih(tt.tarih)}</div><div>Ek Dosya: ${tt.dosyaAd || 'Yok'}</div></div></div><div style="margin-bottom:12px;"><strong>Toplantı No / Konu:</strong> ${tt.baslik || '-'}</div><div style="margin-bottom:14px;"><strong>Katılımcılar:</strong> ${tt.katilimcilar || '-'}</div><div style="border:1px solid #000;padding:14px;min-height:180px;white-space:pre-line;line-height:1.5;font-size:0.9rem;">${tt.notlar || '-'}</div>`;
+      pa.style.display = 'block'; window.print(); pa.style.display = 'none';
+    }
+
+    function tutanakCiz() {
+      const t = document.getElementById('tutanakTablo');
+      const sayac = document.getElementById('tutanakSayacBadge');
+      if (!t) return;
+      const q = normalizeTr(document.getElementById('tutanak_ara')?.value);
+      t.innerHTML = '';
+      let gosterilen = 0;
+      db.tutanaklar.forEach((tt, i) => {
+        if (q && !(normalizeTr(tt.baslik).includes(q) || normalizeTr(tt.notlar).includes(q) || normalizeTr(tt.katilimcilar).includes(q))) return;
+        gosterilen++;
+        const bellek = kazaMedyaBellek.get(getTutanakDosyaKey(tt, i)) || kazaMedyaBellek.get(`tt_idx_${i}`);
+        const dAd = bellek?.name || tt.dosyaAd || '', dTip = bellek?.type || tt.dosyaTip || 'pdf';
+        const dHtml = dAd ? `<button type="button" class="btn-media-view" onclick="tutanakDosyaIzle(${i})" title="${dAd}"><i class="fa-solid ${dTip==='pdf'?'fa-file-pdf':'fa-image'}"></i> Tutanak</button>` : `<span style="color:#94a3b8;">-</span>`;
+        t.innerHTML += `<tr><td><strong>${trTarih(tt.tarih)}</strong></td><td><strong>${tt.baslik||'-'}</strong></td><td class="tutanak-not-hucre">${tt.notlar||'-'}</td><td>${tt.katilimcilar||'-'}</td><td>${dHtml}</td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-print" onclick="tutanakYazdirByIndex(${i})"><i class="fa-solid fa-print"></i></button> <button class="btn-action-edit" onclick="guvenliGorev('tutanak_duzenle',${i})"><i class="fa-solid fa-pen"></i></button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'tutanaklar',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+      });
+      if (!gosterilen) {
+        t.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:16px;color:#64748b;">Henüz toplantı tutanağı veya not eklenmemiş.</td></tr>`;
+      }
+      if (sayac) sayac.innerText = `${gosterilen} Tutanak`;
     }
 
     /* KAZA & MYK LİSTELERİ */
@@ -1992,6 +2177,11 @@
           if (bellek?.url?.startsWith('blob:')) URL.revokeObjectURL(bellek.url);
           kazaMedyaBellek.delete(eKey); kazaMedyaBellek.delete(`eq_idx_${idx}`);
           if (silinenEq?.evrakId) await medyaIdbSil(silinenEq.evrakId);
+        } else if (kat==='tutanaklar') {
+          const silinenTt = db.tutanaklar[idx], tKey = getTutanakDosyaKey(silinenTt, idx), bellek = kazaMedyaBellek.get(tKey) || kazaMedyaBellek.get(`tt_idx_${idx}`);
+          if (bellek?.url?.startsWith('blob:')) URL.revokeObjectURL(bellek.url);
+          kazaMedyaBellek.delete(tKey); kazaMedyaBellek.delete(`tt_idx_${idx}`);
+          if (silinenTt?.dosyaId) await medyaIdbSil(silinenTt.dosyaId);
         }
         db[kat].splice(idx,1); sync(); cizimlerinHepsiniYenile();
       }
@@ -2029,6 +2219,7 @@
       if (anahtar === 'sertifika') return { sayfaAdi: 'MYK_IlkYardim', dosyaAdi: 'ECE_TRAFO_Belgeler.xlsx', satirlar: (ozelListe||db.s).map(x => ({ "Personel": x.ad||'', "Belge": x.tur||'', "Kurum": x.kurum||'', "Bitiş": trTarih(x.bitis) })) };
       if (anahtar === 'kkd') return { sayfaAdi: 'KKD', dosyaAdi: 'ECE_TRAFO_KKD.xlsx', satirlar: (ozelListe||db.kkd).map(x => ({ "Personel": x.personel||'', "Donanım": x.tur||'', "Beden": x.beden||'-', "Adet": x.adet||1, "Teslim": trTarih(x.verilis), "Yenileme": trTarih(x.degisim) })) };
       if (anahtar === 'kurul') return { sayfaAdi: 'ISG_Kurulu', dosyaAdi: 'ECE_TRAFO_ISG_Kurulu.xlsx', satirlar: (ozelListe||getKurulKayitlari().map(x=>x.item)).map(x => ({ "Ad Soyad": x.ad||'', "Görev": x.gorev||'', "Tarih": trTarih(x.tarih), "Tel": x.tel||'' })) };
+      if (anahtar === 'tutanaklar') return { sayfaAdi: 'Kurul_Tutanaklari', dosyaAdi: 'ECE_TRAFO_Kurul_Tutanaklari.xlsx', satirlar: (ozelListe||db.tutanaklar).map(x => ({ "Tarih": trTarih(x.tarih), "Toplantı No / Konu": x.baslik||'', "Katılımcılar": x.katilimcilar||'', "Notlar & Kararlar": x.notlar||'', "Tutanak Dosyası": x.dosyaAd||'-' })) };
       if (anahtar === 'acil_ekip') return { sayfaAdi: 'Acil_Ekipler', dosyaAdi: 'ECE_TRAFO_Acil_Ekipler.xlsx', satirlar: (ozelListe||getAcilEkipKayitlari().map(x=>x.item)).map(x => ({ "Ad Soyad": x.ad||'', "Ekip": x.ekip||'', "Görev": x.gorev||'', "Tel": x.tel||'' })) };
       if (anahtar === 'ekipman') return { sayfaAdi: 'Ekipman', dosyaAdi: 'ECE_TRAFO_Ekipman.xlsx', satirlar: (ozelListe||db.ekipman).map(x => ({ "Ekipman": x.ad||'', "Kategori": x.kat||'', "Kuruluş": x.kurum||'', "Son Kontrol": trTarih(x.son), "Gelecek Kontrol": trTarih(x.gelecek), "Taranmış Evrak": x.evrakAd||'-' })) };
       if (anahtar === 'dof') return { sayfaAdi: 'DOF', dosyaAdi: 'ECE_TRAFO_DOF.xlsx', satirlar: (ozelListe||db.dof).map(x => ({ "Tarih": trTarih(x.tarih), "Bölüm": x.bolum||'', "Tespit": x.tespit||'', "Statü": x.statu||'' })) };
@@ -2038,19 +2229,19 @@
     }
     function tekKategoriExcelIndir(a) { const h = kategoriVerisiHazirla(a); if(!h.satirlar.length) return alert("Kayıt yok."); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(h.satirlar), h.sayfaAdi); XLSX.writeFile(wb, h.dosyaAdi); closeModal('modal-excel-cikti'); }
     function excelSecimModalAc() {
-      const sec = [{key:'personel',ad:'Personel Listesi',say:db.p.length},{key:'sertifika',ad:'İlk Yardım & MYK',say:db.s.length},{key:'kkd',ad:'KKD Zimmet',say:db.kkd.length},{key:'kurul',ad:'İSG Kurulu',say:getKurulKayitlari().length},{key:'acil_ekip',ad:'Acil Durum Ekipleri',say:getAcilEkipKayitlari().length},{key:'ekipman',ad:'Periyodik Kontroller',say:db.ekipman.length},{key:'dof',ad:'Saha DÖF',say:db.dof.length},{key:'kazalar',ad:'İş Kazası & Ramak Kala',say:db.k.length}];
+      const sec = [{key:'personel',ad:'Personel Listesi',say:db.p.length},{key:'sertifika',ad:'İlk Yardım & MYK',say:db.s.length},{key:'kkd',ad:'KKD Zimmet',say:db.kkd.length},{key:'kurul',ad:'İSG Kurulu',say:getKurulKayitlari().length},{key:'tutanaklar',ad:'Kurul Tutanakları',say:db.tutanaklar.length},{key:'acil_ekip',ad:'Acil Durum Ekipleri',say:getAcilEkipKayitlari().length},{key:'ekipman',ad:'Periyodik Kontroller',say:db.ekipman.length},{key:'dof',ad:'Saha DÖF',say:db.dof.length},{key:'kazalar',ad:'İş Kazası & Ramak Kala',say:db.k.length}];
       document.getElementById('excelSecimListesi').innerHTML = sec.map(s=>`<button type="button" class="excel-choice-card" onclick="tekKategoriExcelIndir('${s.key}')"><div><div class="excel-choice-title">${s.ad}</div><div class="excel-choice-sub">${s.say} kayıt</div></div><i class="fa-solid fa-download" style="color:#107c41;"></i></button>`).join('') + `<button type="button" class="excel-choice-card full-span" onclick="excelIndir()"><div><div class="excel-choice-title">Tüm Modülleri Tek Excel Dosyasında İndir</div></div><i class="fa-solid fa-file-export" style="color:#0f766e;"></i></button>`;
       openModal('modal-excel-cikti');
     }
     function excelIndir() {
       const wb = XLSX.utils.book_new();
-      ['personel','sertifika','kkd','kurul','acil_ekip','ekipman','dof','izin','plan','kazalar'].forEach(k => { const h = kategoriVerisiHazirla(k); if(h.satirlar.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(h.satirlar), h.sayfaAdi); });
+      ['personel','sertifika','kkd','kurul','tutanaklar','acil_ekip','ekipman','dof','izin','plan','kazalar'].forEach(k => { const h = kategoriVerisiHazirla(k); if(h.satirlar.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(h.satirlar), h.sayfaAdi); });
       XLSX.writeFile(wb, "ECE_TRAFO_ISG_TUM_RAPOR.xlsx"); closeModal('modal-excel-cikti');
     }
 
-    function cizimlerinHepsiniYenile() { kazaTurleriListesiniDoldur(); mykListeleriniDoldur(); initSidebarState(); initDateLabel(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); acilEkipCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
+    function cizimlerinHepsiniYenile() { kazaTurleriListesiniDoldur(); mykListeleriniDoldur(); initSidebarState(); initDateLabel(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); tutanakCiz(); acilEkipCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
     cizimlerinHepsiniYenile();
-    medyaIdbYukleHepsi().then(() => { ekipmanCiz(); kazaCiz(); });
+    medyaIdbYukleHepsi().then(() => { ekipmanCiz(); kazaCiz(); tutanakCiz(); });
     buluttanYukle();
   </script>
 </body>
