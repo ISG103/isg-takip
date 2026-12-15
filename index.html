@@ -94,50 +94,92 @@
     .auth-pill.locked { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
     .auth-pill.unlocked { background: #dcfce7; color: #15803d; border-color: #86efac; }
 
-    .content { padding: 20px 24px; flex: 1; }
+    .content { padding: 18px 22px; flex: 1; }
     .hidden { display: none !important; }
 
-    /* PROFESYONEL GENEL BAKIŞ */
+    /* GENEL BAKIŞ BANNER & KPI */
     .welcome-banner {
       background: linear-gradient(125deg, #0f172a 0%, #115e59 60%, #0f766e 100%);
-      color: #fff; padding: 20px 24px; border-radius: 12px;
+      color: #fff; padding: 16px 22px; border-radius: 12px;
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .banner-eyebrow {
-      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px;
-      color: #99f6e4; font-weight: 700; margin-bottom: 4px;
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px;
+      color: #99f6e4; font-weight: 700; margin-bottom: 3px;
     }
-    .banner-heading { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.2px; }
-    .banner-meta { font-size: 0.8rem; color: #e2e8f0; margin-top: 4px; }
+    .banner-heading { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.2px; }
+    .banner-meta { font-size: 0.78rem; color: #e2e8f0; margin-top: 3px; }
     .banner-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .class-tag {
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
       display: inline-flex; align-items: center; gap: 6px;
     }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .kpi-card {
       background: #fff; border: 1px solid var(--border-color); border-radius: 10px;
-      padding: 15px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      padding: 13px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
       display: flex; justify-content: space-between; align-items: flex-start;
+      transition: 0.15s;
     }
-    .kpi-label { font-size: 0.74rem; color: var(--slate-600); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
-    .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--slate-900); margin-top: 4px; line-height: 1.1; }
-    .kpi-sub { font-size: 0.72rem; color: #64748b; margin-top: 5px; }
+    .kpi-card.clickable { cursor: pointer; }
+    .kpi-card.clickable:hover { border-color: var(--teal-primary); transform: translateY(-1px); }
+    .kpi-label { font-size: 0.72rem; color: var(--slate-600); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--slate-900); margin-top: 3px; line-height: 1.1; }
+    .kpi-sub { font-size: 0.71rem; color: #64748b; margin-top: 4px; }
     .kpi-icon {
-      width: 38px; height: 38px; border-radius: 9px;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0;
     }
+
+    /* ÜST MYK ŞERİDİ */
+    .myk-top-panel {
+      background: #fff; border: 1px solid #cbd5e1; border-top: 3px solid var(--teal-primary);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .myk-4-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+    @media (max-width: 960px) { .myk-4-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .myk-4-grid { grid-template-columns: 1fr; } }
+    .myk-stat-box {
+      border: 1px solid var(--border-color); border-radius: 9px; padding: 11px 14px;
+      background: #f8fafc; cursor: pointer; transition: 0.15s;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .myk-stat-box:hover { border-color: var(--teal-primary); background: var(--teal-light); }
+
+    /* GENEL BAKIŞ 2 KOLON & ÖZET SATIRLARI */
+    .overview-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .overview-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 980px) { .overview-2col, .overview-3col { grid-template-columns: 1fr; } }
+
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 12px; border-radius: 8px; background: #f8fafc;
+      border: 1px solid #f1f5f9; margin-bottom: 8px; cursor: pointer; transition: 0.15s;
+    }
+    .summary-row:last-child { margin-bottom: 0; }
+    .summary-row:hover { border-color: #cbd5e1; background: #f1f5f9; }
+    .summary-row-left { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 700; color: var(--slate-800); }
+    .summary-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .mini-stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .mini-stat-strip { grid-template-columns: repeat(2, 1fr); } }
+    .mini-stat-pill {
+      background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 8px 10px; text-align: center;
+    }
+    .mini-stat-pill .lbl { font-size: 0.68rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .mini-stat-pill .val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
 
     .card {
       background: #fff; border: 1px solid var(--border-color); border-radius: 10px;
-      padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      padding: 15px 17px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .card-title { font-size: 0.98rem; font-weight: 800; color: var(--slate-900); display: flex; align-items: center; gap: 8px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 0.94rem; font-weight: 800; color: var(--slate-900); display: flex; align-items: center; gap: 8px; }
 
     /* BUTTONS */
     .btn-teal { background: var(--teal-primary); color: #fff; border: none; padding: 8px 14px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
@@ -183,21 +225,7 @@
     .filter-chip { background: #f1f5f9; border: 1px solid #e2e8f0; color: #475569; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
     .filter-chip.active { background: var(--teal-primary); color: #fff; border-color: var(--teal-primary); }
     .filter-input { padding: 6px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.82rem; min-width: 210px; }
-
-    /* DASHBOARD WIDGETS */
-    .dash-grid { display: grid; grid-template-columns: 1.75fr 1.15fr; gap: 16px; align-items: start; }
-    @media (max-width: 980px) { .dash-grid { grid-template-columns: 1fr; } }
-    .myk-featured-card {
-      border: 1px solid #cbd5e1; border-top: 3px solid var(--teal-primary);
-      border-radius: 10px; padding: 14px; background: #fff; margin-bottom: 14px;
-    }
-    .cert-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
-    .cert-mini-card {
-      border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px;
-      cursor: pointer; transition: 0.15s; background: #f8fafc;
-    }
-    .cert-mini-card:hover { border-color: var(--teal-primary); background: var(--teal-light); }
-    .empty-plan { padding: 12px; text-align: center; color: #64748b; font-size: 0.8rem; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1; }
+    .empty-plan { padding: 10px; text-align: center; color: #64748b; font-size: 0.79rem; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1; }
 
     /* MODALS & FORMS */
     .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
@@ -325,52 +353,104 @@
     </header>
 
     <main class="content">
-      <!-- 1. GENEL BAKIŞ -->
+      <!-- 1. GENEL BAKIŞ (YÖNETİCİ ÖZET PANELİ) -->
       <section id="sec-genel">
         <div class="welcome-banner">
           <div>
             <div class="banner-eyebrow">ECE EGE YAPI A.Ş. • TRAFO KAZANI İMALATI</div>
-            <div class="banner-heading">İSG Yönetim ve Mevzuat Takip Paneli</div>
-            <div class="banner-meta">Güncel Tarih: <strong id="todayDateLabel"></strong> • Denetim ve Süre Takip Merkezi</div>
+            <div class="banner-heading">İSG Yönetim Özeti ve Durum Paneli</div>
+            <div class="banner-meta">Tarih: <strong id="todayDateLabel"></strong> • Tüm İSG Modüllerinin Özet Görünümü</div>
           </div>
           <div class="banner-badges">
             <div class="class-tag" id="bannerClassTag"><i class="fa-solid fa-shield-halved"></i> Tehlikeli Sınıf</div>
             <button class="btn-white" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);" onclick="switchNavByName('personel')">
-              <i class="fa-solid fa-user-plus"></i> Personel Yönetimi
+              <i class="fa-solid fa-users"></i> Personeller
             </button>
           </div>
         </div>
 
+        <!-- 1. SIRA: YETKİNLİK & MYK BELGELERİ (EN ÜSTTE) -->
+        <div class="myk-top-panel">
+          <div class="card-header" style="margin-bottom:2px;">
+            <div class="card-title"><i class="fa-solid fa-award" style="color:#0f766e;"></i> Yetkinlik & MYK Belgeli Personel Özeti</div>
+            <button class="btn-white" style="padding:4px 10px;font-size:0.75rem;" onclick="switchNavByName('sertifika')">Tüm Belgeleri Aç</button>
+          </div>
+          <div style="font-size:0.74rem;color:#64748b;">Kategori kartına tıklayarak belgeli personel listesini açabilirsiniz.</div>
+          <div class="myk-4-grid">
+            <div class="myk-stat-box" onclick="belgeListeAc('ilkyardim')">
+              <div>
+                <div style="font-size:0.75rem; color:#475569; font-weight:700;"><i class="fa-solid fa-heart-pulse" style="color:#dc2626;"></i> İlk Yardımcı</div>
+                <div style="font-size:1.5rem; font-weight:800; color:#b91c1c; line-height:1.15; margin-top:3px;" id="stat_ilkyardim">0</div>
+                <div style="font-size:0.71rem; color:#0f766e; font-weight:700; margin-top:2px;" id="req_ilkyardim">Zorunlu: 1</div>
+              </div>
+              <div class="kpi-icon" style="background:#fee2e2;color:#b91c1c;"><i class="fa-solid fa-kit-medical"></i></div>
+            </div>
+            <div class="myk-stat-box" onclick="belgeListeAc('vinc')">
+              <div>
+                <div style="font-size:0.75rem; color:#475569; font-weight:700;"><i class="fa-solid fa-dolly" style="color:#0369a1;"></i> Vinç Operatörü</div>
+                <div style="font-size:1.5rem; font-weight:800; color:#0369a1; line-height:1.15; margin-top:3px;" id="stat_vinc">0</div>
+                <div style="font-size:0.71rem; color:#64748b; margin-top:2px;">MYK / Operatör Belgesi</div>
+              </div>
+              <div class="kpi-icon" style="background:#e0f2fe;color:#0369a1;"><i class="fa-solid fa-dolly"></i></div>
+            </div>
+            <div class="myk-stat-box" onclick="belgeListeAc('kaynak')">
+              <div>
+                <div style="font-size:0.75rem; color:#475569; font-weight:700;"><i class="fa-solid fa-fire-burner" style="color:#c2410c;"></i> Çelik Kaynakçısı</div>
+                <div style="font-size:1.5rem; font-weight:800; color:#c2410c; line-height:1.15; margin-top:3px;" id="stat_kaynak">0</div>
+                <div style="font-size:0.71rem; color:#64748b; margin-top:2px;">MYK Kaynak Belgesi</div>
+              </div>
+              <div class="kpi-icon" style="background:#ffedd5;color:#c2410c;"><i class="fa-solid fa-fire-burner"></i></div>
+            </div>
+            <div class="myk-stat-box" onclick="belgeListeAc('diger')">
+              <div>
+                <div style="font-size:0.75rem; color:#475569; font-weight:700;"><i class="fa-solid fa-id-card" style="color:#334155;"></i> Diğer MYK</div>
+                <div style="font-size:1.5rem; font-weight:800; color:#334155; line-height:1.15; margin-top:3px;" id="stat_diger_myk">0</div>
+                <div style="font-size:0.71rem; color:#64748b; margin-top:2px;">Forklift, Elektrik, vb.</div>
+              </div>
+              <div class="kpi-icon" style="background:#e2e8f0;color:#334155;"><i class="fa-solid fa-id-badge"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SIRA: ANA KPI ÖZET KARTLARI -->
         <div class="kpi-grid">
-          <div class="kpi-card">
+          <div class="kpi-card clickable" onclick="switchNavByName('personel')">
             <div>
               <div class="kpi-label">Aktif Personel</div>
               <div class="kpi-val" id="kpi_personel">0</div>
-              <div class="kpi-sub">Kayıtlı saha & ofis kadrosu</div>
+              <div class="kpi-sub">Toplam kayıtlı kadro</div>
             </div>
             <div class="kpi-icon" style="background:#e0f2fe;color:#0369a1;"><i class="fa-solid fa-users"></i></div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card clickable" onclick="switchNavByName('personel')">
             <div>
               <div class="kpi-label">Evrak / Süre Uyarısı</div>
               <div class="kpi-val" id="kpi_evrak" style="color:#d97706;">0</div>
-              <div class="kpi-sub">30 gün içi veya süresi dolan</div>
+              <div class="kpi-sub">Eksik veya 30g kalan</div>
             </div>
             <div class="kpi-icon" style="background:#fef3c7;color:#b45309;"><i class="fa-solid fa-clock"></i></div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card clickable" onclick="switchNavByName('kazalar')">
+            <div>
+              <div class="kpi-label">İş Kazası / KSO</div>
+              <div class="kpi-val" id="kpi_kaza_ozet" style="color:#dc2626;">0</div>
+              <div class="kpi-sub" id="kpi_kso_ozet">KSO: 0.00 • 0 Gün</div>
+            </div>
+            <div class="kpi-icon" style="background:#fee2e2;color:#b91c1c;"><i class="fa-solid fa-kit-medical"></i></div>
+          </div>
+          <div class="kpi-card clickable" onclick="switchNavByName('dof')">
             <div>
               <div class="kpi-label">Açık DÖF</div>
               <div class="kpi-val" id="kpi_dof" style="color:#dc2626;">0</div>
-              <div class="kpi-sub">Kapatılmamış saha aksiyonu</div>
+              <div class="kpi-sub">Kapatılmamış aksiyon</div>
             </div>
             <div class="kpi-icon" style="background:#fee2e2;color:#b91c1c;"><i class="fa-solid fa-triangle-exclamation"></i></div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card clickable" onclick="switchNavByName('ekipman')">
             <div>
               <div class="kpi-label">Periyodik Ekipman</div>
               <div class="kpi-val" id="kpi_kontrol">0</div>
-              <div class="kpi-sub">Takip edilen iş ekipmanı</div>
+              <div class="kpi-sub" id="kpi_ekipman_uyari">0 kontrol uyarısı</div>
             </div>
             <div class="kpi-icon" style="background:#f3e8ff;color:#7e22ce;"><i class="fa-solid fa-gears"></i></div>
           </div>
@@ -378,71 +458,82 @@
             <div>
               <div class="kpi-label">İSG Uyum Puanı</div>
               <div class="kpi-val" id="kpi_puan" style="color:#0f766e;">100</div>
-              <div class="kpi-sub">Güncel uyum endeksi (/100)</div>
+              <div class="kpi-sub">Genel uyum endeksi</div>
             </div>
             <div class="kpi-icon" style="background:#ccfbf1;color:#0f766e;"><i class="fa-solid fa-chart-simple"></i></div>
           </div>
         </div>
 
-        <div class="dash-grid">
-          <!-- SOL KOLON: ÖNCELİKLİ TAKİP & LİSTELER -->
-          <div class="card">
+        <!-- 3. SIRA: PERSONEL EVRAK EKSİKLİKLERİ ÖZETİ + İŞ KAZALARI İSTATİSTİK ÖZETİ -->
+        <div class="overview-2col">
+          <!-- SOL: PERSONEL EKSİKLİKLERİ ÖZETİ -->
+          <div class="card" style="margin-bottom:0;">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-list-check" style="color:#0f766e;"></i> Operasyonel Takip Merkezi</div>
-              <div class="filter-bar" style="margin-bottom:0;">
-                <button class="filter-chip active" id="flt_prio_all" onclick="setPriorityFilter('all')">Tümü</button>
-                <button class="filter-chip" id="flt_prio_overdue" onclick="setPriorityFilter('overdue')">Süresi Dolan</button>
-                <button class="filter-chip" id="flt_prio_soon" onclick="setPriorityFilter('soon')">30 Gün Kalan</button>
-              </div>
+              <div class="card-title"><i class="fa-solid fa-user-check" style="color:#d97706;"></i> Personel Evrak & Süre Eksiklikleri Özeti</div>
+              <button class="btn-white" style="padding:4px 9px;font-size:0.74rem;" onclick="switchNavByName('personel'); setPersonelFilter('expired');">Listeye Git</button>
             </div>
-            <div class="filter-bar">
-              <button class="filter-chip active" id="tab_btn_genel" onclick="switchDashTab('genel')">Öncelikli Süreler</button>
-              <button class="filter-chip" id="tab_btn_eksik" onclick="switchDashTab('eksik')">Eksik Evraklar</button>
-              <button class="filter-chip" id="tab_btn_kayit" onclick="switchDashTab('kayit')">Son KKD Teslimleri</button>
-            </div>
-            <div id="dash_tab_genel"><div id="priorityListContainer"></div></div>
-            <div id="dash_tab_eksik" class="hidden"><div id="missingDetailsContainer"></div></div>
-            <div id="dash_tab_kayit" class="hidden"><div id="recentKkdContainer"></div></div>
+            <div id="personelEksikOzetKutusu"></div>
           </div>
 
-          <!-- SAĞ KOLON: MYK BELGELERİ EN ÜSTTE -->
-          <div>
-            <div class="myk-featured-card">
-              <div class="card-header" style="margin-bottom:6px;">
-                <div class="card-title"><i class="fa-solid fa-award" style="color:#0f766e;"></i> Yetkinlik & MYK Belgeleri</div>
-                <button class="btn-white" style="padding:4px 9px;font-size:0.74rem;" onclick="switchNavByName('sertifika')">Tümünü Gör</button>
+          <!-- SAĞ: İŞ KAZALARI İSTATİSTİKSEL ÖZETİ -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-chart-line" style="color:#dc2626;"></i> İş Kazaları & Ramak Kala İstatistik Özeti</div>
+              <button class="btn-white" style="padding:4px 9px;font-size:0.74rem;" onclick="switchNavByName('istatistik')">KSO Analizi</button>
+            </div>
+            <div class="mini-stat-strip">
+              <div class="mini-stat-pill">
+                <div class="lbl">İş Kazası</div>
+                <div class="val" id="dash_kaza_is" style="color:#dc2626;">0</div>
               </div>
-              <div style="font-size:0.75rem;color:#64748b;">Kategoriye tıklayarak belgeli personel listesini görüntüleyebilirsiniz.</div>
-              <div class="cert-mini-grid">
-                <div class="cert-mini-card" onclick="belgeListeAc('ilkyardim')">
-                  <div style="font-size:0.73rem; color:#475569; font-weight:700;"><i class="fa-solid fa-heart-pulse" style="color:#dc2626;"></i> İlk Yardımcı</div>
-                  <div style="font-size:1.35rem; font-weight:800; color:#b91c1c; margin-top:2px;" id="stat_ilkyardim">0</div>
-                  <div style="font-size:0.7rem; color:#0f766e; font-weight:700;" id="req_ilkyardim">Zorunlu: 1</div>
-                </div>
-                <div class="cert-mini-card" onclick="belgeListeAc('vinc')">
-                  <div style="font-size:0.73rem; color:#475569; font-weight:700;"><i class="fa-solid fa-dolly" style="color:#0369a1;"></i> Vinç Operatörü</div>
-                  <div style="font-size:1.35rem; font-weight:800; color:#0369a1; margin-top:2px;" id="stat_vinc">0</div>
-                  <div style="font-size:0.7rem; color:#64748b;">MYK / Belge</div>
-                </div>
-                <div class="cert-mini-card" onclick="belgeListeAc('kaynak')">
-                  <div style="font-size:0.73rem; color:#475569; font-weight:700;"><i class="fa-solid fa-fire-burner" style="color:#c2410c;"></i> Çelik Kaynakçısı</div>
-                  <div style="font-size:1.35rem; font-weight:800; color:#c2410c; margin-top:2px;" id="stat_kaynak">0</div>
-                  <div style="font-size:0.7rem; color:#64748b;">MYK / Belge</div>
-                </div>
-                <div class="cert-mini-card" onclick="belgeListeAc('diger')">
-                  <div style="font-size:0.73rem; color:#475569; font-weight:700;"><i class="fa-solid fa-id-card" style="color:#334155;"></i> Diğer MYK</div>
-                  <div style="font-size:1.35rem; font-weight:800; color:#334155; margin-top:2px;" id="stat_diger_myk">0</div>
-                  <div style="font-size:0.7rem; color:#64748b;">Listeyi Gör</div>
-                </div>
+              <div class="mini-stat-pill">
+                <div class="lbl">Ramak Kala</div>
+                <div class="val" id="dash_kaza_ramak" style="color:#d97706;">0</div>
+              </div>
+              <div class="mini-stat-pill">
+                <div class="lbl">Rapor Günü</div>
+                <div class="val" id="dash_kaza_gun" style="color:#4f46e5;">0</div>
+              </div>
+              <div class="mini-stat-pill">
+                <div class="lbl">KSO (10⁶)</div>
+                <div class="val" id="dash_kaza_kso" style="color:#0f766e;">0.00</div>
               </div>
             </div>
+            <div style="position:relative; height:145px; width:100%;">
+              <canvas id="dashKazaMiniChart"></canvas>
+            </div>
+          </div>
+        </div>
 
-            <div class="card">
-              <div class="card-title" style="font-size:0.88rem; margin-bottom:8px;"><i class="fa-solid fa-calendar-day" style="color:#0f766e;"></i> Bugünün Çalışma Planı</div>
-              <div id="todayPlanList"></div>
-              <div class="card-title" style="font-size:0.88rem; margin:14px 0 6px;"><i class="fa-solid fa-clipboard-check" style="color:#dc2626;"></i> Son DÖF Kaydı</div>
-              <div id="lastDofPreview" class="empty-plan">Henüz DÖF kaydı yok</div>
+        <!-- 4. SIRA: DİĞER MODÜLLERİN TEK BAKIŞTA ÖZETİ -->
+        <div class="overview-3col">
+          <!-- KUTU 1: PERİYODİK KONTROLLER & KKD ÖZETİ -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-gears" style="color:#7e22ce;"></i> Ekipman & KKD Durumu</div>
+              <button class="btn-white" style="padding:4px 9px;font-size:0.74rem;" onclick="switchNavByName('ekipman')">Detay</button>
             </div>
+            <div id="dashEkipmanKkdOzet"></div>
+          </div>
+
+          <!-- KUTU 2: DÖF, İŞ İZİNLERİ & KURUL/ACİL EKİP ÖZETİ -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-shield-halved" style="color:#0f766e;"></i> Saha Denetimi & Ekipler</div>
+              <button class="btn-white" style="padding:4px 9px;font-size:0.74rem;" onclick="switchNavByName('acil_ekip')">Ekipler</button>
+            </div>
+            <div id="dashSahaEkipOzet"></div>
+          </div>
+
+          <!-- KUTU 3: BUGÜNÜN PLANI & SON DÖF ÖZETİ -->
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-calendar-day" style="color:#0f766e;"></i> Günlük Plan & Son Kayıt</div>
+              <button class="btn-white" style="padding:4px 9px;font-size:0.74rem;" onclick="switchNavByName('plan')">Plan</button>
+            </div>
+            <div id="todayPlanList"></div>
+            <div style="font-size:0.76rem; font-weight:800; color:#475569; margin:10px 0 5px;">Son DÖF Kaydı</div>
+            <div id="lastDofPreview" class="empty-plan">Henüz DÖF kaydı yok</div>
           </div>
         </div>
       </section>
@@ -662,7 +753,7 @@
         </div>
       </section>
 
-      <!-- 12. İSG İSTATİSTİKLERİ (GELİŞMİŞ KSO / KAO & GRAFİK PANELİ) -->
+      <!-- 12. İSG İSTATİSTİKLERİ (KSO / KAO & GRAFİK PANELİ) -->
       <section id="sec-istatistik" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -1260,10 +1351,10 @@
       return `eq_idx_${fallbackIdx}`;
     }
 
-    let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifPriorityFiltre = 'all', aktifKazaFiltre = 'all', yuklenecekGeciciExcelRows = [];
+    let secilenMevsim = 'kis', aktifPersonelFiltre = 'all', aktifKazaFiltre = 'all', yuklenecekGeciciExcelRows = [];
     let secilenDosyaAdlari = { ek2:'', egitim:'', kkd:'', talimat:'', myk:'', ilkyardim:'' };
     let kazaAylikChartInstance = null, kazaTurChartInstance = null, kazaBolumChartInstance = null;
-    let statAylikKsoChartInstance = null, statYillikKsoChartInstance = null;
+    let statAylikKsoChartInstance = null, statYillikKsoChartInstance = null, dashKazaMiniChartInstance = null;
 
     function trTarih(d) { if(!d) return '-'; const p = String(d).split('-'); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d; }
     function parseTcNo(v) { if(!v && v!==0) return ''; let s = typeof v==='number'?v.toLocaleString('fullwide',{useGrouping:false}):String(v).trim(); return s.replace(/[^0-9]/g,'').slice(0,11); }
@@ -1632,39 +1723,177 @@
       openModal('modal-belge-liste');
     }
 
-    function switchDashTab(tab) { ['genel','eksik','kayit'].forEach(t => { document.getElementById('tab_btn_'+t).classList.toggle('active', t===tab); document.getElementById('dash_tab_'+t).classList.toggle('hidden', t!==tab); }); }
-    function setPriorityFilter(f) { aktifPriorityFiltre = f; ['all','overdue','soon'].forEach(x => document.getElementById('flt_prio_'+x).classList.toggle('active', x===f)); updateSmartDashboard(); }
+    /* GENEL BAKIŞ (ÖZET YÖNETİM PANELİ) GÜNCELLEME */
     function updateSmartDashboard() {
-      const tp = db.p.length, adof = db.dof.filter(x => x.statu !== 'Kapatıldı').length;
-      document.getElementById('kpi_personel').innerText = tp; document.getElementById('kpi_dof').innerText = adof; document.getElementById('kpi_kontrol').innerText = db.ekipman.length;
-      let eks = 0, gec = 0, onc = [], det = [];
+      const tp = db.p.length;
+      const adof = db.dof.filter(x => x.statu !== 'Kapatıldı').length;
+      document.getElementById('kpi_personel').innerText = tp;
+      document.getElementById('kpi_dof').innerText = adof;
+      document.getElementById('kpi_kontrol').innerText = db.ekipman.length;
+
+      // 1. Üst MYK & Yetkinlik Sayıları
+      const iyS = new Set(), vS = new Set(), kS = new Set(), dS = new Set();
+      db.s.forEach(s => {
+        const a = normalizeTr(s.ad);
+        if (!a) return;
+        if (isIlkYardimci(s.tur)) iyS.add(a);
+        else if (isVinc(s.tur)) vS.add(a);
+        else if (isKaynak(s.tur)) kS.add(a);
+        else dS.add(a);
+      });
+      const zIy = Math.ceil(tp / 15) || 1;
+      document.getElementById('stat_ilkyardim').innerText = iyS.size;
+      document.getElementById('stat_vinc').innerText = vS.size;
+      document.getElementById('stat_kaynak').innerText = kS.size;
+      document.getElementById('stat_diger_myk').innerText = dS.size;
+      document.getElementById('req_ilkyardim').innerText = iyS.size >= zIy ? `Yeterli (Zorunlu: ${zIy})` : `Zorunlu: ${zIy} (${zIy - iyS.size} Eksik)`;
+
+      // 2. Personel Evrak & Süre Eksiklikleri Özeti
+      let uyariliPersonel = 0, gecikmisPersonel = 0;
+      let ek2EksikVeyaDolu = 0, egitimEksikVeyaDolu = 0, yaklasan30Gun = 0, talimatEksik = 0;
       db.p.forEach(p => {
         const e = getStatus(p.egitim), s = getStatus(p.saglik);
         if (e.diff <= 30 || s.diff <= 30) {
-          eks++; if (e.diff < 0 || s.diff < 0) gec++;
-          const m = Math.min(e.diff, s.diff);
-          if (aktifPriorityFiltre==='all' || (aktifPriorityFiltre==='overdue'&&m<0) || (aktifPriorityFiltre==='soon'&&m>=0&&m<=30)) {
-            onc.push(`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${p.ad}</strong> <span style="color:#64748b;">(${p.gorev||'-'})</span></div><div>${e.diff<=30?`<span class="badge ${e.cls}">Eğt: ${e.text}</span> `:''}${s.diff<=30?`<span class="badge ${s.cls}">Mua: ${s.text}</span>`:''}</div></div>`);
-          }
-          det.push(`<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${p.ad}</strong> • ${p.tc||'-'}</div><div>${!p.egitim?'<span class="badge badge-danger">Eğitim Yok</span> ':''}${!p.saglik?'<span class="badge badge-danger">Muayene Yok</span>':''}</div></div>`);
+          uyariliPersonel++;
+          if (e.diff < 0 || s.diff < 0) gecikmisPersonel++;
+        }
+        if (s.diff < 0) ek2EksikVeyaDolu++;
+        if (e.diff < 0) egitimEksikVeyaDolu++;
+        if ((s.diff >= 0 && s.diff <= 30) || (e.diff >= 0 && e.diff <= 30)) yaklasan30Gun++;
+        if (!p.tarih_talimat && !(p.dosyalar && p.dosyalar.talimat)) talimatEksik++;
+      });
+
+      document.getElementById('kpi_evrak').innerText = uyariliPersonel;
+      let puan = 100 - (adof * 5) - Math.min(30, Math.round((gecikmisPersonel / (tp || 1)) * 30));
+      document.getElementById('kpi_puan').innerText = puan < 0 ? 0 : puan;
+
+      const eksikOzetEl = document.getElementById('personelEksikOzetKutusu');
+      if (eksikOzetEl) {
+        eksikOzetEl.innerHTML = `
+          <div class="summary-row" onclick="switchNavByName('personel'); setPersonelFilter('expired');">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#dc2626;"></span>EK-2 Sağlık Muayenesi Eksik / Süresi Dolan</div>
+            <span class="badge ${ek2EksikVeyaDolu > 0 ? 'badge-danger' : 'badge-success'}">${ek2EksikVeyaDolu} Personel</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('personel'); setPersonelFilter('expired');">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#dc2626;"></span>Temel İSG Eğitimi Eksik / Süresi Dolan</div>
+            <span class="badge ${egitimEksikVeyaDolu > 0 ? 'badge-danger' : 'badge-success'}">${egitimEksikVeyaDolu} Personel</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('personel'); setPersonelFilter('expired');">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#d97706;"></span>30 Gün İçinde Süresi Dolacak Evraklar</div>
+            <span class="badge ${yaklasan30Gun > 0 ? 'badge-warning' : 'badge-success'}">${yaklasan30Gun} Personel</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('personel');">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#64748b;"></span>İSG Talimat & Tebliğ Formu Eksik</div>
+            <span class="badge ${talimatEksik > 0 ? 'badge-warning' : 'badge-success'}">${talimatEksik} Personel</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('personel'); setPersonelFilter('valid');">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#16a34a;"></span>Tüm İSG Evrakları Tam Olan Kadro</div>
+            <span class="badge badge-success">${Math.max(0, tp - uyariliPersonel)} / ${tp} Personel</span>
+          </div>
+        `;
+      }
+
+      // 3. İş Kazaları & KSO İstatistik Özeti
+      let isKazasiSay = 0, ramakSay = 0, toplamGun = 0;
+      const aylikIs = Array(12).fill(0), aylikRamak = Array(12).fill(0);
+      db.k.forEach(x => {
+        const isR = normalizeTr(x.tur).includes('ramak');
+        if (isR) ramakSay++;
+        else { isKazasiSay++; toplamGun += Number(x.gun) || 0; }
+        if (x.tarih) {
+          const ay = parseInt(String(x.tarih).split('-')[1], 10) - 1;
+          if (ay >= 0 && ay < 12) { if (isR) aylikRamak[ay]++; else aylikIs[ay]++; }
         }
       });
-      document.getElementById('kpi_evrak').innerText = eks;
-      let puan = 100 - (adof * 5) - Math.min(30, Math.round((gec / (tp || 1)) * 30));
-      document.getElementById('kpi_puan').innerText = puan < 0 ? 0 : puan;
-      document.getElementById('priorityListContainer').innerHTML = onc.length ? onc.slice(0,30).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;font-weight:600;"><i class="fa-solid fa-circle-check"></i> Takip gerektiren süre uyarısı bulunmuyor.</div>`;
-      document.getElementById('missingDetailsContainer').innerHTML = det.length ? det.slice(0,40).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;font-weight:600;"><i class="fa-solid fa-circle-check"></i> Tüm personel evrakları güncel.</div>`;
-      document.getElementById('recentKkdContainer').innerHTML = db.kkd.length ? db.kkd.slice(-15).reverse().map(k => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${k.personel}</strong> — ${k.tur} (${k.beden||'-'})</div><span>${trTarih(k.verilis)}</span></div>`).join('') : `<div style="padding:16px;color:#64748b;font-size:0.84rem;">Henüz KKD teslim kaydı bulunmuyor.</div>`;
+      const fiiliSaat = Math.max(1, parseFloat(document.getElementById('stat_fiili_saat')?.value) || ((tp || 50) * 270 * 8));
+      const ksoVal = (isKazasiSay * 1000000) / fiiliSaat;
 
-      const iyS = new Set(), vS = new Set(), kS = new Set(), dS = new Set();
-      db.s.forEach(s => { const a = normalizeTr(s.ad); if (!a) return; if (isIlkYardimci(s.tur)) iyS.add(a); else if (isVinc(s.tur)) vS.add(a); else if (isKaynak(s.tur)) kS.add(a); else dS.add(a); });
-      const zIy = Math.ceil(tp / 15) || 1;
-      document.getElementById('stat_ilkyardim').innerText = iyS.size; document.getElementById('stat_vinc').innerText = vS.size; document.getElementById('stat_kaynak').innerText = kS.size; document.getElementById('stat_diger_myk').innerText = dS.size;
-      document.getElementById('req_ilkyardim').innerText = iyS.size >= zIy ? `Yeterli (Zorunlu: ${zIy})` : `Zorunlu: ${zIy} (${zIy - iyS.size} Eksik)`;
+      document.getElementById('kpi_kaza_ozet').innerText = isKazasiSay;
+      document.getElementById('kpi_kso_ozet').innerText = `KSO: ${ksoVal.toFixed(2)} • ${toplamGun} Gün`;
+      document.getElementById('dash_kaza_is').innerText = isKazasiSay;
+      document.getElementById('dash_kaza_ramak').innerText = ramakSay;
+      document.getElementById('dash_kaza_gun').innerText = toplamGun;
+      document.getElementById('dash_kaza_kso').innerText = ksoVal.toFixed(2);
 
+      const cDashKaza = document.getElementById('dashKazaMiniChart');
+      if (cDashKaza && typeof Chart !== 'undefined') {
+        if (dashKazaMiniChartInstance) dashKazaMiniChartInstance.destroy();
+        dashKazaMiniChartInstance = new Chart(cDashKaza.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+            datasets: [
+              { label: 'İş Kazası', data: aylikIs, backgroundColor: '#dc2626', borderRadius: 4 },
+              { label: 'Ramak Kala', data: aylikRamak, backgroundColor: '#f59e0b', borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } } }, x: { ticks: { font: { size: 10 } } } }
+          }
+        });
+      }
+
+      // 4. Ekipman & KKD Özeti
+      const ekipmanUyarili = db.ekipman.filter(eq => getStatus(eq.gelecek).diff <= 30).length;
+      const kkdUyarili = db.kkd.filter(k => getStatus(k.degisim).diff <= 30).length;
+      document.getElementById('kpi_ekipman_uyari').innerText = `${ekipmanUyarili} kontrol uyarısı`;
+      const eqKkdEl = document.getElementById('dashEkipmanKkdOzet');
+      if (eqKkdEl) {
+        eqKkdEl.innerHTML = `
+          <div class="summary-row" onclick="switchNavByName('ekipman')">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#7e22ce;"></span>Toplam Periyodik Ekipman</div>
+            <span class="badge badge-purple">${db.ekipman.length} Adet</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('ekipman')">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#dc2626;"></span>Kontrolü Yaklaşan / Dolan Ekipman</div>
+            <span class="badge ${ekipmanUyarili > 0 ? 'badge-danger' : 'badge-success'}">${ekipmanUyarili} Uyarı</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('kkd')">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#0284c7;"></span>Aktif KKD Zimmet Kaydı</div>
+            <span class="badge badge-season-kis">${db.kkd.length} Kayıt</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('kkd')">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#d97706;"></span>Yenileme Süresi Gelen KKD</div>
+            <span class="badge ${kkdUyarili > 0 ? 'badge-warning' : 'badge-success'}">${kkdUyarili} Kayıt</span>
+          </div>
+        `;
+      }
+
+      // 5. Saha Denetimi & Ekipler Özeti
+      const kurulSay = getKurulKayitlari().length;
+      const acilSay = getAcilEkipKayitlari().length;
+      const sahaEl = document.getElementById('dashSahaEkipOzet');
+      if (sahaEl) {
+        sahaEl.innerHTML = `
+          <div class="summary-row" onclick="switchNavByName('dof')">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#dc2626;"></span>Açık Saha Uygunsuzluğu (DÖF)</div>
+            <span class="badge ${adof > 0 ? 'badge-danger' : 'badge-success'}">${adof} Açık / ${db.dof.length} Toplam</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('izin')">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#0f766e;"></span>Yüksek Riskli İş İzinleri (PTW)</div>
+            <span class="badge badge-success">${db.izin.length} Aktif İzin</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('kurul')">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#0369a1;"></span>İSG Kurulu Üye Sayısı</div>
+            <span class="badge badge-season-kis">${kurulSay} Üye</span>
+          </div>
+          <div class="summary-row" onclick="switchNavByName('acil_ekip')">
+            <div class="summary-row-left"><span class="summary-dot" style="background:#c2410c;"></span>Acil Durum Ekipleri Kadrosu</div>
+            <span class="badge badge-orange">${acilSay} Personel</span>
+          </div>
+        `;
+      }
+
+      // 6. Bugünün Planı & Son DÖF
       const bugun = new Date().toISOString().slice(0,10), bp = db.plan.filter(x => x.tarih === bugun);
-      document.getElementById('todayPlanList').innerHTML = bp.length ? bp.map(pl => `<div style="background:#f0fdfa;border-left:3px solid var(--teal-primary);padding:8px;border-radius:6px;margin-bottom:6px;font-size:0.82rem;"><strong>${pl.konu}</strong><div style="color:#64748b;font-size:0.74rem;">${pl.not||''}</div></div>`).join('') : `<div class="empty-plan">Bugün için planlanan faaliyet yok</div>`;
-      if (db.dof.length) { const son = db.dof[db.dof.length-1]; document.getElementById('lastDofPreview').innerHTML = `<div style="text-align:left;font-size:0.82rem;"><span class="badge ${son.statu==='Kapatıldı'?'badge-success':'badge-danger'}">${son.statu}</span><div style="font-weight:700;margin-top:4px;">${son.bolum} (${trTarih(son.tarih)})</div><div>${son.tespit}</div></div>`; }
+      document.getElementById('todayPlanList').innerHTML = bp.length ? bp.map(pl => `<div style="background:#f0fdfa;border-left:3px solid var(--teal-primary);padding:7px 9px;border-radius:6px;margin-bottom:6px;font-size:0.8rem;"><strong>${pl.konu}</strong><div style="color:#64748b;font-size:0.73rem;">${pl.not||''}</div></div>`).join('') : `<div class="empty-plan">Bugün için planlanan faaliyet yok (${db.plan.length} toplam plan)</div>`;
+      if (db.dof.length) {
+        const son = db.dof[db.dof.length-1];
+        document.getElementById('lastDofPreview').innerHTML = `<div style="text-align:left;font-size:0.8rem;"><span class="badge ${son.statu==='Kapatıldı'?'badge-success':'badge-danger'}">${son.statu}</span> <strong style="margin-left:4px;">${son.bolum}</strong> <span style="color:#64748b;">(${trTarih(son.tarih)})</span><div style="margin-top:4px;color:#334155;">${son.tespit}</div></div>`;
+      }
     }
 
     /* PERSONEL İŞLEMLERİ */
@@ -2084,7 +2313,7 @@
       r.readAsArrayBuffer(f);
     }
 
-    /* GELİŞMİŞ İSG İSTATİSTİKLERİ & KSO GRAFİK ANALİZİ */
+    /* İSG İSTATİSTİKLERİ & KSO GRAFİK ANALİZİ */
     function istatistikYilListesiDoldur() {
       const sel = document.getElementById('stat_yil_sec');
       if (!sel) return;
@@ -2308,68 +2537,66 @@
         const ad = adK ? r[adK] : ''; if(!ad) return;
         const tc = parseTcNo(r[ks.find(k=>["tckimlikno","tcno","tc","tckn","kimlikno","tckimlik"].includes(normalizeTr(k).replace(/[\.\s_-]/g,'')))]||'');
         const gr = String(r[ks.find(k=>["gorevi","görevi","gorev","pozisyon","unvan"].includes(normalizeTr(k)))]||'').trim();
-        const ib = parseExcelDate(r[ks.find(k=>normalizeTr(k).includes("baslama")||normalizeTr(k).includes("başlama")||normalizeTr(k).includes("giris"))]);
-        const ey = parseExcelDate(r[ks.find(k=>normalizeTr(k).includes("egitim")||normalizeTr(k).includes("eğitim"))]);
-        const sy = parseExcelDate(r[ks.find(k=>normalizeTr(k).includes("saglik")||normalizeTr(k).includes("sağlık")||normalizeTr(k).includes("muayene"))]);
-        const ev = String(r[ks.find(k=>normalizeTr(k).includes("evrak")||normalizeTr(k).includes("klasor")||normalizeTr(k).includes("yol"))]||'').trim();
-        let eg='', sg='';
-        if(ey){ let d=new Date(ey); d.setFullYear(d.getFullYear()+db.ayar.egitimYil); eg=d.toISOString().slice(0,10); }
-        if(sy){ let d=new Date(sy); d.setFullYear(d.getFullYear()+db.ayar.saglikYil); sg=d.toISOString().slice(0,10); }
-        const obj = { ad:String(ad).trim(), tc, gorev:gr, ise_baslama:ib, egitim_yapilis:ey, egitim:eg, saglik_yapilis:sy, saglik:sg, evrak_yolu:ev, sonSezon:'yok' };
-        if(mod==='sifirla'){ yL.push(obj); ek++; } else {
-          let m = tc ? yL.findIndex(x=>x.tc===tc) : -1; if(m===-1) m=yL.findIndex(x=>normalizeTr(x.ad)===normalizeTr(obj.ad));
-          if(m!==-1){ yL[m]={...yL[m],...obj}; gn++; } else { yL.push(obj); ek++; }
-        }
+        const ib = parseExcelDate(r[ks.find(k=>normalizeTr(k).includes("baslama")||normalizeTr(k).includes("giris"))]);
+        const ey = parseExcelDate(r[ks.find(k=>normalizeTr(k).includes("egitim"))]), sy = parseExcelDate(r[ks.find(k=>normalizeTr(k).includes("saglik")||normalizeTr(k).includes("muayene"))]);
+        const ev = String(r[ks.find(k=>normalizeTr(k).includes("evrak")||normalizeTr(k).includes("klasor"))]||'').trim();
+        let eb='', sb='';
+        if(ey){ let d=new Date(ey); d.setFullYear(d.getFullYear()+db.ayar.egitimYil); eb=d.toISOString().slice(0,10); }
+        if(sy){ let d=new Date(sy); d.setFullYear(d.getFullYear()+db.ayar.saglikYil); sb=d.toISOString().slice(0,10); }
+        const hAd=String(ad).trim(), idx=yL.findIndex(x=>(tc&&x.tc===tc)||normalizeTr(x.ad)===normalizeTr(hAd));
+        if(idx>=0){ yL[idx].tc=tc||yL[idx].tc; yL[idx].gorev=gr||yL[idx].gorev; yL[idx].ise_baslama=ib||yL[idx].ise_baslama; if(eb) yL[idx].egitim=eb; if(sb) yL[idx].saglik=sb; if(ev) yL[idx].evrak_yolu=ev; gn++; }
+        else { yL.push({ad:hAd,tc,gorev:gr,ise_baslama:ib,egitim_yapilis:ey,egitim:eb,saglik_yapilis:sy,saglik:sb,durum:'Aktif',evrak_yolu:ev}); ek++; }
       });
-      db.p=yL; sync(); personelCiz(); closeModal('modal-excel-secim'); alert(mod==='sifirla'?`${ek} personel yüklendi!`:`${gn} güncellendi, ${ek} eklendi.`);
+      db.p=yL; sync(); personelCiz(); closeModal('modal-excel-secim'); alert(`Tamamlandı! Eklenen: ${ek}, Güncellenen: ${gn}`);
     }
 
-    function kategoriVerisiHazirla(anahtar, ozelListe = null) {
-      if (anahtar === 'personel') return { sayfaAdi: 'Personel', dosyaAdi: 'ECE_TRAFO_Personel.xlsx', satirlar: (ozelListe||db.p).map(x => ({ "T.C. No": x.tc||'', "Ad Soyad": x.ad||'', "Görevi": x.gorev||'', "İşe Başlama": trTarih(x.ise_baslama), "EK-2 Bitiş": trTarih(x.saglik), "Eğitim Bitiş": trTarih(x.egitim) })) };
-      if (anahtar === 'sertifika') return { sayfaAdi: 'MYK_IlkYardim', dosyaAdi: 'ECE_TRAFO_Belgeler.xlsx', satirlar: (ozelListe||db.s).map(x => ({ "Personel": x.ad||'', "Belge": x.tur||'', "Kurum": x.kurum||'', "Bitiş": trTarih(x.bitis) })) };
-      if (anahtar === 'kkd') return { sayfaAdi: 'KKD', dosyaAdi: 'ECE_TRAFO_KKD.xlsx', satirlar: (ozelListe||db.kkd).map(x => ({ "Personel": x.personel||'', "Donanım": x.tur||'', "Beden": x.beden||'-', "Adet": x.adet||1, "Teslim": trTarih(x.verilis), "Yenileme": trTarih(x.degisim) })) };
-      if (anahtar === 'kurul') return { sayfaAdi: 'ISG_Kurulu', dosyaAdi: 'ECE_TRAFO_ISG_Kurulu.xlsx', satirlar: (ozelListe||getKurulKayitlari().map(x=>x.item)).map(x => ({ "Ad Soyad": x.ad||'', "Görev": x.gorev||'', "Tarih": trTarih(x.tarih), "Tel": x.tel||'' })) };
-      if (anahtar === 'acil_ekip') return { sayfaAdi: 'Acil_Ekipler', dosyaAdi: 'ECE_TRAFO_Acil_Ekipler.xlsx', satirlar: (ozelListe||getAcilEkipKayitlari().map(x=>x.item)).map(x => ({ "Ad Soyad": x.ad||'', "Ekip": x.ekip||'', "Görev": x.gorev||'', "Tel": x.tel||'' })) };
-      if (anahtar === 'ekipman') return { sayfaAdi: 'Ekipman', dosyaAdi: 'ECE_TRAFO_Ekipman.xlsx', satirlar: (ozelListe||db.ekipman).map(x => ({ "Ekipman": x.ad||'', "Kategori": x.kat||'', "Kuruluş": x.kurum||'', "Son Kontrol": trTarih(x.son), "Gelecek Kontrol": trTarih(x.gelecek), "Taranmış Evrak": x.evrakAd||'-' })) };
-      if (anahtar === 'dof') return { sayfaAdi: 'DOF', dosyaAdi: 'ECE_TRAFO_DOF.xlsx', satirlar: (ozelListe||db.dof).map(x => ({ "Tarih": trTarih(x.tarih), "Bölüm": x.bolum||'', "Tespit": x.tespit||'', "Statü": x.statu||'' })) };
-      if (anahtar === 'izin') return { sayfaAdi: 'Is_Izinleri', dosyaAdi: 'ECE_TRAFO_Is_Izinleri.xlsx', satirlar: (ozelListe||db.izin).map(x => ({ "İzin No": x.no||'', "Tür": x.tur||'', "Alan": x.alan||'', "Personel": x.personel||'' })) };
-      if (anahtar === 'plan') return { sayfaAdi: 'Plan', dosyaAdi: 'ECE_TRAFO_Plan.xlsx', satirlar: (ozelListe||db.plan).map(x => ({ "Tarih": trTarih(x.tarih), "Konu": x.konu||'', "Not": x.not||'' })) };
-      return { sayfaAdi: 'Is_Kazalari', dosyaAdi: 'ECE_TRAFO_Is_Kazalari.xlsx', satirlar: (ozelListe||db.k).map(x => ({ "Tarih": trTarih(x.tarih), "İlgili Kişi": x.ad||'', "Tür": x.tur||'', "Bölüm": x.bolum||'', "Kayıp Gün": Number(x.gun)||0, "Ekli Resim": x.resimAd||(x.medyaTip==='image'?x.medyaAd:'')||'-', "Ekli Video / Yol": x.videoAd||x.videoYol||(x.medyaTip==='video'?x.medyaAd:'')||'-' })) };
-    }
-    function tekKategoriExcelIndir(a) { const h = kategoriVerisiHazirla(a); if(!h.satirlar.length) return alert("Kayıt yok."); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(h.satirlar), h.sayfaAdi); XLSX.writeFile(wb, h.dosyaAdi); closeModal('modal-excel-cikti'); }
     function excelSecimModalAc() {
-      const sec = [{key:'personel',ad:'Personel Listesi',say:db.p.length},{key:'sertifika',ad:'İlk Yardım & MYK',say:db.s.length},{key:'kkd',ad:'KKD Zimmet',say:db.kkd.length},{key:'kurul',ad:'İSG Kurulu',say:getKurulKayitlari().length},{key:'acil_ekip',ad:'Acil Durum Ekipleri',say:getAcilEkipKayitlari().length},{key:'ekipman',ad:'Periyodik Kontroller',say:db.ekipman.length},{key:'dof',ad:'Saha DÖF',say:db.dof.length},{key:'kazalar',ad:'İş Kazası & Ramak Kala',say:db.k.length}];
-      document.getElementById('excelSecimListesi').innerHTML = sec.map(s=>`<button type="button" class="excel-choice-card" onclick="tekKategoriExcelIndir('${s.key}')"><div><div class="excel-choice-title">${s.ad}</div><div class="excel-choice-sub">${s.say} kayıt</div></div><i class="fa-solid fa-download" style="color:#107c41;"></i></button>`).join('') + `<button type="button" class="excel-choice-card full-span" onclick="excelIndir()"><div><div class="excel-choice-title">Tüm Modülleri Tek Excel Dosyasında İndir</div></div><i class="fa-solid fa-file-export" style="color:#0f766e;"></i></button>`;
+      const kList = getKurulKayitlari().map(x=>x.item), aList = getAcilEkipKayitlari().map(x=>x.item);
+      const secenekler = [
+        { key:'tumu', baslik:'Tüm İSG Raporu (Çok Sekmeli)', alt:'Tüm modüller tek dosyada', sayim:`${db.p.length} Personel`, full:true },
+        { key:'personel', baslik:'Personel & İSG Özlük Listesi', alt:'Eğitim ve EK-2 tarihleri', sayim:`${db.p.length} Kayıt` },
+        { key:'sertifika', baslik:'İlk Yardım & MYK Belgeleri', alt:'Yetkinlik sertifikaları', sayim:`${db.s.length} Belge` },
+        { key:'kkd', baslik:'KKD & İş Kıyafeti Zimmet', alt:'Veriliş ve yenileme tarihleri', sayim:`${db.kkd.length} Zimmet` },
+        { key:'ekipman', baslik:'Periyodik Ekipman Kontrolleri', alt:'Vinç, kompresör, topraklama', sayim:`${db.ekipman.length} Ekipman` },
+        { key:'dof', baslik:'Saha Denetimi & DÖF', alt:'Açık ve kapalı DÖF kayıtları', sayim:`${db.dof.length} Kayıt` },
+        { key:'kurul', baslik:'İSG Kurulu Üyeleri', alt:'Kurul görev listesi', sayim:`${kList.length} Üye` },
+        { key:'acil_ekip', baslik:'Acil Durum Ekipleri', alt:'Söndürme, kurtarma, ilkyardım', sayim:`${aList.length} Üye` },
+        { key:'kazalar', baslik:'İş Kazaları & Ramak Kala', alt:'Olay, kayıp gün ve dosya bilgisi', sayim:`${db.k.length} Olay` }
+      ];
+      document.getElementById('excelSecimListesi').innerHTML = secenekler.map(o => `<button type="button" class="excel-choice-card ${o.full?'full-span':''}" onclick="excelSeciliDisaAktar('${o.key}')"><div><div class="excel-choice-title">${o.baslik}</div><div class="excel-choice-sub">${o.alt}</div></div><span class="badge badge-success">${o.sayim}</span></button>`).join('');
       openModal('modal-excel-cikti');
     }
-    function excelIndir() {
-      const wb = XLSX.utils.book_new();
-      ['personel','sertifika','kkd','kurul','acil_ekip','ekipman','dof','izin','plan','kazalar'].forEach(k => { const h = kategoriVerisiHazirla(k); if(h.satirlar.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(h.satirlar), h.sayfaAdi); });
-      XLSX.writeFile(wb, "ECE_TRAFO_ISG_TUM_RAPOR.xlsx"); closeModal('modal-excel-cikti');
+    function excelSeciliDisaAktar(tip) {
+      const wb = XLSX.utils.book_new(), bStr = new Date().toISOString().slice(0,10);
+      const ekleSayfa = (ad, veri) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(veri.length?veri:[{"Bilgi":"Kayıt yok"}]), ad);
+      if(tip==='tumu'||tip==='personel') ekleSayfa("Personel", db.p.map(p=>({"Ad Soyad":p.ad,"T.C.":p.tc||"-","Görev":p.gorev||"-","Sağlık Bitiş":trTarih(p.saglik),"Eğitim Bitiş":trTarih(p.egitim)})));
+      if(tip==='tumu'||tip==='sertifika') ekleSayfa("MYK_IlkYardim", db.s.map(s=>({"Personel":s.ad,"Belge":s.tur,"Kurum":s.kurum||"-","Bitiş":trTarih(s.bitis)})));
+      if(tip==='tumu'||tip==='kkd') ekleSayfa("KKD_Zimmet", db.kkd.map(k=>({"Personel":k.personel,"Donanım":k.tur,"Adet":k.adet||1,"Veriliş":trTarih(k.verilis),"Yenileme":trTarih(k.degisim)})));
+      if(tip==='tumu'||tip==='ekipman') ekleSayfa("Periyodik_Kontrol", db.ekipman.map(e=>({"Ekipman":e.ad,"Kategori":e.kat,"Son Kontrol":trTarih(e.son),"Gelecek":trTarih(e.gelecek),"Kuruluş":e.kurum||"-","Evrak":e.evrakAd||"-"})));
+      if(tip==='tumu'||tip==='dof') ekleSayfa("DOF", db.dof.map(d=>({"Tarih":trTarih(d.tarih),"Bölüm":d.bolum,"Tespit":d.tespit,"Aksiyon":d.aksiyon,"Statü":d.statu})));
+      if(tip==='tumu'||tip==='kurul') ekleSayfa("ISG_Kurulu", getKurulKayitlari().map(({item:k})=>({"Ad Soyad":k.ad,"Görev":k.gorev,"Tarih":trTarih(k.tarih),"Telefon":k.tel||"-"})));
+      if(tip==='tumu'||tip==='acil_ekip') ekleSayfa("Acil_Durum_Ekipleri", getAcilEkipKayitlari().map(({item:k})=>({"Ad Soyad":k.ad,"Ekip":k.ekip,"Görev":k.gorev,"Telefon":k.tel||"-"})));
+      if(tip==='tumu'||tip==='kazalar') ekleSayfa("Is_Kazalari", db.k.map(x=>({"Tarih":trTarih(x.tarih),"İlgili":x.ad,"Tür":x.tur,"Bölüm":x.bolum,"Kayıp Gün":x.gun||0,"Resim":x.resimAd||"-","Video":x.videoAd||x.videoYol||"-"})));
+      XLSX.writeFile(wb, `ECE_TRAFO_ISG_${tip.toUpperCase()}_${bStr}.xlsx`); closeModal('modal-excel-cikti');
     }
 
     function cizimlerinHepsiniYenile() {
-      kazaTurleriListesiniDoldur();
-      mykListeleriniDoldur();
+      personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); acilEkipCiz(); ekipmanCiz(); dofCiz(); izinCiz(); kazaCiz(); planCiz(); updateSmartDashboard();
+      istatistikYilListesiDoldur(); hesaplaIstatistik();
+      document.getElementById('bannerClassTag').innerHTML = `<i class="fa-solid fa-shield-halved"></i> ${db.ayar.baslik} Sınıf`;
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
       initSidebarState();
       initBannerDate();
-      updateSmartDashboard();
-      personelCiz();
-      sertifikaCiz();
-      kkdCiz();
-      kurulCiz();
-      acilEkipCiz();
-      ekipmanCiz();
-      planCiz();
-      dofCiz();
-      izinCiz();
-      kazaCiz();
-      istatistikYilListesiDoldur();
-      hesaplaIstatistik();
-    }
-    cizimlerinHepsiniYenile();
-    medyaIdbYukleHepsi().then(() => { ekipmanCiz(); kazaCiz(); });
-    buluttanYukle();
+      mykListeleriniDoldur();
+      kazaTurleriListesiniDoldur();
+      guncelleAuthBadge();
+      sinifSec(db.ayar.sinif);
+      await medyaIdbYukleHepsi();
+      cizimlerinHepsiniYenile();
+      buluttanYukle();
+    });
   </script>
 </body>
 </html>
