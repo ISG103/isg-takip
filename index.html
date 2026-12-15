@@ -14,54 +14,52 @@
       --teal-light: #f0fdfa;
       --slate-900: #0f172a;
       --slate-800: #1e293b;
-      --slate-700: #334155;
       --slate-600: #475569;
-      --slate-500: #64748b;
       --slate-400: #94a3b8;
       --border-color: #e2e8f0;
-      --bg-main: #f1f5f9;
-      --surface: #ffffff;
-      --radius-lg: 12px;
-      --radius-md: 8px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --bg-main: #f8fafc;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-main); color: var(--slate-800); display: flex; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg-main); color: var(--slate-800); display: flex; min-height: 100vh; }
 
     /* SOL PANEL (AÇILIR KAPANIR DÜZEN) */
     .sidebar {
-      width: 258px;
-      background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      width: 256px;
+      background: #0f172a;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
       transition: width 0.22s ease;
       flex-shrink: 0;
       border-right: 1px solid #1e293b;
-      z-index: 20;
     }
-    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed {
+      width: 72px;
+    }
     .brand-box {
-      height: 66px;
+      height: 64px;
       padding: 0 16px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid #1e293b;
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 11px;
+      gap: 10px;
       overflow: hidden;
       white-space: nowrap;
     }
-    .sidebar.collapsed .brand-box { justify-content: center; padding: 0 8px; }
+    .sidebar.collapsed .brand-box {
+      justify-content: center;
+      padding: 0 8px;
+    }
     .sidebar.collapsed .brand-text,
-    .sidebar.collapsed .nav-text { display: none; }
+    .sidebar.collapsed .nav-text {
+      display: none;
+    }
     .brand-logo-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.24), rgba(15, 118, 110, 0.35));
-      border: 1px solid rgba(94, 234, 212, 0.25);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(20, 184, 166, 0.16);
       color: #5eead4;
       display: inline-flex;
       align-items: center;
@@ -69,9 +67,26 @@
       font-size: 1.05rem;
       flex-shrink: 0;
     }
-    .brand-title { font-weight: 800; font-size: 0.95rem; color: #f8fafc; letter-spacing: 0.3px; line-height: 1.15; }
-    .brand-sub { font-size: 0.7rem; color: #94a3b8; margin-top: 2px; font-weight: 600; }
-    .nav-list { padding: 12px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #5eead4;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .nav-list {
+      padding: 12px 10px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
     .nav-item {
       display: flex;
       align-items: center;
@@ -80,16 +95,35 @@
       border-radius: 8px;
       color: #cbd5e1;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      transition: all 0.16s ease;
+      transition: background 0.16s ease, color 0.16s ease;
       white-space: nowrap;
     }
-    .sidebar.collapsed .nav-item { justify-content: center; padding: 11px 0; gap: 0; }
-    .nav-item:hover { background: rgba(30, 41, 59, 0.85); color: #ffffff; }
-    .nav-item.active { background: var(--teal-primary); color: #ffffff; box-shadow: 0 2px 8px rgba(15, 118, 110, 0.35); }
-    .nav-item i { width: 20px; text-align: center; font-size: 0.94rem; flex-shrink: 0; }
-    .sidebar-footer { padding: 10px; border-top: 1px solid rgba(148, 163, 184, 0.14); background: #090e1a; }
+    .sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding: 11px 0;
+      gap: 0;
+    }
+    .nav-item:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    .nav-item.active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .nav-item i {
+      width: 20px;
+      text-align: center;
+      font-size: 0.96rem;
+      flex-shrink: 0;
+    }
+    .sidebar-footer {
+      padding: 10px;
+      border-top: 1px solid #1e293b;
+      background: #0b1120;
+    }
     .btn-toggle-side {
       width: 100%;
       background: #1e293b;
@@ -105,119 +139,59 @@
       justify-content: center;
       gap: 8px;
       white-space: nowrap;
-      transition: background 0.15s ease;
     }
-    .btn-toggle-side:hover { background: #334155; }
+    .btn-toggle-side:hover {
+      background: #334155;
+    }
 
     /* MAIN AREA */
     .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border-color);
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-sm);
-    }
-    .search-box {
-      display: flex;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 7px 12px;
-      width: 310px;
-      max-width: 100%;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .search-box:focus-within { border-color: var(--teal-primary); background: #fff; }
-    .search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 0.84rem; margin-left: 8px; color: var(--slate-800); }
+    .topbar { background: #fff; border-bottom: 1px solid var(--border-color); padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .search-box { display: flex; align-items: center; background: #f1f5f9; border-radius: 8px; padding: 6px 12px; width: 280px; max-width: 100%; }
+    .search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 0.84rem; margin-left: 8px; }
     .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .status-pill { padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
-    .auth-pill { cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; }
-    .auth-pill.locked { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
-    .auth-pill.locked:hover { background: #f1f5f9; }
+    .status-pill { padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .auth-pill { cursor: pointer; border: 1px solid transparent; }
+    .auth-pill.locked { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
     .auth-pill.unlocked { background: #dcfce7; color: #15803d; border-color: #86efac; }
 
-    .content { padding: 22px 26px; flex: 1; max-width: 1680px; width: 100%; margin: 0 auto; }
+    .content { padding: 20px 24px; flex: 1; }
     .hidden { display: none !important; }
 
     /* BANNER & CARDS */
-    .welcome-banner {
-      background: linear-gradient(125deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
-      color: #fff;
-      padding: 20px 24px;
-      border-radius: var(--radius-lg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-md);
-    }
-    .class-tag {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      backdrop-filter: blur(4px);
-    }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .kpi-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
-    .kpi-label { font-size: 0.73rem; color: var(--slate-500); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-val { font-size: 1.72rem; font-weight: 800; color: var(--slate-900); margin-top: 5px; line-height: 1.1; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; }
-    .card-title { font-size: 0.98rem; font-weight: 800; color: var(--slate-900); display: flex; align-items: center; gap: 8px; }
+    .welcome-banner { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; padding: 18px 22px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .class-tag { background: rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 15px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .kpi-label { font-size: 0.76rem; color: var(--slate-600); font-weight: 700; text-transform: uppercase; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--slate-900); margin-top: 4px; }
+    .card { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 1rem; font-weight: 800; color: var(--slate-900); display: flex; align-items: center; gap: 8px; }
 
     /* BUTTONS */
-    .btn-teal { background: var(--teal-primary); color: #fff; border: none; padding: 8px 14px; border-radius: var(--radius-md); font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s ease; }
+    .btn-teal { background: var(--teal-primary); color: #fff; border: none; padding: 8px 14px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-teal:hover { background: var(--teal-dark); }
-    .btn-white { background: #fff; color: var(--slate-800); border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: var(--radius-md); font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s ease; }
+    .btn-white { background: #fff; color: var(--slate-800); border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-white:hover { background: #f8fafc; }
-    .btn-excel { background: #107c41; color: #fff; border: none; padding: 8px 13px; border-radius: var(--radius-md); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s ease; }
-    .btn-excel:hover { background: #0c6233; }
-    .btn-danger-soft { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 7px 12px; border-radius: var(--radius-md); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-danger-soft:hover { background: #fee2e2; }
-    .btn-action-edit { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 5px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-    .btn-action-del { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 5px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-    .btn-action-print { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; padding: 5px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-    .btn-action-folder { background: #fefce8; color: #a16207; border: 1px solid #fde047; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .btn-media-view { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; padding: 4px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-excel { background: #107c41; color: #fff; border: none; padding: 8px 13px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-danger-soft { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 7px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-action-edit { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 8px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .btn-action-del { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 4px 8px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .btn-action-print { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; padding: 4px 8px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .btn-action-folder { background: #fefce8; color: #a16207; border: 1px solid #fde047; padding: 3px 7px; border-radius: 5px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .btn-media-view { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; padding: 4px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin: 1px; }
     .btn-media-view:hover { background: #d1fae5; }
+    .btn-video-view { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; padding: 4px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin: 1px; }
+    .btn-video-view:hover { background: #dbeafe; }
 
     /* TABLES & BADGES */
-    .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid #f1f5f9; }
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th { background: #f8fafc; color: var(--slate-600); font-weight: 700; text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-color); white-space: nowrap; font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    th { background: #f1f5f9; color: var(--slate-600); font-weight: 700; text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
     td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f8fafc; }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
     .badge-success { background: #dcfce7; color: #15803d; }
     .badge-warning { background: #fef3c7; color: #b45309; }
     .badge-danger { background: #fee2e2; color: #b91c1c; }
@@ -235,34 +209,30 @@
     .cert-diger { background: #f1f5f9; color: #334155; }
 
     /* FILTERS & TABS */
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-    .filter-chip { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
-    .filter-chip:hover { background: #f1f5f9; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .filter-chip { background: #f1f5f9; border: 1px solid #e2e8f0; color: #475569; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
     .filter-chip.active { background: var(--teal-primary); color: #fff; border-color: var(--teal-primary); }
-    .filter-input { padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.82rem; min-width: 220px; outline: none; }
-    .filter-input:focus { border-color: var(--teal-primary); }
+    .filter-input { padding: 6px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.82rem; min-width: 210px; }
 
     /* DASHBOARD WIDGETS */
-    .dash-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 980px) { .dash-grid { grid-template-columns: 1fr; } }
+    .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    @media (max-width: 960px) { .dash-grid { grid-template-columns: 1fr; } }
     .cert-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    .cert-mini-card { border: 1px solid var(--border-color); border-radius: 9px; padding: 11px 13px; cursor: pointer; transition: all 0.15s ease; background: #fff; }
+    .cert-mini-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: 0.15s; background: #fff; }
     .cert-mini-card:hover { border-color: var(--teal-primary); background: var(--teal-light); }
-    .empty-plan { padding: 14px; text-align: center; color: #64748b; font-size: 0.82rem; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1; }
+    .empty-plan { padding: 14px; text-align: center; color: #94a3b8; font-size: 0.82rem; background: #f8fafc; border-radius: 8px; }
 
     /* MODALS & FORMS */
-    .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .modal.active { display: flex; }
-    .modal-content { background: #fff; border-radius: 12px; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 22px 24px; box-shadow: 0 20px 45px rgba(15,23,42,0.22); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 16px; }
-    .modal-header h3 { font-size: 1rem; font-weight: 800; color: var(--slate-900); }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 14px; margin-top: 16px; }
+    .modal-content { background: #fff; border-radius: 12px; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 20px 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 14px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 16px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--slate-600); margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.84rem; color: var(--slate-800); outline: none; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal-primary); }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.84rem; }
 
     /* EVRAK CARDS IN PERSONEL MODAL */
     .evrak-card { border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
@@ -277,14 +247,18 @@
     .s-mini-btn.sel-kis { background: #0284c7; color: #fff; border-color: #0284c7; }
     .s-mini-btn.sel-yaz { background: #d97706; color: #fff; border-color: #d97706; }
 
-    /* MEDIA UPLOAD */
-    .media-upload-box { border: 1.5px dashed #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 10px 12px; }
+    /* MEDIA UPLOAD & PREVIEW */
+    .media-dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) { .media-dual-grid { grid-template-columns: 1fr; } }
+    .media-upload-box { border: 1.5px dashed #94a3b8; background: #f8fafc; border-radius: 8px; padding: 10px 12px; }
+    .media-box-title { font-size: 0.78rem; font-weight: 800; color: var(--slate-800); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .media-preview-box { margin-top: 8px; background: #0f172a; border-radius: 8px; padding: 8px; text-align: center; }
+    .media-preview-box img, .media-preview-box video { max-width: 100%; max-height: 180px; border-radius: 6px; }
 
     /* SINIF CARDS & ACİL EKİP */
     .sinif-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
     @media (max-width: 760px) { .sinif-grid { grid-template-columns: 1fr; } }
-    .sinif-card { border: 2px solid #e2e8f0; border-radius: 10px; padding: 16px; cursor: pointer; background: #fff; transition: all 0.15s ease; }
-    .sinif-card:hover { border-color: #94a3b8; }
+    .sinif-card { border: 2px solid #e2e8f0; border-radius: 10px; padding: 16px; cursor: pointer; background: #fff; }
     .sinif-card.selected { border-color: var(--teal-primary); background: var(--teal-light); }
     .ekip-color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .ekip-color-btn { padding: 8px 10px; border-radius: 7px; border: 2px solid transparent; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
@@ -367,8 +341,8 @@
       <section id="sec-genel">
         <div class="welcome-banner">
           <div>
-            <div id="greetingText" style="font-size:1.18rem; letter-spacing:0.1px;">Merhaba, <strong>Adil</strong> 👋</div>
-            <div style="font-size:0.82rem; opacity:0.92; margin-top:4px;">ECE EGE YAPI A.Ş. • Trafo Kazanı İmalatı İSG Yönetim Paneli (<span id="todayDateLabel"></span>)</div>
+            <div id="greetingText" style="font-size:1.15rem;">Merhaba, <strong>Adil</strong> 👋</div>
+            <div style="font-size:0.8rem; opacity:0.9; margin-top:2px;">ECE EGE YAPI A.Ş. • Trafo Kazanı İmalatı İSG Yönetim Paneli (<span id="todayDateLabel"></span>)</div>
           </div>
           <div class="class-tag" id="bannerClassTag"><i class="fa-solid fa-triangle-exclamation"></i> Tehlikeli</div>
         </div>
@@ -406,28 +380,28 @@
               <div class="cert-mini-grid">
                 <div class="cert-mini-card" onclick="belgeListeAc('ilkyardim')">
                   <div style="font-size:0.74rem; color:#64748b; font-weight:700;">İlk Yardımcı</div>
-                  <div style="font-size:1.32rem; font-weight:800; color:#b91c1c; margin-top:2px;" id="stat_ilkyardim">0</div>
-                  <div style="font-size:0.7rem; color:#0f766e; font-weight:700; margin-top:2px;" id="req_ilkyardim">Zorunlu: 1</div>
+                  <div style="font-size:1.3rem; font-weight:800; color:#b91c1c;" id="stat_ilkyardim">0</div>
+                  <div style="font-size:0.7rem; color:#0f766e; font-weight:700;" id="req_ilkyardim">Zorunlu: 1</div>
                 </div>
                 <div class="cert-mini-card" onclick="belgeListeAc('vinc')">
                   <div style="font-size:0.74rem; color:#64748b; font-weight:700;">Vinç Operatörü</div>
-                  <div style="font-size:1.32rem; font-weight:800; color:#0369a1; margin-top:2px;" id="stat_vinc">0</div>
-                  <div style="font-size:0.7rem; color:#64748b; margin-top:2px;">MYK / Belge</div>
+                  <div style="font-size:1.3rem; font-weight:800; color:#0369a1;" id="stat_vinc">0</div>
+                  <div style="font-size:0.7rem; color:#64748b;">MYK / Belge</div>
                 </div>
                 <div class="cert-mini-card" onclick="belgeListeAc('kaynak')">
                   <div style="font-size:0.74rem; color:#64748b; font-weight:700;">Çelik Kaynakçısı</div>
-                  <div style="font-size:1.32rem; font-weight:800; color:#c2410c; margin-top:2px;" id="stat_kaynak">0</div>
-                  <div style="font-size:0.7rem; color:#64748b; margin-top:2px;">MYK / Belge</div>
+                  <div style="font-size:1.3rem; font-weight:800; color:#c2410c;" id="stat_kaynak">0</div>
+                  <div style="font-size:0.7rem; color:#64748b;">MYK / Belge</div>
                 </div>
                 <div class="cert-mini-card" onclick="belgeListeAc('diger')">
                   <div style="font-size:0.74rem; color:#64748b; font-weight:700;">Diğer MYK</div>
-                  <div style="font-size:1.32rem; font-weight:800; color:#334155; margin-top:2px;" id="stat_diger_myk">0</div>
-                  <div style="font-size:0.7rem; color:#64748b; margin-top:2px;">Listeyi Gör</div>
+                  <div style="font-size:1.3rem; font-weight:800; color:#334155;" id="stat_diger_myk">0</div>
+                  <div style="font-size:0.7rem; color:#64748b;">Listeyi Gör</div>
                 </div>
               </div>
               <div class="card-title" style="font-size:0.88rem; margin-bottom:8px;"><i class="fa-solid fa-calendar-day" style="color:#0f766e;"></i> Bugünün Planı</div>
               <div id="todayPlanList"></div>
-              <div class="card-title" style="font-size:0.88rem; margin:14px 0 6px;"><i class="fa-solid fa-clipboard-check" style="color:#dc2626;"></i> Son DÖF Kaydı</div>
+              <div class="card-title" style="font-size:0.88rem; margin:12px 0 6px;"><i class="fa-solid fa-clipboard-check" style="color:#dc2626;"></i> Son DÖF Kaydı</div>
               <div id="lastDofPreview" class="empty-plan">Henüz DÖF kaydı yok</div>
             </div>
           </div>
@@ -588,7 +562,7 @@
         </div>
       </section>
 
-      <!-- 10. İŞ KAZASI & RAMAK KALA (SADELEŞTİRİLMİŞ FORM & TABLO) -->
+      <!-- 10. İŞ KAZASI & RAMAK KALA (RESİM & VİDEO KALICI DESTEKLİ) -->
       <section id="sec-kazalar" class="hidden">
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Toplam Olay</div><div class="kpi-val" id="kaza_kpi_toplam">0</div></div>
@@ -624,7 +598,7 @@
 
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Tarih</th><th>İlgili Personel / Bildiren</th><th>Olay / Kaza Türü</th><th>Bölüm / Açıklama</th><th>Kayıp Gün</th><th style="text-align:center;">İşlem</th></tr></thead>
+              <thead><tr><th>Tarih</th><th>İlgili Personel / Bildiren</th><th>Olay / Kaza Türü</th><th>Bölüm / Açıklama</th><th>Kayıp Gün</th><th>Resim & Video</th><th style="text-align:center;">İşlem</th></tr></thead>
               <tbody id="kazaTablo"></tbody>
             </table>
           </div>
@@ -690,11 +664,11 @@
     </main>
   </div>
 
-  <!-- MODAL: PERİYODİK EVRAK İZLEME -->
+  <!-- MODAL: MEDYA & PERİYODİK EVRAK İZLEME -->
   <div class="modal" id="modal-medya-izle">
     <div class="modal-content" style="max-width:740px;">
       <div class="modal-header">
-        <h3 id="medyaIzleBaslik">Evrak Görüntüleyici</h3>
+        <h3 id="medyaIzleBaslik">Olay / Evrak Kanıtı</h3>
         <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-medya-izle')"></i>
       </div>
       <div id="medyaIzleBilgi" style="font-size:0.8rem; color:#475569; margin-bottom:10px; font-weight:600;"></div>
@@ -921,7 +895,7 @@
     </div>
   </div>
 
-  <!-- MODAL: EKİPMAN -->
+  <!-- MODAL: EKİPMAN (TARANMIŞ EVRAK DOSYASI DESTEKLİ) -->
   <div class="modal" id="modal-ekipman">
     <div class="modal-content" style="max-width:520px;">
       <div class="modal-header"><h3 id="modalEkipmanBaslik">Periyodik Ekipman Kontrolü</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-ekipman')"></i></div>
@@ -952,19 +926,51 @@
     </div>
   </div>
 
-  <!-- MODAL: İŞ KAZASI / RAMAK KALA (SADELEŞTİRİLMİŞ) -->
+  <!-- MODAL: İŞ KAZASI / RAMAK KALA (AYRI RESİM & VİDEO EKLEME ALANLI) -->
   <div class="modal" id="modal-kaza">
-    <div class="modal-content" style="max-width:520px;">
+    <div class="modal-content" style="max-width:640px;">
       <div class="modal-header"><h3 id="modalKazaBaslik">İş Kazası / Ramak Kala Kaydı</h3><i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('modal-kaza')"></i></div>
       <input type="hidden" id="k_edit_index" value="-1">
       <div class="form-grid-2">
-        <div class="form-group"><label>Tarih *</label><input type="date" id="k_tarih"></div>
+        <div class="form-group"><label>Tarih</label><input type="date" id="k_tarih"></div>
         <div class="form-group"><label>Kayıp Gün</label><input type="number" id="k_gun" value="0" min="0"></div>
       </div>
-      <div class="form-group"><label>İlgili Personel / Bildiren *</label><input type="text" id="k_ad" list="personelListesiDatalist" placeholder="Ad Soyad veya Saha Gözlemi"></div>
-      <div class="form-group"><label>Olay / Kaza Türü *</label><select id="k_tur_sec" onchange="kazaTuruSecimDegisti()"></select></div>
-      <div class="form-group hidden" id="k_ozel_tur_kutusu"><label>Özel / Diğer Kaza Türü Yazın *</label><input type="text" id="k_ozel_tur"></div>
+      <div class="form-group"><label>İlgili Personel / Bildiren</label><input type="text" id="k_ad" list="personelListesiDatalist" placeholder="Ad Soyad veya Saha Gözlemi"></div>
+      <div class="form-group"><label>Olay / Kaza Türü</label><select id="k_tur_sec" onchange="kazaTuruSecimDegisti()"></select></div>
+      <div class="form-group hidden" id="k_ozel_tur_kutusu"><label>Özel / Diğer Kaza Türü Yazın</label><input type="text" id="k_ozel_tur"></div>
       <div class="form-group"><label>Bölüm / Açıklama</label><input type="text" id="k_bolum" placeholder="Örn: Trafo Kazanı İmalatı / Kaynak Hattı"></div>
+
+      <!-- AYRI RESİM VE VİDEO EKLEME ALANLARI -->
+      <div class="form-group">
+        <label>Olay Kanıtları — Resim & Video Ekleme (İsteğe Bağlı)</label>
+        <div class="media-dual-grid">
+          <!-- RESİM EKLEME KUTUSU -->
+          <div class="media-upload-box">
+            <div class="media-box-title"><i class="fa-solid fa-image" style="color:#0f766e;"></i> Resim Ekle</div>
+            <input type="file" id="k_resim_input" accept="image/*" style="display:none;" onchange="kazaResimSecildi(event)">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-white" onclick="document.getElementById('k_resim_input').click()"><i class="fa-solid fa-camera" style="color:#0f766e;"></i> Resim Seç</button>
+              <button type="button" class="btn-danger-soft" style="padding:5px 9px;font-size:0.74rem;" onclick="kazaResimTemizle()"><i class="fa-solid fa-trash"></i> Sil</button>
+            </div>
+            <div id="k_resim_adi" style="font-size:0.74rem; font-weight:700; color:#047857; margin-top:6px; word-break:break-all;">Resim seçilmedi</div>
+            <div class="media-preview-box hidden" id="k_resim_onizleme"></div>
+          </div>
+
+          <!-- VİDEO EKLEME KUTUSU (DOSYA VEYA ORTAK AĞ YOLU / LİNK) -->
+          <div class="media-upload-box">
+            <div class="media-box-title"><i class="fa-solid fa-video" style="color:#1d4ed8;"></i> Video Ekle</div>
+            <input type="file" id="k_video_input" accept="video/*" style="display:none;" onchange="kazaVideoSecildi(event)">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+              <button type="button" class="btn-white" onclick="document.getElementById('k_video_input').click()"><i class="fa-solid fa-film" style="color:#1d4ed8;"></i> Video Seç</button>
+              <button type="button" class="btn-danger-soft" style="padding:5px 9px;font-size:0.74rem;" onclick="kazaVideoTemizle()"><i class="fa-solid fa-trash"></i> Sil</button>
+            </div>
+            <input type="text" id="k_video_yol" placeholder="Ortak ağ yolu veya video linki (opsiyonel)" oninput="kazaVideoYolDegisti()" style="font-size:0.76rem;padding:6px 8px;">
+            <div id="k_video_adi" style="font-size:0.74rem; font-weight:700; color:#1d4ed8; margin-top:6px; word-break:break-all;">Video seçilmedi</div>
+            <div class="media-preview-box hidden" id="k_video_onizleme"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="modal-footer">
         <button type="button" class="btn-white" onclick="closeModal('modal-kaza')">Vazgeç</button>
         <button type="button" class="btn-teal" id="btnKazaKaydet" onclick="kazaEkle()">Kaydet</button>
@@ -1018,11 +1024,13 @@
       ayar: JSON.parse(localStorage.getItem('isg_ayar')) || { sinif:'tehlikeli', egitimYil:2, saglikYil:3, baslik:'Tehlikeli' }
     };
 
-    /* PERİYODİK EVRAK DEPOSU (IndexedDB) */
+    /* KALICI MEDYA & PERİYODİK EVRAK DEPOSU (IndexedDB) */
     const IDB_NAME = 'ECE_TRAFO_ISG_MEDYA_DB';
     const IDB_STORE = 'kaza_medya';
     let idbInstance = null;
     const kazaMedyaBellek = new Map();
+    let geciciKazaResim = { name: '', type: 'image', blob: null, url: '' };
+    let geciciKazaVideo = { name: '', type: 'video', blob: null, url: '', path: '' };
     let geciciEkipmanEvrak = { name: '', type: '', blob: null, url: '' };
 
     function medyaIdbAc() {
@@ -1109,6 +1117,18 @@
       });
     }
 
+    function getKazaResimKey(item, fallbackIdx) {
+      if (item && item.resimId) return String(item.resimId);
+      if (item && item.medyaId && item.medyaTip === 'image') return String(item.medyaId);
+      return `resim_idx_${fallbackIdx}`;
+    }
+
+    function getKazaVideoKey(item, fallbackIdx) {
+      if (item && item.videoId) return String(item.videoId);
+      if (item && item.medyaId && item.medyaTip === 'video') return String(item.medyaId);
+      return `video_idx_${fallbackIdx}`;
+    }
+
     function getEkipmanEvrakKey(item, fallbackIdx) {
       if (item && item.evrakId) return String(item.evrakId);
       return `eq_idx_${fallbackIdx}`;
@@ -1192,6 +1212,9 @@
       else if (islem === 'kazalari_temizle') {
         if (confirm(`Mevcut ${db.k.length} kayıt silinsin mi?`)) {
           db.k = [];
+          kazaMedyaBellek.forEach(v => { if(v?.url?.startsWith('blob:')) URL.revokeObjectURL(v.url); });
+          kazaMedyaBellek.clear();
+          medyaIdbTemizle();
           sync(); kazaCiz();
         }
       }
@@ -1227,6 +1250,7 @@
         kazaTurunuFormaYukle('Ramak Kala');
         document.getElementById('k_bolum').value = '';
         document.getElementById('k_gun').value = '0';
+        kazaFormMedyaSifirla();
         openModal('modal-kaza');
       }
       else if (islem === 'kaza_duzenle') kazaDuzenleByIndex(p);
@@ -1284,26 +1308,173 @@
       } catch (e) { updateCloudStatus('error', 'İnternet Yok'); }
     }
 
-    /* PERİYODİK EVRAK İZLEME */
-    function medyaIzlePencereyiAc({ baslik, bilgi, url, tip, ad }) {
-      document.getElementById('medyaIzleBaslik').innerHTML = `<i class="fa-solid ${tip === 'pdf' ? 'fa-file-pdf' : 'fa-image'}"></i> ${baslik}`;
+    /* MEDYA & PERİYODİK EVRAK İZLEME */
+    function medyaIzlePencereyiAc({ baslik, bilgi, url, tip, ad, yol }) {
+      document.getElementById('medyaIzleBaslik').innerHTML = `<i class="fa-solid ${tip === 'video' ? 'fa-video' : (tip === 'pdf' ? 'fa-file-pdf' : 'fa-image')}"></i> ${baslik}`;
       document.getElementById('medyaIzleBilgi').innerText = bilgi;
       const kap = document.getElementById('medyaIzleKapsayici');
       const indLink = document.getElementById('medyaIndirLink');
-      if (!url) {
-        kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;line-height:1.5;">
-          <strong>Dosya Kaydı:</strong> "${ad || 'Evrak'}"<br>
-          Bu evrak yalnızca yüklendiği bilgisayardaki tarayıcı belleğinde (IndexedDB) saklanır.
+      const isWebUrl = typeof url === 'string' && /^(https?:\/\/|blob:|data:)/i.test(url.trim());
+
+      if (!url || (!isWebUrl && tip === 'video')) {
+        const gosterilecekYol = yol || ad || 'Dosya / Ağ Yolu';
+        kap.innerHTML = `<div style="color:#e2e8f0;padding:20px;font-size:0.84rem;line-height:1.6;">
+          <strong>Kayıtlı Dosya / Ağ Yolu:</strong> "${gosterilecekYol}"<br>
+          Yerel ağ yolu (<code>\\\\Sunucu\\...</code> veya <code>D:\\...</code>) tarayıcı güvenlik kuralları gereği doğrudan oynatılamayabilir.<br>
+          Ağ yolunu kopyalayıp Dosya Gezgini'nde açabilir veya yerel dosyayı <strong>Video Seç</strong> butonuyla doğrudan yükleyebilirsiniz.
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-white" onclick="agYolunuKopyala('${String(gosterilecekYol).replace(/'/g,"\\'")}')"><i class="fa-solid fa-copy"></i> Yolu Kopyala</button>
+          </div>
         </div>`;
         indLink.classList.add('hidden');
       } else if (tip === 'pdf') {
         kap.innerHTML = `<iframe src="${url}" style="width:100%;height:460px;border:none;border-radius:6px;background:#fff;"></iframe>`;
         indLink.href = url; indLink.download = ad || 'periyodik_evrak.pdf'; indLink.classList.remove('hidden');
+      } else if (tip === 'video') {
+        kap.innerHTML = `<video src="${url}" controls autoplay playsinline style="max-width:100%;max-height:420px;border-radius:6px;"></video>`;
+        if (url.startsWith('blob:') || url.startsWith('data:')) {
+          indLink.href = url; indLink.download = ad || 'olay_video.mp4'; indLink.classList.remove('hidden');
+        } else {
+          indLink.classList.add('hidden');
+        }
       } else {
         kap.innerHTML = `<img src="${url}" alt="${ad}" style="max-width:100%;max-height:420px;border-radius:6px;">`;
-        indLink.href = url; indLink.download = ad || 'evrak_gorsel.jpg'; indLink.classList.remove('hidden');
+        if (url.startsWith('blob:') || url.startsWith('data:')) {
+          indLink.href = url; indLink.download = ad || 'evrak_gorsel.jpg'; indLink.classList.remove('hidden');
+        } else {
+          indLink.classList.add('hidden');
+        }
       }
       openModal('modal-medya-izle');
+    }
+
+    /* KAZA RESİM & VİDEO YÖNETİMİ */
+    function kazaFormMedyaSifirla() {
+      if (geciciKazaResim.url && geciciKazaResim.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaResim.url);
+      if (geciciKazaVideo.url && geciciKazaVideo.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaVideo.url);
+      geciciKazaResim = { name: '', type: 'image', blob: null, url: '' };
+      geciciKazaVideo = { name: '', type: 'video', blob: null, url: '', path: '' };
+      const yolInp = document.getElementById('k_video_yol');
+      if (yolInp) yolInp.value = '';
+      kazaResimOnizlemeGuncelle();
+      kazaVideoOnizlemeGuncelle();
+    }
+
+    function kazaResimOnizlemeGuncelle() {
+      const kutu = document.getElementById('k_resim_onizleme'), adiEl = document.getElementById('k_resim_adi');
+      if (!kutu || !adiEl) return;
+      if (!geciciKazaResim.url && !geciciKazaResim.name) {
+        kutu.classList.add('hidden'); kutu.innerHTML = ''; adiEl.innerText = 'Resim seçilmedi'; return;
+      }
+      adiEl.innerHTML = `<i class="fa-solid fa-image"></i> ${geciciKazaResim.name || 'Kayıtlı Resim'}`;
+      if (geciciKazaResim.url) {
+        kutu.classList.remove('hidden');
+        kutu.innerHTML = `<img src="${geciciKazaResim.url}" alt="Resim Önizleme">`;
+      } else {
+        kutu.classList.add('hidden'); kutu.innerHTML = '';
+      }
+    }
+
+    function kazaResimSecildi(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|gif|webp|bmp)$/i.test(file.name);
+      if (!isImage) { ev.target.value = ''; return alert("Lütfen geçerli bir resim dosyası (JPG, PNG, WEBP vb.) seçin."); }
+      if (geciciKazaResim.url && geciciKazaResim.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaResim.url);
+      const kaliciBlob = new Blob([file], { type: file.type || 'image/jpeg' });
+      geciciKazaResim = { name: file.name, type: 'image', blob: kaliciBlob, url: URL.createObjectURL(kaliciBlob) };
+      kazaResimOnizlemeGuncelle();
+      ev.target.value = '';
+    }
+
+    function kazaResimTemizle() {
+      if (geciciKazaResim.url && geciciKazaResim.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaResim.url);
+      geciciKazaResim = { name: '', type: 'image', blob: null, url: '' };
+      kazaResimOnizlemeGuncelle();
+    }
+
+    function kazaVideoOnizlemeGuncelle() {
+      const kutu = document.getElementById('k_video_onizleme'), adiEl = document.getElementById('k_video_adi');
+      if (!kutu || !adiEl) return;
+      const aktifAd = geciciKazaVideo.name || geciciKazaVideo.path || '';
+      if (!aktifAd && !geciciKazaVideo.url) {
+        kutu.classList.add('hidden'); kutu.innerHTML = ''; adiEl.innerText = 'Video seçilmedi'; return;
+      }
+      adiEl.innerHTML = `<i class="fa-solid fa-video"></i> ${aktifAd}`;
+      const oynatilabilirUrl = geciciKazaVideo.url || (/^https?:\/\//i.test(geciciKazaVideo.path || '') ? geciciKazaVideo.path.trim() : '');
+      if (oynatilabilirUrl) {
+        kutu.classList.remove('hidden');
+        kutu.innerHTML = `<video src="${oynatilabilirUrl}" controls playsinline></video>`;
+      } else {
+        kutu.classList.add('hidden'); kutu.innerHTML = '';
+      }
+    }
+
+    function kazaVideoSecildi(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|webm|avi|mkv|m4v|3gp)$/i.test(file.name);
+      if (!isVideo) { ev.target.value = ''; return alert("Lütfen geçerli bir video dosyası (MP4, MOV, WEBM vb.) seçin."); }
+      if (geciciKazaVideo.url && geciciKazaVideo.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaVideo.url);
+      const kaliciBlob = new Blob([file], { type: file.type || 'video/mp4' });
+      geciciKazaVideo = { name: file.name, type: 'video', blob: kaliciBlob, url: URL.createObjectURL(kaliciBlob), path: '' };
+      const yolInp = document.getElementById('k_video_yol');
+      if (yolInp) yolInp.value = '';
+      kazaVideoOnizlemeGuncelle();
+      ev.target.value = '';
+    }
+
+    function kazaVideoYolDegisti() {
+      const yolInp = document.getElementById('k_video_yol');
+      const val = (yolInp?.value || '').trim();
+      if (val && geciciKazaVideo.url && geciciKazaVideo.url.startsWith('blob:')) {
+        URL.revokeObjectURL(geciciKazaVideo.url);
+        geciciKazaVideo.blob = null;
+        geciciKazaVideo.url = '';
+      }
+      geciciKazaVideo.path = val;
+      if (val) {
+        const parcalar = val.split(/[\\/]/);
+        geciciKazaVideo.name = parcalar[parcalar.length - 1] || val;
+      } else if (!geciciKazaVideo.blob) {
+        geciciKazaVideo.name = '';
+      }
+      kazaVideoOnizlemeGuncelle();
+    }
+
+    function kazaVideoTemizle() {
+      if (geciciKazaVideo.url && geciciKazaVideo.url.startsWith('blob:')) URL.revokeObjectURL(geciciKazaVideo.url);
+      geciciKazaVideo = { name: '', type: 'video', blob: null, url: '', path: '' };
+      const yolInp = document.getElementById('k_video_yol');
+      if (yolInp) yolInp.value = '';
+      kazaVideoOnizlemeGuncelle();
+    }
+
+    function kazaResimIzle(idx) {
+      const item = db.k[idx]; if (!item) return;
+      const rKey = getKazaResimKey(item, idx);
+      const bellek = kazaMedyaBellek.get(rKey) || (item.medyaTip === 'image' ? kazaMedyaBellek.get(item.medyaId) : null) || kazaMedyaBellek.get(`resim_idx_${idx}`);
+      const url = bellek?.url || item.resimUrl || (item.medyaTip === 'image' ? item.medyaUrl : '') || '';
+      const ad = bellek?.name || item.resimAd || (item.medyaTip === 'image' ? item.medyaAd : '') || 'Olay Resmi';
+      medyaIzlePencereyiAc({
+        baslik: `${item.tur || 'Olay'} (Resim) — ${item.ad || ''}`,
+        bilgi: `Tarih: ${trTarih(item.tarih)} • Bölüm: ${item.bolum || '-'} • Dosya: ${ad}`,
+        url, tip: 'image', ad
+      });
+    }
+
+    function kazaVideoIzle(idx) {
+      const item = db.k[idx]; if (!item) return;
+      const vKey = getKazaVideoKey(item, idx);
+      const bellek = kazaMedyaBellek.get(vKey) || (item.medyaTip === 'video' ? kazaMedyaBellek.get(item.medyaId) : null) || kazaMedyaBellek.get(`video_idx_${idx}`);
+      const yol = item.videoYol || '';
+      const url = bellek?.url || (/^https?:\/\//i.test(yol) ? yol : '') || item.videoUrl || (item.medyaTip === 'video' ? item.medyaUrl : '') || '';
+      const ad = bellek?.name || item.videoAd || (item.medyaTip === 'video' ? item.medyaAd : '') || yol || 'Olay Videosu';
+      medyaIzlePencereyiAc({
+        baslik: `${item.tur || 'Olay'} (Video) — ${item.ad || ''}`,
+        bilgi: `Tarih: ${trTarih(item.tarih)} • Bölüm: ${item.bolum || '-'} • Dosya: ${ad}`,
+        url, tip: 'video', ad, yol
+      });
     }
 
     /* EKİPMAN TARANMIŞ EVRAK */
@@ -1359,7 +1530,7 @@
     }
     function kazaTurunuFormaYukle(turDegeri) {
       kazaTurleriListesiniDoldur();
-      const sel = document.getElementById('k_tur_sec'), temiz = (turDegeri || 'İş Kazası').trim();
+      const sel = document.getElementById('k_tur_sec'), temiz = (turDegeri || 'Ramak Kala').trim();
       const varMi = Array.from(sel.options).find(opt => normalizeTr(opt.value) === normalizeTr(temiz));
       if (varMi) { sel.value = varMi.value; kazaTuruSecimDegisti(); }
       else { sel.value = "Özel / Diğer Tür"; kazaTuruSecimDegisti(temiz); }
@@ -1420,17 +1591,17 @@
           eks++; if (e.diff < 0 || s.diff < 0) gec++;
           const m = Math.min(e.diff, s.diff);
           if (aktifPriorityFiltre==='all' || (aktifPriorityFiltre==='overdue'&&m<0) || (aktifPriorityFiltre==='soon'&&m>=0&&m<=30)) {
-            onc.push(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${p.ad}</strong> <span style="color:#64748b;">(${p.gorev||'-'})</span></div><div style="white-space:nowrap;">${e.diff<=30?`<span class="badge ${e.cls}">Eğt: ${e.text}</span> `:''}${s.diff<=30?`<span class="badge ${s.cls}">Mua: ${s.text}</span>`:''}</div></div>`);
+            onc.push(`<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${p.ad}</strong> <span style="color:#64748b;">(${p.gorev||'-'})</span></div><div>${e.diff<=30?`<span class="badge ${e.cls}">Eğt: ${e.text}</span> `:''}${s.diff<=30?`<span class="badge ${s.cls}">Mua: ${s.text}</span>`:''}</div></div>`);
           }
-          det.push(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${p.ad}</strong> • ${p.tc||'-'}</div><div style="white-space:nowrap;">${!p.egitim?'<span class="badge badge-danger">Eğitim Yok</span> ':''}${!p.saglik?'<span class="badge badge-danger">Muayene Yok</span>':''}</div></div>`);
+          det.push(`<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${p.ad}</strong> • ${p.tc||'-'}</div><div>${!p.egitim?'<span class="badge badge-danger">Eğitim Yok</span> ':''}${!p.saglik?'<span class="badge badge-danger">Muayene Yok</span>':''}</div></div>`);
         }
       });
       document.getElementById('kpi_evrak').innerText = eks;
       let puan = 100 - (adof * 5) - Math.min(30, Math.round((gec / (tp || 1)) * 30));
       document.getElementById('kpi_puan').innerText = puan < 0 ? 0 : puan;
-      document.getElementById('priorityListContainer').innerHTML = onc.length ? onc.slice(0,30).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;font-weight:600;">Takip gerektiren kayıt bulunmuyor.</div>`;
-      document.getElementById('missingDetailsContainer').innerHTML = det.length ? det.slice(0,40).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;font-weight:600;">Tüm evraklar eksiksiz.</div>`;
-      document.getElementById('recentKkdContainer').innerHTML = db.kkd.length ? db.kkd.slice(-15).reverse().map(k => `<div style="display:flex;justify-content:space-between;padding:9px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${k.personel}</strong> — ${k.tur} (${k.beden||'-'})</div><span>${trTarih(k.verilis)}</span></div>`).join('') : `<div style="padding:16px;color:#64748b;font-size:0.84rem;">KKD kaydı yok.</div>`;
+      document.getElementById('priorityListContainer').innerHTML = onc.length ? onc.slice(0,30).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;">Takip gerektiren kayıt bulunmuyor.</div>`;
+      document.getElementById('missingDetailsContainer').innerHTML = det.length ? det.slice(0,40).join('') : `<div style="padding:16px;color:#16a34a;font-size:0.84rem;">Tüm evraklar eksiksiz.</div>`;
+      document.getElementById('recentKkdContainer').innerHTML = db.kkd.length ? db.kkd.slice(-15).reverse().map(k => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:0.82rem;"><div><strong>${k.personel}</strong> — ${k.tur} (${k.beden||'-'})</div><span>${trTarih(k.verilis)}</span></div>`).join('') : `<div style="padding:16px;color:#64748b;font-size:0.84rem;">KKD kaydı yok.</div>`;
 
       const iyS = new Set(), vS = new Set(), kS = new Set(), dS = new Set();
       db.s.forEach(s => { const a = normalizeTr(s.ad); if (!a) return; if (isIlkYardimci(s.tur)) iyS.add(a); else if (isVinc(s.tur)) vS.add(a); else if (isKaynak(s.tur)) kS.add(a); else dS.add(a); });
@@ -1439,7 +1610,7 @@
       document.getElementById('req_ilkyardim').innerText = iyS.size >= zIy ? `Yeterli (Zorunlu: ${zIy})` : `Zorunlu: ${zIy} (${zIy - iyS.size} Eksik)`;
 
       const bugun = new Date().toISOString().slice(0,10), bp = db.plan.filter(x => x.tarih === bugun);
-      document.getElementById('todayPlanList').innerHTML = bp.length ? bp.map(pl => `<div style="background:#f0fdfa;border-left:3px solid var(--teal-primary);padding:8px 10px;border-radius:6px;margin-bottom:6px;font-size:0.82rem;"><strong>${pl.konu}</strong><div style="color:#64748b;font-size:0.74rem;">${pl.not||''}</div></div>`).join('') : `<div class="empty-plan">Bugün için plan kaydı yok</div>`;
+      document.getElementById('todayPlanList').innerHTML = bp.length ? bp.map(pl => `<div style="background:#f0fdfa;border-left:3px solid var(--teal-primary);padding:8px;border-radius:6px;margin-bottom:6px;font-size:0.82rem;"><strong>${pl.konu}</strong><div style="color:#64748b;font-size:0.74rem;">${pl.not||''}</div></div>`).join('') : `<div class="empty-plan">Bugün için plan kaydı yok</div>`;
       if (db.dof.length) { const son = db.dof[db.dof.length-1]; document.getElementById('lastDofPreview').innerHTML = `<div style="text-align:left;font-size:0.82rem;"><span class="badge ${son.statu==='Kapatıldı'?'badge-success':'badge-danger'}">${son.statu}</span><div style="font-weight:700;margin-top:4px;">${son.bolum} (${trTarih(son.tarih)})</div><div>${son.tespit}</div></div>`; }
     }
 
@@ -1782,7 +1953,21 @@
         toplamKayipGun += gun;
         if (q && !(normalizeTr(x.ad).includes(q) || normalizeTr(x.tur).includes(q) || normalizeTr(x.bolum).includes(q))) return;
         gosterilen++;
-        t.innerHTML += `<tr><td><strong>${trTarih(x.tarih)}</strong></td><td><strong>${x.ad||'-'}</strong></td><td><span class="badge ${getKazaRozetSinifi(x.tur)}">${x.tur||'İş Kazası'}</span></td><td>${x.bolum||'-'}</td><td><strong>${gun} Gün</strong></td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('kaza_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'k',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+
+        const rKey = getKazaResimKey(x, i);
+        const vKey = getKazaVideoKey(x, i);
+        const rBellek = kazaMedyaBellek.get(rKey) || (x.medyaTip === 'image' ? kazaMedyaBellek.get(x.medyaId) : null) || kazaMedyaBellek.get(`resim_idx_${i}`);
+        const vBellek = kazaMedyaBellek.get(vKey) || (x.medyaTip === 'video' ? kazaMedyaBellek.get(x.medyaId) : null) || kazaMedyaBellek.get(`video_idx_${i}`);
+
+        const resimAd = rBellek?.name || x.resimAd || (x.medyaTip === 'image' ? x.medyaAd : '') || '';
+        const videoAd = vBellek?.name || x.videoAd || x.videoYol || (x.medyaTip === 'video' ? x.medyaAd : '') || '';
+
+        let medyaBtns = [];
+        if (resimAd) medyaBtns.push(`<button type="button" class="btn-media-view" onclick="kazaResimIzle(${i})" title="${resimAd}"><i class="fa-solid fa-image"></i> Resim</button>`);
+        if (videoAd) medyaBtns.push(`<button type="button" class="btn-video-view" onclick="kazaVideoIzle(${i})" title="${videoAd}"><i class="fa-solid fa-video"></i> Video</button>`);
+        const medyaHtml = medyaBtns.length ? medyaBtns.join(' ') : `<span style="color:#94a3b8;">-</span>`;
+
+        t.innerHTML += `<tr><td><strong>${trTarih(x.tarih)}</strong></td><td><strong>${x.ad||'-'}</strong></td><td><span class="badge ${getKazaRozetSinifi(x.tur)}">${x.tur||'İş Kazası'}</span></td><td>${x.bolum||'-'}</td><td><strong>${gun} Gün</strong></td><td>${medyaHtml}</td><td style="text-align:center;white-space:nowrap;"><button class="btn-action-edit" onclick="guvenliGorev('kaza_duzenle',${i})"><i class="fa-solid fa-pen"></i> Düzenle</button> <button class="btn-action-del" onclick="guvenliGorev('sil',{kat:'k',idx:${i}})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
       });
       if (ozet) ozet.innerText = `Kayıt: ${gosterilen}/${db.k.length} • Kayıp: ${toplamKayipGun} Gün`;
       kazaGrafikleriniCiz();
@@ -1794,9 +1979,29 @@
       document.getElementById('k_edit_index').value = idx;
       document.getElementById('k_tarih').value = x.tarih || '';
       document.getElementById('k_ad').value = x.ad || '';
-      kazaTurunuFormaYukle(x.tur || 'İş Kazası');
+      kazaTurunuFormaYukle(x.tur || 'Ramak Kala');
       document.getElementById('k_bolum').value = x.bolum || '';
       document.getElementById('k_gun').value = Number(x.gun) || 0;
+
+      const rKey = getKazaResimKey(x, idx);
+      const vKey = getKazaVideoKey(x, idx);
+      const rBellek = kazaMedyaBellek.get(rKey) || (x.medyaTip === 'image' ? kazaMedyaBellek.get(x.medyaId) : null);
+      const vBellek = kazaMedyaBellek.get(vKey) || (x.medyaTip === 'video' ? kazaMedyaBellek.get(x.medyaId) : null);
+
+      geciciKazaResim = rBellek
+        ? { ...rBellek }
+        : { name: x.resimAd || (x.medyaTip === 'image' ? x.medyaAd : '') || '', type: 'image', blob: null, url: x.resimUrl || (x.medyaTip === 'image' ? x.medyaUrl : '') || '' };
+
+      const kayitliYol = x.videoYol || '';
+      geciciKazaVideo = vBellek
+        ? { ...vBellek, path: kayitliYol }
+        : { name: x.videoAd || (x.medyaTip === 'video' ? x.medyaAd : '') || (kayitliYol ? kayitliYol.split(/[\\/]/).pop() : ''), type: 'video', blob: null, url: x.videoUrl || (x.medyaTip === 'video' ? x.medyaUrl : '') || '', path: kayitliYol };
+
+      const yolInp = document.getElementById('k_video_yol');
+      if (yolInp) yolInp.value = kayitliYol;
+
+      kazaResimOnizlemeGuncelle();
+      kazaVideoOnizlemeGuncelle();
       openModal('modal-kaza');
     }
 
@@ -1804,23 +2009,79 @@
       const btn = document.getElementById('btnKazaKaydet');
       if (btn) btn.disabled = true;
       try {
-        const idx = parseInt(document.getElementById('k_edit_index').value), ad = document.getElementById('k_ad').value.trim();
-        if (!ad) { alert("İlgili kişi veya saha adı girin."); return; }
-        const seciliTur = document.getElementById('k_tur_sec')?.value || 'İş Kazası';
+        const idx = parseInt(document.getElementById('k_edit_index').value);
+        const ad = document.getElementById('k_ad').value.trim() || 'Saha Gözlemi';
+        const seciliTur = document.getElementById('k_tur_sec')?.value || 'Ramak Kala';
         const tur = seciliTur === "Özel / Diğer Tür" ? (document.getElementById('k_ozel_tur')?.value.trim() || 'Diğer Olay') : seciliTur;
         const mevcutKayit = (idx >= 0 && idx < db.k.length) ? db.k[idx] : null;
 
+        /* 1) RESİM KAYDI */
+        const eskiResimKey = mevcutKayit?.resimId || (mevcutKayit?.medyaTip === 'image' ? mevcutKayit?.medyaId : '');
+        const mevcutResimBellek = eskiResimKey ? kazaMedyaBellek.get(esimResimKeySafe(esimResimKey)) : null;
+        const hasResim = Boolean(geciciKazaResim.name || geciciKazaResim.blob || geciciKazaResim.url || mevcutResimBellek?.blob);
+        const resimId = hasResim ? (esimResimKeySafe(esimResimKey) || `resim_${Date.now()}_${Math.random().toString(36).slice(2,7)}`) : '';
+        const finalResimAd = geciciKazaResim.name || mevcutResimBellek?.name || (hasResim ? 'Olay Resmi' : '');
+
+        if (hasResim && resimId) {
+          const blobToSave = geciciKazaResim.blob || mevcutResimBellek?.blob || null;
+          if (blobToSave) {
+            const kaydedildi = await medyaIdbKaydet(resimId, { name: finalResimAd, type: 'image', blob: blobToSave });
+            if (!kaydedildi) { alert("Tarayıcı disk depolamasına resim yazılamadı."); return; }
+            const objUrl = URL.createObjectURL(blobToSave);
+            if (geciciKazaResim.url?.startsWith('blob:')) URL.revokeObjectURL(geciciKazaResim.url);
+            kazaMedyaBellek.set(resimId, { name: finalResimAd, type: 'image', blob: blobToSave, url: objUrl });
+          }
+        } else if (esimResimKeySafe(esimResimKey)) {
+          const kSil = esimResimKeySafe(esimResimKey);
+          await medyaIdbSil(kSil);
+          const silBellek = kazaMedyaBellek.get(kSil);
+          if (silBellek?.url?.startsWith('blob:')) URL.revokeObjectURL(silBellek.url);
+          kazaMedyaBellek.delete(kSil);
+        }
+
+        /* 2) VİDEO KAYDI */
+        const yolInputVal = (document.getElementById('k_video_yol')?.value || '').trim();
+        const eskiVideoKey = mevcutKayit?.videoId || (mevcutKayit?.medyaTip === 'video' ? mevcutKayit?.medyaId : '');
+        const mevcutVideoBellek = eskiVideoKey ? kazaMedyaBellek.get(esimResimKeySafe(esimVideoKey)) : null;
+        const hasVideoBlob = Boolean(geciciKazaVideo.blob || mevcutVideoBellek?.blob);
+        const hasVideo = Boolean(hasVideoBlob || yolInputVal || geciciKazaVideo.path || geciciKazaVideo.url);
+        const videoId = hasVideoBlob ? (esimResimKeySafe(esimVideoKey) || `video_${Date.now()}_${Math.random().toString(36).slice(2,7)}`) : '';
+        const finalVideoYol = yolInputVal || geciciKazaVideo.path || '';
+        const finalVideoAd = geciciKazaVideo.name || mevcutVideoBellek?.name || (finalVideoYol ? finalVideoYol.split(/[\\/]/).pop() : (hasVideo ? 'Olay Videosu' : ''));
+
+        if (hasVideoBlob && videoId) {
+          const blobToSave = geciciKazaVideo.blob || mevcutVideoBellek?.blob || null;
+          if (blobToSave) {
+            const kaydedildi = await medyaIdbKaydet(videoId, { name: finalVideoAd, type: 'video', blob: blobToSave });
+            if (!kaydedildi) { alert("Tarayıcı disk depolamasına video yazılamadı. Büyük videolarda ortak ağ yolu girebilirsiniz."); return; }
+            const objUrl = URL.createObjectURL(blobToSave);
+            if (geciciKazaVideo.url?.startsWith('blob:')) URL.revokeObjectURL(geciciKazaVideo.url);
+            kazaMedyaBellek.set(videoId, { name: finalVideoAd, type: 'video', blob: blobToSave, url: objUrl });
+          }
+        } else if (esimResimKeySafe(esimVideoKey)) {
+          const vSil = esimResimKeySafe(esimVideoKey);
+          await medyaIdbSil(vSil);
+          const silBellek = kazaMedyaBellek.get(vSil);
+          if (silBellek?.url?.startsWith('blob:')) URL.revokeObjectURL(silBellek.url);
+          kazaMedyaBellek.delete(vSil);
+        }
+
         const kayit = {
           tarih: document.getElementById('k_tarih').value || new Date().toISOString().slice(0,10),
-          ad, tur, bolum: document.getElementById('k_bolum').value.trim(),
+          ad,
+          tur,
+          bolum: document.getElementById('k_bolum').value.trim(),
           gun: parseInt(document.getElementById('k_gun').value, 10) || 0,
-          medyaId: mevcutKayit?.medyaId || '',
-          medyaAd: mevcutKayit?.medyaAd || '',
-          medyaTip: mevcutKayit?.medyaTip || ''
+          resimId: hasResim ? resimId : '',
+          resimAd: hasResim ? finalResimAd : '',
+          videoId: hasVideoBlob ? videoId : '',
+          videoAd: hasVideo ? finalVideoAd : '',
+          videoYol: hasVideo ? finalVideoYol : ''
         };
 
         if (idx >= 0 && idx < db.k.length) db.k[idx] = kayit; else db.k.push(kayit);
 
+        kazaFormMedyaSifirla();
         document.getElementById('k_edit_index').value = "-1";
         await sync();
         kazaCiz();
@@ -1829,6 +2090,8 @@
         if (btn) btn.disabled = false;
       }
     }
+
+    function esimResimKeySafe(k) { return k ? String(k) : ''; }
 
     function kazaSablonuIndir() {
       const wb = XLSX.utils.book_new();
@@ -1862,7 +2125,19 @@
     function hesaplaIstatistik() { const f=parseFloat(document.getElementById('stat_fiili_saat').value)||1, ks=db.k.filter(x=>normalizeTr(x.tur)!=='ramak kala').length; let tk=0; db.k.forEach(x=>{if(normalizeTr(x.tur)!=='ramak kala')tk+=Number(x.gun)||0;}); document.getElementById('res_kso').innerText=((ks*1e6)/f).toFixed(2); document.getElementById('res_kao').innerText=((tk*1e3)/f).toFixed(2); }
     async function silByIndex(kat, idx) {
       if(confirm("Silinsin mi?")){
-        if (kat==='ekipman') {
+        if(kat==='k'){
+          const silinen = db.k[idx];
+          const rKey = getKazaResimKey(silinen, idx);
+          const vKey = getKazaVideoKey(silinen, idx);
+          [rKey, vKey, `resim_idx_${idx}`, `video_idx_${idx}`, silinen?.medyaId].filter(Boolean).forEach(k => {
+            const b = kazaMedyaBellek.get(k);
+            if (b?.url?.startsWith('blob:')) URL.revokeObjectURL(b.url);
+            kazaMedyaBellek.delete(k);
+          });
+          if (silinen?.resimId) await medyaIdbSil(silinen.resimId);
+          if (silinen?.videoId) await medyaIdbSil(silinen.videoId);
+          if (silinen?.medyaId) await medyaIdbSil(silinen.medyaId);
+        } else if (kat==='ekipman') {
           const silinenEq = db.ekipman[idx];
           const eKey = getEkipmanEvrakKey(silinenEq, idx);
           const bellek = kazaMedyaBellek.get(eKey) || kazaMedyaBellek.get(`eq_idx_${idx}`);
@@ -1914,7 +2189,7 @@
       if (anahtar === 'dof') return { sayfaAdi: 'DOF', dosyaAdi: 'ECE_TRAFO_DOF.xlsx', satirlar: (ozelListe||db.dof).map(x => ({ "Tarih": trTarih(x.tarih), "Bölüm": x.bolum||'', "Tespit": x.tespit||'', "Statü": x.statu||'' })) };
       if (anahtar === 'izin') return { sayfaAdi: 'Is_Izinleri', dosyaAdi: 'ECE_TRAFO_Is_Izinleri.xlsx', satirlar: (ozelListe||db.izin).map(x => ({ "İzin No": x.no||'', "Tür": x.tur||'', "Alan": x.alan||'', "Personel": x.personel||'' })) };
       if (anahtar === 'plan') return { sayfaAdi: 'Plan', dosyaAdi: 'ECE_TRAFO_Plan.xlsx', satirlar: (ozelListe||db.plan).map(x => ({ "Tarih": trTarih(x.tarih), "Konu": x.konu||'', "Not": x.not||'' })) };
-      return { sayfaAdi: 'Is_Kazalari', dosyaAdi: 'ECE_TRAFO_Is_Kazalari.xlsx', satirlar: (ozelListe||db.k).map(x => ({ "Tarih": trTarih(x.tarih), "İlgili Kişi": x.ad||'', "Tür": x.tur||'', "Bölüm": x.bolum||'', "Kayıp Gün": Number(x.gun)||0 })) };
+      return { sayfaAdi: 'Is_Kazalari', dosyaAdi: 'ECE_TRAFO_Is_Kazalari.xlsx', satirlar: (ozelListe||db.k).map(x => ({ "Tarih": trTarih(x.tarih), "İlgili Kişi": x.ad||'', "Tür": x.tur||'', "Bölüm": x.bolum||'', "Kayıp Gün": Number(x.gun)||0, "Ekli Resim": x.resimAd||(x.medyaTip==='image'?x.medyaAd:'')||'-', "Ekli Video / Yol": x.videoAd||x.videoYol||(x.medyaTip==='video'?x.medyaAd:'')||'-' })) };
     }
     function tekKategoriExcelIndir(a) { const h = kategoriVerisiHazirla(a); if(!h.satirlar.length) return alert("Kayıt yok."); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(h.satirlar), h.sayfaAdi); XLSX.writeFile(wb, h.dosyaAdi); closeModal('modal-excel-cikti'); }
     function excelSecimModalAc() {
@@ -1930,7 +2205,7 @@
 
     function cizimlerinHepsiniYenile() { kazaTurleriListesiniDoldur(); mykListeleriniDoldur(); initSidebarState(); initGreeting(); updateSmartDashboard(); personelCiz(); sertifikaCiz(); kkdCiz(); kurulCiz(); acilEkipCiz(); ekipmanCiz(); planCiz(); dofCiz(); izinCiz(); kazaCiz(); hesaplaIstatistik(); }
     cizimlerinHepsiniYenile();
-    medyaIdbYukleHepsi().then(() => { ekipmanCiz(); });
+    medyaIdbYukleHepsi().then(() => { ekipmanCiz(); kazaCiz(); });
     buluttanYukle();
   </script>
 </body>
